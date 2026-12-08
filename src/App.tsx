@@ -382,6 +382,47 @@ export default function App() {
             >
               Direct Booking
             </button>
+
+            <div className="flex items-center gap-2 pl-1 border-l border-zinc-800/90" aria-label="Social Media Links">
+              <a
+                href="https://www.facebook.com/compatiblecreative/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Compatible Creative on Facebook"
+                title="Facebook — Compatible Creative"
+                className="w-8 h-8 inline-flex items-center justify-center rounded-lg border border-zinc-800 bg-[#0D0D0F] text-zinc-400 hover:text-[#D4AF37] hover:border-[#D4AF37]/60 transition-colors"
+              >
+                <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
+                  <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.7V4.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V11H7.3v3h2.8v8h3.4z" />
+                </svg>
+              </a>
+              <a
+                href="https://www.instagram.com/compatiblecreative/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Compatible Creative on Instagram"
+                title="Instagram — @compatiblecreative"
+                className="w-8 h-8 inline-flex items-center justify-center rounded-lg border border-zinc-800 bg-[#0D0D0F] text-zinc-400 hover:text-[#D4AF37] hover:border-[#D4AF37]/60 transition-colors"
+              >
+                <svg viewBox="0 0 24 24" className="w-4 h-4 fill-none stroke-current" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                </svg>
+              </a>
+              <a
+                href="https://x.com/CompatibleArts"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Compatible Creative on X"
+                title="X — @CompatibleArts"
+                className="w-8 h-8 inline-flex items-center justify-center rounded-lg border border-zinc-800 bg-[#0D0D0F] text-zinc-400 hover:text-[#D4AF37] hover:border-[#D4AF37]/60 transition-colors"
+              >
+                <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current" aria-hidden="true">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                </svg>
+              </a>
+            </div>
           </div>
         </div>
       </footer>
