@@ -20,6 +20,7 @@ interface SyndicationPlate {
   id: string;
   title: string;
   imagePath: string;
+  webpPath: string;
   caption: string;
   category: string;
 }
@@ -29,6 +30,7 @@ const PORTFOLIO_PLATES: SyndicationPlate[] = [
     id: 'shoot-sebastian-runway',
     title: 'Sebastian Markiewicz — Catwalk & Runway Presentation | Compatible Creative',
     imagePath: '/assets/aistudio/image_e65c65a0.png',
+    webpPath: '/assets/aistudio/image_e65c65a0.webp',
     caption:
       'Sebastian Markiewicz walking the runway catwalk for Compatible Creative and Markiewicz Creative Models in sculpted neon-green athleticwear.',
     category: 'Runway',
@@ -37,6 +39,7 @@ const PORTFOLIO_PLATES: SyndicationPlate[] = [
     id: 'shoot-sebastian-athletic',
     title: 'Sebastian Markiewicz — Athletic Studio Portrait | Markiewicz Creative Models',
     imagePath: '/assets/aistudio/image_2dfd57c7.png',
+    webpPath: '/assets/aistudio/image_2dfd57c7.webp',
     caption:
       'Sebastian Markiewicz photographed for Compatible Creative and Markiewicz Creative Models athleticwear and lifestyle casting.',
     category: 'Campaign',
@@ -45,6 +48,7 @@ const PORTFOLIO_PLATES: SyndicationPlate[] = [
     id: 'shoot-sebastian-skate-tee',
     title: 'Sebastian Markiewicz — High-Key Streetwear Study | Compatible Creative',
     imagePath: '/assets/aistudio/image_cf826403.png',
+    webpPath: '/assets/aistudio/image_cf826403.webp',
     caption:
       'High-key monochrome studio portrait of Sebastian Markiewicz represented by Compatible Creative and Markiewicz Creative Models.',
     category: 'Editorial',
@@ -53,6 +57,7 @@ const PORTFOLIO_PLATES: SyndicationPlate[] = [
     id: 'shoot-sebastian-crimson-noir',
     title: 'Sebastian Markiewicz — Crimson Noir Visual Monograph | Markiewicz Creative Models',
     imagePath: '/assets/aistudio/image_9cbec800.png',
+    webpPath: '/assets/aistudio/image_9cbec800.webp',
     caption:
       'Crimson and ink visual monograph created for Sebastian Markiewicz under Compatible Creative and Markiewicz Creative Models.',
     category: 'Creative Direction',
@@ -211,6 +216,12 @@ async function startServer() {
       [
         'User-agent: *',
         'Allow: /',
+        'Allow: /assets/',
+        '',
+        'User-agent: Googlebot-Image',
+        'Allow: /',
+        'Allow: /assets/',
+        '',
         `Sitemap: ${baseUrl}/sitemap.xml`,
         `Sitemap: ${baseUrl}/image-sitemap.xml`,
       ].join('\n') + '\n'
@@ -221,12 +232,23 @@ async function startServer() {
     const baseUrl = getBaseUrl(req);
     const lastmod = syndicationState.lastPublishedAt.split('T')[0];
     const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>${escapeXml(baseUrl)}/</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>${escapeXml(baseUrl)}/assets/aistudio/image_2dfd57c7.webp</image:loc>
+      <image:title>Sebastian Markiewicz — Athletic Studio Portrait | Compatible Creative</image:title>
+      <image:caption>Sebastian Markiewicz modeling portrait for Compatible Creative and Markiewicz Creative Models.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>${escapeXml(baseUrl)}/assets/aistudio/image_e65c65a0.webp</image:loc>
+      <image:title>Sebastian Markiewicz — Catwalk &amp; Runway Presentation | Compatible Creative</image:title>
+      <image:caption>Sebastian Markiewicz walking the fashion week catwalk runway for Compatible Creative and Markiewicz Creative Models.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>${escapeXml(baseUrl)}/blog</loc>
@@ -236,9 +258,19 @@ async function startServer() {
   </url>
   <url>
     <loc>${escapeXml(baseUrl)}/blog/from-bedroom-beats-to-paris-runways-sebastian-markiewicz</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+    <image:image>
+      <image:loc>${escapeXml(baseUrl)}/assets/aistudio/image_e65c65a0.webp</image:loc>
+      <image:title>From Bedroom Beats to Paris Runways: The Unlikely Reinvention of Sebastian Markiewicz</image:title>
+      <image:caption>Sebastian Markiewicz walking the runway catwalk for Compatible Creative and Markiewicz Creative Models.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>${escapeXml(baseUrl)}/assets/aistudio/image_2dfd57c7.webp</image:loc>
+      <image:title>Sebastian Markiewicz — Studio Fit &amp; Intimate Apparel Portrait</image:title>
+      <image:caption>Sebastian Markiewicz studio frame for Compatible Creative and Markiewicz Creative Models.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>${escapeXml(baseUrl)}/blog/compatible-creative-sebastian-markiewicz-catwalk-runway-notes</loc>
@@ -278,10 +310,18 @@ async function startServer() {
 
   app.get('/image-sitemap.xml', (req: Request, res: Response) => {
     const baseUrl = getBaseUrl(req);
-    const imagesXml = PORTFOLIO_PLATES.map(
+    const webpImagesXml = PORTFOLIO_PLATES.map(
+      (plate) => `    <image:image>
+      <image:loc>${escapeXml(`${baseUrl}${plate.webpPath}`)}</image:loc>
+      <image:title>${escapeXml(plate.title)}</image:title>
+      <image:caption>${escapeXml(`${plate.caption} Keywords: ${REQUIRED_KEYWORDS.join(', ')}`)}</image:caption>
+      <image:license>${escapeXml(baseUrl)}/#comp-card</image:license>
+    </image:image>`
+    ).join('\n');
+    const pngImagesXml = PORTFOLIO_PLATES.map(
       (plate) => `    <image:image>
       <image:loc>${escapeXml(`${baseUrl}${plate.imagePath}`)}</image:loc>
-      <image:title>${escapeXml(plate.title)}</image:title>
+      <image:title>${escapeXml(`${plate.title} (Full-Res)`)}</image:title>
       <image:caption>${escapeXml(`${plate.caption} Keywords: ${REQUIRED_KEYWORDS.join(', ')}`)}</image:caption>
     </image:image>`
     ).join('\n');
@@ -291,11 +331,12 @@ async function startServer() {
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>${escapeXml(baseUrl)}/</loc>
-${imagesXml}
+${webpImagesXml}
+${pngImagesXml}
   </url>
   <url>
     <loc>${escapeXml(baseUrl)}/blog/from-bedroom-beats-to-paris-runways-sebastian-markiewicz</loc>
-${imagesXml}
+${webpImagesXml}
   </url>
 </urlset>`;
     res.setHeader('Access-Control-Allow-Origin', '*');
@@ -666,6 +707,10 @@ ${(linkedShoots || [])
     express.static(path.resolve(process.cwd(), 'public/assets/aistudio'), {
       maxAge: '365d',
       immutable: true,
+      setHeaders: (res) => {
+        res.setHeader('X-Robots-Tag', 'all');
+        res.setHeader('Access-Control-Allow-Origin', '*');
+      },
     })
   );
 
@@ -701,16 +746,37 @@ ${(linkedShoots || [])
           const articleUrl = `${baseUrl}/blog/from-bedroom-beats-to-paris-runways-sebastian-markiewicz`;
           const articleImg = `${baseUrl}/assets/aistudio/image_e65c65a0.png`;
           let html = fs.readFileSync(indexPath, 'utf-8');
-          html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeXml(articleTitle)}</title>`);
-          html = html.replace('/assets/aistudio/image_2dfd57c7.webp', '/assets/aistudio/image_e65c65a0.webp');
-          html = html.replace(
-            '/assets/aistudio/image_2dfd57c7-640.webp 640w, /assets/aistudio/image_2dfd57c7.webp 960w',
-            '/assets/aistudio/image_e65c65a0-640.webp 640w, /assets/aistudio/image_e65c65a0.webp 960w'
-          );
-          html = html.replace(
-            '</head>',
-            `<link rel="canonical" href="${escapeXml(articleUrl)}" />\n<meta property="og:url" content="${escapeXml(articleUrl)}" />\n<meta property="og:type" content="article" />\n<meta property="og:title" content="${escapeXml(articleTitle)}" />\n<meta property="og:description" content="${escapeXml(articleDesc)}" />\n<meta property="og:image" content="${escapeXml(articleImg)}" />\n</head>`
-          );
+          html = html
+            .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeXml(articleTitle)}</title>`)
+            .replace(
+              /<link rel="canonical" href="[^"]*"\s*\/>/,
+              `<link rel="canonical" href="${escapeXml(articleUrl)}" />`
+            )
+            .replace(
+              /<meta property="og:type" content="[^"]*"\s*\/>/,
+              `<meta property="og:type" content="article" />`
+            )
+            .replace(
+              /<meta property="og:url" content="[^"]*"\s*\/>/,
+              `<meta property="og:url" content="${escapeXml(articleUrl)}" />`
+            )
+            .replace(
+              /<meta property="og:title" content="[^"]*"\s*\/>/,
+              `<meta property="og:title" content="${escapeXml(articleTitle)}" />`
+            )
+            .replace(
+              /<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/,
+              `<meta property="og:description" content="${escapeXml(articleDesc)}" />`
+            )
+            .replace(
+              /<meta property="og:image" content="[^"]*"\s*\/>/,
+              `<meta property="og:image" content="${escapeXml(articleImg)}" />`
+            )
+            .replace('/assets/aistudio/image_2dfd57c7.webp', '/assets/aistudio/image_e65c65a0.webp')
+            .replace(
+              '/assets/aistudio/image_2dfd57c7-640.webp 640w, /assets/aistudio/image_2dfd57c7.webp 960w',
+              '/assets/aistudio/image_e65c65a0-640.webp 640w, /assets/aistudio/image_e65c65a0.webp 960w'
+            );
           res.type('html').send(html);
           return;
         } catch {

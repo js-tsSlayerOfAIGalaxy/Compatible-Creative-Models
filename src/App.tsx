@@ -367,6 +367,14 @@ export default function App() {
             >
               sitemap.xml
             </a>
+            <a
+              href="/image-sitemap.xml"
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-zinc-200 transition-colors"
+            >
+              image-sitemap.xml
+            </a>
             <button
               type="button"
               onClick={() => setBookingOpen(true)}

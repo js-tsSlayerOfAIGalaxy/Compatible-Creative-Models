@@ -10,6 +10,18 @@ function setMetaContent(selector: string, attribute: 'name' | 'property', key: s
   el.setAttribute('content', content);
 }
 
+function toPreferredWebpUrl(rawUrl: string, origin: string): string {
+  if (!rawUrl) return rawUrl;
+  const resolved =
+    rawUrl.startsWith('http') || rawUrl.startsWith('data:')
+      ? rawUrl
+      : `${origin}${rawUrl}`;
+  if (resolved.includes('/assets/aistudio/') && resolved.endsWith('.png')) {
+    return resolved.replace(/\.png$/, '.webp');
+  }
+  return resolved;
+}
+
 export function buildJsonLdPayload(
   profile: ModelProfile,
   shoots: PortfolioShoot[],
@@ -18,11 +30,8 @@ export function buildJsonLdPayload(
 ) {
   const personId = `${origin}/#model`;
 
-  const logoUrl = profile.logoUrl
-    ? profile.logoUrl.startsWith('http') || profile.logoUrl.startsWith('data:')
-      ? profile.logoUrl
-      : `${origin}${profile.logoUrl}`
-    : undefined;
+  const logoUrl = profile.logoUrl ? toPreferredWebpUrl(profile.logoUrl, origin) : undefined;
+  const heroWebpUrl = toPreferredWebpUrl(profile.heroImage, origin);
 
   const personNode = {
     '@type': 'Person',
@@ -33,7 +42,7 @@ export function buildJsonLdPayload(
     description: profile.seoDescription,
     url: origin,
     email: `mailto:${profile.email}`,
-    image: profile.heroImage.startsWith('http') ? profile.heroImage : `${origin}${profile.heroImage}`,
+    image: heroWebpUrl,
     homeLocation: {
       '@type': 'Place',
       name: profile.location,
@@ -43,7 +52,7 @@ export function buildJsonLdPayload(
       name: profile.agency,
       alternateName: 'Sebastian Markiewicz - Compatible Creative',
       url: 'https://www.compatiblecreative.co.uk/',
-      ...(logoUrl ? { logo: logoUrl } : {}),
+      ...(logoUrl ? { logo: { '@type': 'ImageObject', url: logoUrl } } : {}),
     },
     knowsAbout: profile.targetKeywords,
     sameAs: profile.sameAs.filter(Boolean),
@@ -54,24 +63,31 @@ export function buildJsonLdPayload(
     '@id': `${origin}/#lookbook`,
     name: `${profile.name} — Editorial Lookbook & Runway Archive`,
     about: { '@id': personId },
-    associatedMedia: shoots.map((shoot) => ({
-      '@type': 'ImageObject',
-      name: shoot.title,
-      caption: shoot.caption,
-      description: shoot.altText,
-      contentUrl: shoot.imageUrl.startsWith('http') || shoot.imageUrl.startsWith('data:')
-        ? shoot.imageUrl
-        : `${origin}${shoot.imageUrl}`,
-      creator: {
-        '@type': 'Person',
-        name: shoot.photographer,
-      },
-      contentLocation: {
-        '@type': 'Place',
-        name: shoot.location,
-      },
-      keywords: shoot.seoKeywords.join(', '),
-    })),
+    associatedMedia: shoots.map((shoot) => {
+      const contentUrl = toPreferredWebpUrl(shoot.imageUrl, origin);
+      const isWebp = contentUrl.endsWith('.webp');
+      return {
+        '@type': 'ImageObject',
+        name: shoot.title,
+        caption: shoot.caption,
+        description: shoot.altText,
+        contentUrl,
+        ...(isWebp ? { encodingFormat: 'image/webp' } : {}),
+        acquireLicensePage: `${origin}/#comp-card`,
+        copyrightNotice: `© 2026 ${profile.name} / ${profile.agency}`,
+        creditText: `${profile.name} — ${profile.agency} & Markiewicz Creative Models`,
+        representativeOfPage: true,
+        creator: {
+          '@type': 'Person',
+          name: profile.name,
+        },
+        contentLocation: {
+          '@type': 'Place',
+          name: shoot.location,
+        },
+        keywords: shoot.seoKeywords.join(', '),
+      };
+    }),
   };
 
   const blogNode = {
@@ -83,11 +99,7 @@ export function buildJsonLdPayload(
     blogPost: articles.map((article) => {
       const linkedImages = shoots
         .filter((s) => article.linkedShootIds.includes(s.id))
-        .map((s) =>
-          s.imageUrl.startsWith('http') || s.imageUrl.startsWith('data:')
-            ? s.imageUrl
-            : `${origin}${s.imageUrl}`
-        );
+        .map((s) => toPreferredWebpUrl(s.imageUrl, origin));
       return {
         '@type': 'BlogPosting',
         '@id': `${origin}/blog/${article.slug}`,
@@ -102,7 +114,7 @@ export function buildJsonLdPayload(
           'Markiewicz Creative Models',
           'Compatible Music',
         ].join(', '),
-        image: linkedImages.length > 0 ? linkedImages : [`${origin}${profile.heroImage}`],
+        image: linkedImages.length > 0 ? linkedImages : [heroWebpUrl],
         author: { '@id': personId },
         publisher: {
           '@type': 'Organization',
@@ -138,10 +150,7 @@ export function syncDocumentSeo(
     ? shoots.find((s) => activeArticle.linkedShootIds.includes(s.id))
     : undefined;
   const leadImageRaw = articleLeadShoot?.imageUrl || profile.heroImage;
-  const leadImageUrl =
-    leadImageRaw.startsWith('http') || leadImageRaw.startsWith('data:')
-      ? leadImageRaw
-      : `${origin}${leadImageRaw}`;
+  const leadImageUrl = toPreferredWebpUrl(leadImageRaw, origin);
 
   const pageTitle = activeArticle
     ? `${activeArticle.title} | Compatible Creative Blog`

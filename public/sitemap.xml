@@ -1,22 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://compatible-creative-models.vercel.app/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://compatible-creative-models.vercel.app/assets/aistudio/image_2dfd57c7.webp</image:loc>
+      <image:title>Sebastian Markiewicz — Athletic Studio Portrait | Compatible Creative</image:title>
+      <image:caption>Sebastian Markiewicz modeling portrait for Compatible Creative and Markiewicz Creative Models.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://compatible-creative-models.vercel.app/assets/aistudio/image_e65c65a0.webp</image:loc>
+      <image:title>Sebastian Markiewicz — Catwalk &amp; Runway Presentation | Compatible Creative</image:title>
+      <image:caption>Sebastian Markiewicz walking the fashion week catwalk runway for Compatible Creative and Markiewicz Creative Models.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://compatible-creative-models.vercel.app/blog</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://compatible-creative-models.vercel.app/blog/from-bedroom-beats-to-paris-runways-sebastian-markiewicz</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://compatible-creative-models.vercel.app/assets/aistudio/image_e65c65a0.webp</image:loc>
+      <image:title>From Bedroom Beats to Paris Runways: The Unlikely Reinvention of Sebastian Markiewicz</image:title>
+      <image:caption>Sebastian Markiewicz walking the runway catwalk for Compatible Creative and Markiewicz Creative Models.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://compatible-creative-models.vercel.app/assets/aistudio/image_2dfd57c7.webp</image:loc>
+      <image:title>Sebastian Markiewicz — Studio Fit &amp; Intimate Apparel Portrait</image:title>
+      <image:caption>Sebastian Markiewicz studio frame for Compatible Creative and Markiewicz Creative Models.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://compatible-creative-models.vercel.app/blog/compatible-creative-sebastian-markiewicz-catwalk-runway-notes</loc>
@@ -44,7 +65,7 @@
   </url>
   <url>
     <loc>https://compatible-creative-models.vercel.app/feed.xml</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>

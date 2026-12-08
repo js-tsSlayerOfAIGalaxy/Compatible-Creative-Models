@@ -1,4 +1,10 @@
 User-agent: *
 Allow: /
+Allow: /assets/
+
+User-agent: Googlebot-Image
+Allow: /
+Allow: /assets/
+
 Sitemap: https://compatible-creative-models.vercel.app/sitemap.xml
 Sitemap: https://compatible-creative-models.vercel.app/image-sitemap.xml
