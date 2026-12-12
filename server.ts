@@ -249,6 +249,11 @@ async function startServer() {
       <image:title>Sebastian Markiewicz — Catwalk &amp; Runway Presentation | Compatible Creative</image:title>
       <image:caption>Sebastian Markiewicz walking the fashion week catwalk runway for Compatible Creative and Markiewicz Creative Models.</image:caption>
     </image:image>
+    <image:image>
+      <image:loc>${escapeXml(baseUrl)}/assets/aistudio/image_62db7773.webp</image:loc>
+      <image:title>Compatible Creative Models — Sebastian Markiewicz Portfolio Page Thumbnail</image:title>
+      <image:caption>Homepage preview thumbnail for Sebastian Markiewicz official portfolio with Compatible Creative and Markiewicz Creative Models.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>${escapeXml(baseUrl)}/blog</loc>
@@ -325,6 +330,12 @@ async function startServer() {
   <url>
     <loc>${escapeXml(baseUrl)}/</loc>
 ${webpImagesXml}
+    <image:image>
+      <image:loc>${escapeXml(`${baseUrl}/assets/aistudio/image_62db7773.webp`)}</image:loc>
+      <image:title>Compatible Creative Models — Sebastian Markiewicz Portfolio Page Thumbnail</image:title>
+      <image:caption>Official homepage preview thumbnail of Sebastian Markiewicz modeling portfolio represented by Compatible Creative and Markiewicz Creative Models.</image:caption>
+      <image:license>${escapeXml(baseUrl)}/#comp-card</image:license>
+    </image:image>
   </url>
   <url>
     <loc>${escapeXml(baseUrl)}/blog</loc>

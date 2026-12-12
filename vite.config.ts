@@ -94,6 +94,10 @@ export default defineConfig(() => {
               )
               .replace(/<link rel="canonical" href="[^"]*"\s*\/>/, `<link rel="canonical" href="${articleUrl}" />`)
               .replace(
+                /<meta\s+name="thumbnail"\s+content="[^"]*"\s*\/>/,
+                `<meta name="thumbnail" content="${fullLeadWebpUrl}" />`
+              )
+              .replace(
                 /<link rel="image_src" href="[^"]*"\s*\/>/,
                 `<link rel="image_src" href="${fullLeadWebpUrl}" />`
               )

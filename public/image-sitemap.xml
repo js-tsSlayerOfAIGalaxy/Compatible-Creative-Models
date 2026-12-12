@@ -29,6 +29,13 @@
       <image:caption>Crimson and ink visual monograph created for Sebastian Markiewicz under Compatible Creative and Markiewicz Creative Models.</image:caption>
       <image:geo_location>New York, United States</image:geo_location>
     </image:image>
+    <image:image>
+      <image:loc>https://compatible-creative-models.vercel.app/assets/aistudio/image_62db7773.webp</image:loc>
+      <image:title>Compatible Creative Models — Sebastian Markiewicz Portfolio Page Thumbnail</image:title>
+      <image:caption>Official homepage preview thumbnail of Sebastian Markiewicz modeling portfolio represented by Compatible Creative and Markiewicz Creative Models.</image:caption>
+      <image:geo_location>London, United Kingdom</image:geo_location>
+      <image:license>https://compatible-creative-models.vercel.app/#comp-card</image:license>
+    </image:image>
   </url>
   <url>
     <loc>https://compatible-creative-models.vercel.app/blog</loc>

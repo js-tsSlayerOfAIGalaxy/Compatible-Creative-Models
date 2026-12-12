@@ -32,6 +32,39 @@ export function buildJsonLdPayload(
 
   const logoUrl = profile.logoUrl ? toPreferredWebpUrl(profile.logoUrl, origin) : undefined;
   const heroWebpUrl = toPreferredWebpUrl(profile.heroImage, origin);
+  const pageThumbnailUrl = `${origin}/assets/aistudio/image_62db7773.webp`;
+
+  const websiteNode = {
+    '@type': 'WebSite',
+    '@id': `${origin}/#website`,
+    url: `${origin}/`,
+    name: 'Compatible Creative Models',
+    alternateName: `Compatible Creative — ${profile.name}`,
+    thumbnailUrl: pageThumbnailUrl,
+  };
+
+  const webPageNode = {
+    '@type': 'WebPage',
+    '@id': `${origin}/#webpage`,
+    url: `${origin}/`,
+    name: profile.seoTitle,
+    description: profile.seoDescription,
+    isPartOf: { '@id': `${origin}/#website` },
+    about: { '@id': personId },
+    thumbnailUrl: pageThumbnailUrl,
+    primaryImageOfPage: {
+      '@type': 'ImageObject',
+      '@id': `${origin}/#page-thumbnail`,
+      url: pageThumbnailUrl,
+      contentUrl: pageThumbnailUrl,
+      thumbnailUrl: pageThumbnailUrl,
+      encodingFormat: 'image/webp',
+      width: 500,
+      height: 348,
+      name: `${profile.agency} — ${profile.name} Portfolio Page Thumbnail`,
+      caption: `Official portfolio page preview thumbnail for ${profile.name} with ${profile.agency} and Markiewicz Creative Models.`,
+    },
+  };
 
   const personNode = {
     '@type': 'Person',
@@ -131,7 +164,7 @@ export function buildJsonLdPayload(
 
   return {
     '@context': 'https://schema.org',
-    '@graph': [personNode, galleryNode, blogNode],
+    '@graph': [websiteNode, webPageNode, personNode, galleryNode, blogNode],
   };
 }
 
@@ -167,6 +200,12 @@ export function syncDocumentSeo(
   document.title = pageTitle;
   setMetaContent('meta[name="description"]', 'name', 'description', pageDescription);
   setMetaContent('meta[name="keywords"]', 'name', 'keywords', profile.targetKeywords.join(', '));
+  setMetaContent(
+    'meta[name="thumbnail"]',
+    'name',
+    'thumbnail',
+    activeArticle ? leadImageUrl : `${origin}/assets/aistudio/image_62db7773.webp`
+  );
   setMetaContent('meta[property="og:type"]', 'property', 'og:type', activeArticle ? 'article' : 'website');
   setMetaContent('meta[property="og:title"]', 'property', 'og:title', pageTitle);
   setMetaContent('meta[property="og:description"]', 'property', 'og:description', pageDescription);
