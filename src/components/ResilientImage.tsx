@@ -7,6 +7,7 @@ interface ResilientImageProps {
   title?: string;
   className?: string;
   priority?: boolean;
+  eager?: boolean;
   sizes?: string;
   width?: number;
   height?: number;
@@ -54,6 +55,7 @@ export function ResilientImage({
   title,
   className = '',
   priority = false,
+  eager = false,
   sizes = '(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 640px',
   width,
   height,
@@ -77,6 +79,7 @@ export function ResilientImage({
   const webpEntry = RESPONSIVE_WEBP_MAP[normalized];
   const imgWidth = width ?? webpEntry?.width;
   const imgHeight = height ?? webpEntry?.height;
+  const loadingMode = priority || eager ? 'eager' : 'lazy';
 
   if (webpEntry) {
     return (
@@ -87,7 +90,7 @@ export function ResilientImage({
           alt={alt}
           width={imgWidth}
           height={imgHeight}
-          loading={priority ? 'eager' : 'lazy'}
+          loading={loadingMode}
           fetchPriority={priority ? 'high' : 'auto'}
           decoding={priority ? 'sync' : 'async'}
           referrerPolicy="no-referrer"
@@ -104,7 +107,7 @@ export function ResilientImage({
       alt={alt}
       width={imgWidth}
       height={imgHeight}
-      loading={priority ? 'eager' : 'lazy'}
+      loading={loadingMode}
       fetchPriority={priority ? 'high' : 'auto'}
       decoding={priority ? 'sync' : 'async'}
       referrerPolicy="no-referrer"

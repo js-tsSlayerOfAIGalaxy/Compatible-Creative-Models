@@ -29,15 +29,18 @@
       <image:caption>Crimson and ink visual monograph created for Sebastian Markiewicz under Compatible Creative and Markiewicz Creative Models.</image:caption>
       <image:geo_location>New York, United States</image:geo_location>
     </image:image>
+  </url>
+  <url>
+    <loc>https://compatible-creative-models.vercel.app/blog</loc>
     <image:image>
-      <image:loc>https://compatible-creative-models.vercel.app/assets/aistudio/image_2dfd57c7.png</image:loc>
-      <image:title>Sebastian Markiewicz — Full-Resolution Athletic Studio Portrait | Compatible Creative</image:title>
-      <image:caption>Full-resolution studio frame of Sebastian Markiewicz for Compatible Creative and Markiewicz Creative Models.</image:caption>
+      <image:loc>https://compatible-creative-models.vercel.app/assets/aistudio/image_e65c65a0.webp</image:loc>
+      <image:title>From Bedroom Beats to Paris Runways: Sebastian Markiewicz Catwalk Presentation</image:title>
+      <image:caption>Lead lookbook &amp; runway story image for Sebastian Markiewicz at Compatible Creative Models.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://compatible-creative-models.vercel.app/assets/aistudio/image_e65c65a0.png</image:loc>
-      <image:title>Sebastian Markiewicz — Full-Resolution Catwalk &amp; Runway Presentation | Compatible Creative</image:title>
-      <image:caption>Full-resolution catwalk runway frame featuring Sebastian Markiewicz for Compatible Creative and Markiewicz Creative Models.</image:caption>
+      <image:loc>https://compatible-creative-models.vercel.app/assets/aistudio/image_2dfd57c7.webp</image:loc>
+      <image:title>Sebastian Markiewicz — Studio Fit Portrait | Compatible Creative</image:title>
+      <image:caption>Studio athletic portrait featured on the Compatible Creative blog.</image:caption>
     </image:image>
   </url>
   <url>

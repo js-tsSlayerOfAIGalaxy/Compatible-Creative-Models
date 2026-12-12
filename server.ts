@@ -318,13 +318,6 @@ async function startServer() {
       <image:license>${escapeXml(baseUrl)}/#comp-card</image:license>
     </image:image>`
     ).join('\n');
-    const pngImagesXml = PORTFOLIO_PLATES.map(
-      (plate) => `    <image:image>
-      <image:loc>${escapeXml(`${baseUrl}${plate.imagePath}`)}</image:loc>
-      <image:title>${escapeXml(`${plate.title} (Full-Res)`)}</image:title>
-      <image:caption>${escapeXml(`${plate.caption} Keywords: ${REQUIRED_KEYWORDS.join(', ')}`)}</image:caption>
-    </image:image>`
-    ).join('\n');
 
     const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
@@ -332,7 +325,10 @@ async function startServer() {
   <url>
     <loc>${escapeXml(baseUrl)}/</loc>
 ${webpImagesXml}
-${pngImagesXml}
+  </url>
+  <url>
+    <loc>${escapeXml(baseUrl)}/blog</loc>
+${webpImagesXml}
   </url>
   <url>
     <loc>${escapeXml(baseUrl)}/blog/from-bedroom-beats-to-paris-runways-sebastian-markiewicz</loc>

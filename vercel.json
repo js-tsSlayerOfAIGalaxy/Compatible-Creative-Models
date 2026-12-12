@@ -1,9 +1,12 @@
 {
+  "cleanUrls": true,
   "rewrites": [
     { "source": "/feed", "destination": "/feed.xml" },
     { "source": "/rss", "destination": "/rss.xml" },
-    { "source": "/blog", "destination": "/index.html" },
-    { "source": "/blog/:path*", "destination": "/index.html" }
+    {
+      "source": "/blog/:slug((?!from-bedroom-beats-to-paris-runways-sebastian-markiewicz$|compatible-creative-sebastian-markiewicz-catwalk-runway-notes$|compatible-music-sebastian-markiewicz-sound-and-runway$|building-authoritative-backlinks-compatible-creative$|high-key-studio-streetwear-casting-notes-sebastian-markiewicz$)[^/]+)",
+      "destination": "/index.html"
+    }
   ],
   "headers": [
     {

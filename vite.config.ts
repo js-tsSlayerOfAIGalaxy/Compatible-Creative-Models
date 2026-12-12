@@ -3,6 +3,22 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
+import {DEFAULT_ARTICLES, DEFAULT_SHOOTS} from './src/data/defaultPortfolio.ts';
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function toWebp(imageUrl: string): string {
+  if (imageUrl.includes('/assets/aistudio/') && imageUrl.endsWith('.png')) {
+    return imageUrl.replace(/\.png$/, '.webp');
+  }
+  return imageUrl;
+}
 
 export default defineConfig(() => {
   return {
@@ -24,6 +40,92 @@ export default defineConfig(() => {
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          }
+
+          // Pre-render route-specific HTML shells for /blog and /blog/:slug so static hosts
+          // (like Vercel) serve exact canonical URLs, article meta, and LCP WebP preloads
+          // immediately in raw HTML without waiting for JavaScript execution.
+          const indexHtmlPath = path.join(distDir, 'index.html');
+          if (!fs.existsSync(indexHtmlPath)) {
+            return;
+          }
+          const baseHtml = fs.readFileSync(indexHtmlPath, 'utf-8');
+          const siteOrigin = 'https://compatible-creative-models.vercel.app';
+
+          const blogIndexUrl = `${siteOrigin}/blog`;
+          const blogIndexTitle = 'Blog — Sebastian Markiewicz | Compatible Creative Models';
+          const blogIndexDesc =
+            'Editorial dispatches, Paris runway features, SEO case studies, and Compatible Music highlights by Sebastian Markiewicz and Compatible Creative.';
+          const blogIndexHtml = baseHtml
+            .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(blogIndexTitle)}</title>`)
+            .replace(
+              /<meta\s+name="description"\s+content="[^"]*"\s*\/>/,
+              `<meta name="description" content="${escapeHtml(blogIndexDesc)}" />`
+            )
+            .replace(/<link rel="canonical" href="[^"]*"\s*\/>/, `<link rel="canonical" href="${blogIndexUrl}" />`)
+            .replace(/<meta property="og:url" content="[^"]*"\s*\/>/, `<meta property="og:url" content="${blogIndexUrl}" />`)
+            .replace(/<meta property="og:title" content="[^"]*"\s*\/>/, `<meta property="og:title" content="${escapeHtml(blogIndexTitle)}" />`)
+            .replace(
+              /<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/,
+              `<meta property="og:description" content="${escapeHtml(blogIndexDesc)}" />`
+            );
+
+          fs.mkdirSync(path.join(distDir, 'blog'), {recursive: true});
+          fs.writeFileSync(path.join(distDir, 'blog.html'), blogIndexHtml, 'utf-8');
+          fs.writeFileSync(path.join(distDir, 'blog', 'index.html'), blogIndexHtml, 'utf-8');
+
+          for (const article of DEFAULT_ARTICLES) {
+            const leadShoot = DEFAULT_SHOOTS.find((s) => article.linkedShootIds.includes(s.id));
+            const leadWebp = leadShoot ? toWebp(leadShoot.imageUrl) : '/assets/aistudio/image_e65c65a0.webp';
+            const leadWebp640 = leadWebp.endsWith('image_e65c65a0.webp')
+              ? '/assets/aistudio/image_e65c65a0-640.webp 640w, /assets/aistudio/image_e65c65a0.webp 960w'
+              : leadWebp.endsWith('image_2dfd57c7.webp')
+              ? '/assets/aistudio/image_2dfd57c7-640.webp 640w, /assets/aistudio/image_2dfd57c7.webp 960w'
+              : '';
+            const articleUrl = `${siteOrigin}/blog/${article.slug}`;
+            const fullLeadWebpUrl = `${siteOrigin}${leadWebp}`;
+            const articleTitle = `${article.title} | Compatible Creative Blog`;
+
+            let routeHtml = baseHtml
+              .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(articleTitle)}</title>`)
+              .replace(
+                /<meta\s+name="description"\s+content="[^"]*"\s*\/>/,
+                `<meta name="description" content="${escapeHtml(article.metaDescription)}" />`
+              )
+              .replace(/<link rel="canonical" href="[^"]*"\s*\/>/, `<link rel="canonical" href="${articleUrl}" />`)
+              .replace(
+                /<link rel="image_src" href="[^"]*"\s*\/>/,
+                `<link rel="image_src" href="${fullLeadWebpUrl}" />`
+              )
+              .replace(/<meta property="og:type" content="[^"]*"\s*\/>/, `<meta property="og:type" content="article" />`)
+              .replace(/<meta property="og:url" content="[^"]*"\s*\/>/, `<meta property="og:url" content="${articleUrl}" />`)
+              .replace(/<meta property="og:title" content="[^"]*"\s*\/>/, `<meta property="og:title" content="${escapeHtml(articleTitle)}" />`)
+              .replace(
+                /<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/,
+                `<meta property="og:description" content="${escapeHtml(article.metaDescription)}" />`
+              )
+              .replace(/<meta name="twitter:title" content="[^"]*"\s*\/>/, `<meta name="twitter:title" content="${escapeHtml(articleTitle)}" />`)
+              .replace(
+                /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/>/,
+                `<meta name="twitter:description" content="${escapeHtml(article.metaDescription)}" />`
+              )
+              .replace(/<meta name="twitter:image" content="[^"]*"\s*\/>/, `<meta name="twitter:image" content="${fullLeadWebpUrl}" />`)
+              .replace(
+                'href="/assets/aistudio/image_2dfd57c7.webp"',
+                `href="${leadWebp}"`
+              );
+
+            if (leadWebp640) {
+              routeHtml = routeHtml.replace(
+                '/assets/aistudio/image_2dfd57c7-640.webp 640w, /assets/aistudio/image_2dfd57c7.webp 960w',
+                leadWebp640
+              );
+            }
+
+            const slugDir = path.join(distDir, 'blog', article.slug);
+            fs.mkdirSync(slugDir, {recursive: true});
+            fs.writeFileSync(path.join(distDir, 'blog', `${article.slug}.html`), routeHtml, 'utf-8');
+            fs.writeFileSync(path.join(slugDir, 'index.html'), routeHtml, 'utf-8');
           }
         },
       },
