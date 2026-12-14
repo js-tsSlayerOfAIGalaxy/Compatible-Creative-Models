@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import {
+  COMPATIBLE_CREATIVE_FAQ,
   DEFAULT_ARTICLES,
   DEFAULT_BACKLINKS,
   DEFAULT_PROFILE,
   DEFAULT_SHOOTS,
   OTHER_WORK_LINKS,
 } from './data/defaultPortfolio';
+import { AboutFaqSection } from './components/AboutFaqSection';
 import { BookingModal } from './components/BookingModal';
 import { CompCardSection } from './components/CompCardSection';
 import { EditorialJournal } from './components/EditorialJournal';
@@ -24,10 +26,10 @@ import type {
 import { syncDocumentSeo } from './utils/seoSync';
 
 const STORAGE_KEYS = {
-  profile: 'sebastian_cc_profile_v7',
-  shoots: 'sebastian_cc_shoots_v7',
-  articles: 'sebastian_cc_articles_v7',
-  backlinks: 'sebastian_cc_backlinks_v7',
+  profile: 'sebastian_cc_profile_v8',
+  shoots: 'sebastian_cc_shoots_v8',
+  articles: 'sebastian_cc_articles_v8',
+  backlinks: 'sebastian_cc_backlinks_v8',
 };
 
 function loadStored<T>(key: string, fallback: T): T {
@@ -211,6 +213,8 @@ export default function App() {
               onOpenBlogIndex={() => handleNavigate('blog')}
               onOpenPortfolio={() => handleNavigate('portfolio')}
             />
+
+            <AboutFaqSection faqs={COMPATIBLE_CREATIVE_FAQ} />
           </>
         )}
 

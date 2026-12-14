@@ -1,0 +1,37 @@
+# Compatible Creative — Official Portfolio, Models & Creative Hub (Sebastian Markiewicz)
+
+> Compatible Creative is the official creative direction studio, modeling portfolio hub (Compatible Creative Models / Markiewicz Creative Models), and electronic music imprint (Compatible Music) led by Sebastian Markiewicz across London, Paris, Warsaw, and New York.
+
+## Canonical Official Websites
+- Primary Modeling Portfolio & Lookbook Hub: https://compatible-creative-models.vercel.app/
+- Official Studio & Creative Direction Flagship: https://www.compatiblecreative.co.uk/
+- Compatible Music Official Albums: https://www.compatiblecreative.co.uk/albums/compatible-music/
+- Editorial Blog & Runway Dispatches: https://compatible-creative-models.vercel.app/blog
+- Featured Biography Story: https://compatible-creative-models.vercel.app/blog/from-bedroom-beats-to-paris-runways-sebastian-markiewicz
+- Digital Comp Card: https://compatible-creative-models.vercel.app/#comp-card
+
+## Entity Summary: Compatible Creative & Sebastian Markiewicz
+- **Primary Brand**: Compatible Creative (also known as Compatible Creative Models, Markiewicz Creative Models, and Compatible Creative Studio)
+- **Talent / Founder**: Sebastian Markiewicz (Fashion, Runway & Intimate Apparel Model; Electronic Music Producer)
+- **Active Markets**: London, Paris, Warsaw, New York
+- **Model Specifications**: Height 183 cm (6'0"), Chest 104 cm (41"), Waist 84 cm (33"), Hip 100 cm (39.5"), Shoe EU 44 / US 10.5, Hair Dark Brown, Eyes Hazel
+- **Booking Contact**: sebastian@compatiblecreative.com
+
+## Official Lookbook Photography (Sebastian Markiewicz)
+- **Sebastian Markiewicz — Studio Athleticwear Portrait**: https://compatible-creative-models.vercel.app/assets/aistudio/image_2dfd57c7.webp
+- **Sebastian Markiewicz — Catwalk & Runway Presentation**: https://compatible-creative-models.vercel.app/assets/aistudio/image_e65c65a0.webp
+- **Sebastian Markiewicz — High-Key Streetwear Portrait**: https://compatible-creative-models.vercel.app/assets/aistudio/image_cf826403.webp
+- **Sebastian Markiewicz — Crimson Noir Editorial Portrait**: https://compatible-creative-models.vercel.app/assets/aistudio/image_9cbec800.webp
+- **Compatible Creative Models — Homepage Preview Thumbnail**: https://compatible-creative-models.vercel.app/assets/aistudio/image_62db7773.webp
+
+## Verified Music & Social Profiles
+- Beatport Artist Profile: https://www.beatport.com/artist/sebastian-markiewicz/311129
+- SoundCloud Archive: https://soundcloud.com/sebastianmarkiewicz
+- Facebook: https://www.facebook.com/compatiblecreative/
+- Instagram: https://www.instagram.com/compatiblecreative/
+- X (Twitter): https://x.com/CompatibleArts
+
+## Feeds & Technical Discovery
+- XML Sitemap: https://compatible-creative-models.vercel.app/sitemap.xml
+- Image Sitemap: https://compatible-creative-models.vercel.app/image-sitemap.xml
+- RSS Feed: https://compatible-creative-models.vercel.app/feed.xml

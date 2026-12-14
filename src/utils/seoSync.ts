@@ -1,3 +1,4 @@
+import { COMPATIBLE_CREATIVE_FAQ } from '../data/defaultPortfolio';
 import type { JournalArticle, ModelProfile, PortfolioShoot } from '../types';
 
 function setMetaContent(selector: string, attribute: 'name' | 'property', key: string, content: string) {
@@ -29,28 +30,73 @@ export function buildJsonLdPayload(
   origin: string
 ) {
   const personId = `${origin}/#model`;
+  const orgId = `${origin}/#organization`;
+  const websiteId = `${origin}/#website`;
+  const webpageId = `${origin}/#webpage`;
 
   const logoUrl = profile.logoUrl ? toPreferredWebpUrl(profile.logoUrl, origin) : undefined;
   const heroWebpUrl = toPreferredWebpUrl(profile.heroImage, origin);
   const pageThumbnailUrl = `${origin}/assets/aistudio/image_62db7773.webp`;
+  const shootWebpUrls = shoots.map((s) => toPreferredWebpUrl(s.imageUrl, origin));
+
+  const organizationNode = {
+    '@type': ['Organization', 'Brand'],
+    '@id': orgId,
+    name: 'Compatible Creative',
+    alternateName: [
+      'Compatible Creative Models',
+      'Markiewicz Creative Models',
+      'Compatible Creative Studio',
+      'Compatible Music',
+      'Sebastian Markiewicz - Compatible Creative',
+    ],
+    url: `${origin}/`,
+    mainEntityOfPage: `${origin}/`,
+    description: profile.seoDescription,
+    ...(logoUrl
+      ? {
+          logo: {
+            '@type': 'ImageObject',
+            url: logoUrl,
+            contentUrl: logoUrl,
+          },
+        }
+      : {}),
+    founder: { '@id': personId },
+    sameAs: profile.sameAs.filter(Boolean),
+  };
 
   const websiteNode = {
     '@type': 'WebSite',
-    '@id': `${origin}/#website`,
+    '@id': websiteId,
     url: `${origin}/`,
-    name: 'Compatible Creative Models',
-    alternateName: `Compatible Creative — ${profile.name}`,
+    name: 'Compatible Creative',
+    alternateName: ['Compatible Creative Models', `Compatible Creative — ${profile.name}`],
+    publisher: { '@id': orgId },
     thumbnailUrl: pageThumbnailUrl,
   };
 
   const webPageNode = {
-    '@type': 'WebPage',
-    '@id': `${origin}/#webpage`,
+    '@type': ['WebPage', 'ProfilePage'],
+    '@id': webpageId,
     url: `${origin}/`,
     name: profile.seoTitle,
     description: profile.seoDescription,
-    isPartOf: { '@id': `${origin}/#website` },
-    about: { '@id': personId },
+    isPartOf: { '@id': websiteId },
+    mainEntity: { '@id': personId },
+    about: [{ '@id': orgId }, { '@id': personId }],
+    relatedLink: [
+      'https://www.compatiblecreative.co.uk/',
+      'https://www.compatiblecreative.co.uk/albums/compatible-music/',
+      'https://www.beatport.com/artist/sebastian-markiewicz/311129',
+      'https://soundcloud.com/sebastianmarkiewicz',
+    ],
+    significantLink: [
+      `${origin}/blog`,
+      `${origin}/blog/from-bedroom-beats-to-paris-runways-sebastian-markiewicz`,
+      `${origin}/#comp-card`,
+      `${origin}/llms.txt`,
+    ],
     thumbnailUrl: pageThumbnailUrl,
     primaryImageOfPage: {
       '@type': 'ImageObject',
@@ -61,6 +107,7 @@ export function buildJsonLdPayload(
       encodingFormat: 'image/webp',
       width: 500,
       height: 348,
+      about: { '@id': personId },
       name: `${profile.agency} — ${profile.name} Portfolio Page Thumbnail`,
       caption: `Official portfolio page preview thumbnail for ${profile.name} with ${profile.agency} and Markiewicz Creative Models.`,
     },
@@ -72,21 +119,17 @@ export function buildJsonLdPayload(
     name: profile.name,
     alternateName: ['Compatible Creative', 'Markiewicz Creative Models', 'Compatible Music'],
     jobTitle: profile.tagline,
-    description: profile.seoDescription,
-    url: origin,
+    description: profile.bio,
+    url: `${origin}/`,
+    mainEntityOfPage: { '@id': webpageId },
     email: `mailto:${profile.email}`,
-    image: heroWebpUrl,
+    image: Array.from(new Set([heroWebpUrl, ...shootWebpUrls])),
     homeLocation: {
       '@type': 'Place',
       name: profile.location,
     },
-    worksFor: {
-      '@type': 'Organization',
-      name: profile.agency,
-      alternateName: 'Sebastian Markiewicz - Compatible Creative',
-      url: 'https://www.compatiblecreative.co.uk/',
-      ...(logoUrl ? { logo: { '@type': 'ImageObject', url: logoUrl } } : {}),
-    },
+    worksFor: { '@id': orgId },
+    affiliation: { '@id': orgId },
     knowsAbout: profile.targetKeywords,
     sameAs: profile.sameAs.filter(Boolean),
   };
@@ -94,8 +137,9 @@ export function buildJsonLdPayload(
   const galleryNode = {
     '@type': 'ImageGallery',
     '@id': `${origin}/#lookbook`,
-    name: `${profile.name} — Editorial Lookbook & Runway Archive`,
+    name: `${profile.name} — Compatible Creative Lookbook & Runway Archive`,
     about: { '@id': personId },
+    publisher: { '@id': orgId },
     associatedMedia: shoots.map((shoot) => {
       const contentUrl = toPreferredWebpUrl(shoot.imageUrl, origin);
       const isWebp = contentUrl.endsWith('.webp');
@@ -104,12 +148,14 @@ export function buildJsonLdPayload(
         name: shoot.title,
         caption: shoot.caption,
         description: shoot.altText,
+        url: contentUrl,
         contentUrl,
         ...(isWebp ? { encodingFormat: 'image/webp' } : {}),
         acquireLicensePage: `${origin}/#comp-card`,
         copyrightNotice: `© 2026 ${profile.name} / ${profile.agency}`,
         creditText: `${profile.name} — ${profile.agency} & Markiewicz Creative Models`,
         representativeOfPage: true,
+        about: { '@id': personId },
         creator: {
           '@type': 'Person',
           name: profile.name,
@@ -123,12 +169,26 @@ export function buildJsonLdPayload(
     }),
   };
 
+  const faqNode = {
+    '@type': 'FAQPage',
+    '@id': `${origin}/#faq`,
+    mainEntity: COMPATIBLE_CREATIVE_FAQ.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  };
+
   const blogNode = {
     '@type': 'Blog',
     '@id': `${origin}/blog`,
     name: 'Compatible Creative Blog — Sebastian Markiewicz',
     url: `${origin}/blog`,
     author: { '@id': personId },
+    publisher: { '@id': orgId },
     blogPost: articles.map((article) => {
       const linkedImages = shoots
         .filter((s) => article.linkedShootIds.includes(s.id))
@@ -149,11 +209,7 @@ export function buildJsonLdPayload(
         ].join(', '),
         image: linkedImages.length > 0 ? linkedImages : [heroWebpUrl],
         author: { '@id': personId },
-        publisher: {
-          '@type': 'Organization',
-          name: profile.agency,
-          ...(logoUrl ? { logo: { '@type': 'ImageObject', url: logoUrl } } : {}),
-        },
+        publisher: { '@id': orgId },
         mainEntityOfPage: {
           '@type': 'WebPage',
           '@id': `${origin}/blog/${article.slug}`,
@@ -164,7 +220,7 @@ export function buildJsonLdPayload(
 
   return {
     '@context': 'https://schema.org',
-    '@graph': [websiteNode, webPageNode, personNode, galleryNode, blogNode],
+    '@graph': [organizationNode, websiteNode, webPageNode, personNode, galleryNode, faqNode, blogNode],
   };
 }
 

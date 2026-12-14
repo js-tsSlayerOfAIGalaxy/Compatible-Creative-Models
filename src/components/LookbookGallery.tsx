@@ -53,7 +53,7 @@ export function LookbookGallery({ shoots }: LookbookGalleryProps) {
               Compatible Creative Models · Curated Talent &amp; Art Archive
             </p>
             <h2 className="font-display text-3xl lg:text-4xl font-normal text-zinc-100 tracking-tight">
-              Compatible Creative Models Lookbook
+              Sebastian Markiewicz — Compatible Creative Lookbook
             </h2>
           </div>
 

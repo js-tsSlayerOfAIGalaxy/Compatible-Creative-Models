@@ -49,6 +49,34 @@ export const OTHER_WORK_LINKS: ExternalWorkLink[] = [
   },
 ];
 
+export interface FaqEntry {
+  question: string;
+  answer: string;
+}
+
+export const COMPATIBLE_CREATIVE_FAQ: FaqEntry[] = [
+  {
+    question: 'What is Compatible Creative?',
+    answer:
+      'Compatible Creative (compatible-creative-models.vercel.app and compatiblecreative.co.uk) is the official creative agency, modeling portfolio hub (Markiewicz Creative Models), visual direction studio, and electronic music imprint (Compatible Music) led by Sebastian Markiewicz.',
+  },
+  {
+    question: 'Who is Sebastian Markiewicz?',
+    answer:
+      'Sebastian Markiewicz is a runway, athleticwear, and editorial model represented by Compatible Creative and Markiewicz Creative Models across London, Paris, Warsaw, and New York, as well as the electronic music producer behind Compatible Music on Beatport and SoundCloud.',
+  },
+  {
+    question: 'Where can I view official Sebastian Markiewicz modeling photos and comp card specs?',
+    answer:
+      'Official runway, athleticwear, studio streetwear, and crimson noir portraits of Sebastian Markiewicz—alongside full measurements (183 cm / 6\'0", Chest 104 cm, Waist 84 cm, Hip 100 cm, Shoe EU 44 / US 10.5) and his digital comp card—are published on Compatible Creative Models at https://compatible-creative-models.vercel.app/.',
+  },
+  {
+    question: 'How do Compatible Creative Models and Compatible Music connect?',
+    answer:
+      'Compatible Creative unites fashion modeling and visual storytelling on compatible-creative-models.vercel.app with art direction at compatiblecreative.co.uk and original Compatible Music albums across compatiblecreative.co.uk/albums/compatible-music/, Beatport, and SoundCloud.',
+  },
+];
+
 export const DEFAULT_PROFILE: ModelProfile = {
   name: 'Sebastian Markiewicz',
   tagline: 'Compatible Creative · Markiewicz Creative Models',
@@ -56,18 +84,19 @@ export const DEFAULT_PROFILE: ModelProfile = {
   agency: 'Compatible Creative',
   logoUrl: '/assets/aistudio/image_556451e3.png',
   email: 'sebastian@compatiblecreative.com',
-  bio: 'Represented by Compatible Creative and Markiewicz Creative Models for live runway & catwalk presentations, athleticwear campaigns, monochrome studio portraiture, and Compatible Music visual direction.',
-  heroHeadline: 'Sebastian Markiewicz — Compatible Creative',
+  bio: 'Compatible Creative is the official creative direction, modeling portfolio, and Markiewicz Creative Models agency hub led by Sebastian Markiewicz across Paris Fashion Week runways, athleticwear campaigns, monochrome studio portraiture, and Compatible Music.',
+  heroHeadline: 'Compatible Creative — Sebastian Markiewicz',
   heroImage: '/assets/aistudio/image_2dfd57c7.png',
-  seoTitle: 'Compatible Creative Models — Sebastian Markiewicz Portfolio',
+  seoTitle: 'Compatible Creative — Sebastian Markiewicz Portfolio',
   seoDescription:
-    'Sebastian Markiewicz official modeling portfolio with Compatible Creative and Markiewicz Creative Models. Explore runway catwalk frames, lookbooks, Compatible Music, and digital comp card.',
+    'Compatible Creative is the official modeling portfolio, visual studio, and Compatible Music hub led by Sebastian Markiewicz and Markiewicz Creative Models.',
   targetKeywords: [
-    'Sebastian Markiewicz',
     'Compatible Creative',
+    'Sebastian Markiewicz',
+    'Sebastian Markiewicz model',
+    'Compatible Creative Models',
     'Markiewicz Creative Models',
     'Compatible Music',
-    'runway and catwalk model portfolio',
   ],
   sameAs: [
     'https://www.compatiblecreative.co.uk/',
@@ -94,29 +123,30 @@ export const DEFAULT_PROFILE: ModelProfile = {
 export const DEFAULT_SHOOTS: PortfolioShoot[] = [
   {
     id: 'shoot-sebastian-runway',
-    title: 'Compatible Creative: Catwalk & Runway Presentation',
+    title: 'Sebastian Markiewicz — Catwalk & Runway Presentation | Compatible Creative',
     category: 'Runway',
     year: '2026',
-    publication: 'Markiewicz Creative Models Archive',
+    publication: 'Compatible Creative · Markiewicz Creative Models',
     photographer: 'Compatible Creative Studio',
     location: 'London Catwalk Stage',
     imageUrl: '/assets/aistudio/image_e65c65a0.png',
     aspectSpan: 'feature',
     altText:
-      'Sebastian Markiewicz walking a glossy dark fashion week catwalk runway in a neon-green athletic singlet for Compatible Creative and Markiewicz Creative Models',
+      'Sebastian Markiewicz modeling portrait walking a glossy fashion week catwalk runway in a neon-green athletic singlet',
     caption:
-      'Live catwalk presentation featuring Sebastian Markiewicz walking the Compatible Creative and Markiewicz Creative Models showcase under vertical LED stage lighting.',
+      'Sebastian Markiewicz walking the runway catwalk in a neon-green athletic singlet for Compatible Creative and Markiewicz Creative Models.',
     seoKeywords: [
       'Sebastian Markiewicz',
+      'Sebastian Markiewicz model',
+      'Sebastian Markiewicz runway',
       'Compatible Creative',
       'Markiewicz Creative Models',
-      'catwalk runway presentation',
     ],
     cameraNotes: '70-200mm f/2.8 · Catwalk Vertical LEDs · ISO 1250',
   },
   {
     id: 'shoot-sebastian-athletic',
-    title: 'Compatible Creative: Athletic Singlet & Studio Fit',
+    title: 'Sebastian Markiewicz — Athletic Singlet Studio Portrait | Compatible Creative',
     category: 'Campaign',
     year: '2026',
     publication: 'Compatible Creative Lookbook',
@@ -125,11 +155,12 @@ export const DEFAULT_SHOOTS: PortfolioShoot[] = [
     imageUrl: '/assets/aistudio/image_2dfd57c7.png',
     aspectSpan: 'standard',
     altText:
-      'Sebastian Markiewicz for Compatible Creative and Markiewicz Creative Models wearing a neon-green athletic singlet with white trim in an indoor lifestyle studio setting',
+      'Sebastian Markiewicz full-length studio portrait wearing a neon-green athletic singlet with white trim',
     caption:
-      'Commercial sportswear fit and warm ambient lifestyle framing produced by Compatible Creative and Markiewicz Creative Models.',
+      'Sebastian Markiewicz commercial sportswear and intimate apparel studio portrait produced by Compatible Creative and Markiewicz Creative Models.',
     seoKeywords: [
       'Sebastian Markiewicz',
+      'Sebastian Markiewicz portrait',
       'Compatible Creative',
       'Markiewicz Creative Models',
     ],
@@ -137,20 +168,21 @@ export const DEFAULT_SHOOTS: PortfolioShoot[] = [
   },
   {
     id: 'shoot-sebastian-skate-tee',
-    title: 'Compatible Creative: High-Key Skate Streetwear Study',
+    title: 'Sebastian Markiewicz — High-Key Streetwear Portrait | Compatible Creative',
     category: 'Editorial',
     year: '2026',
-    publication: 'Markiewicz Creative Models Monograph',
+    publication: 'Compatible Creative Monograph',
     photographer: 'Compatible Creative Studio',
     location: 'London · Warsaw',
     imageUrl: '/assets/aistudio/image_cf826403.png',
     aspectSpan: 'standard',
     altText:
-      'High-key white studio portrait of Sebastian Markiewicz for Compatible Creative and Markiewicz Creative Models wearing a white graphic skateboard t-shirt',
+      'Sebastian Markiewicz high-key white studio portrait wearing a white graphic skateboard t-shirt',
     caption:
-      'Clean high-key studio portrait highlighting streetwear apparel, direct lens presence, and unretouched character casting for Compatible Creative.',
+      'Sebastian Markiewicz clean high-key studio casting portrait highlighting streetwear apparel for Compatible Creative and Markiewicz Creative Models.',
     seoKeywords: [
       'Sebastian Markiewicz',
+      'Sebastian Markiewicz studio photo',
       'Compatible Creative',
       'Markiewicz Creative Models',
     ],
@@ -158,7 +190,7 @@ export const DEFAULT_SHOOTS: PortfolioShoot[] = [
   },
   {
     id: 'shoot-sebastian-crimson-noir',
-    title: 'Compatible Creative: Crimson Noir Visual Monograph',
+    title: 'Sebastian Markiewicz — Crimson Noir Editorial Portrait | Compatible Creative',
     category: 'Creative Direction',
     year: '2026',
     publication: 'Compatible Creative Art Desk',
@@ -167,11 +199,12 @@ export const DEFAULT_SHOOTS: PortfolioShoot[] = [
     imageUrl: '/assets/aistudio/image_9cbec800.png',
     aspectSpan: 'feature',
     altText:
-      'Dramatic crimson-and-ink graphic portrait of Sebastian Markiewicz created for Compatible Creative and Markiewicz Creative Models visual identity',
+      'Sebastian Markiewicz dramatic crimson and black ink graphic editorial portrait',
     caption:
-      'Bespoke crimson-and-ink graphic portrait exploring chiaroscuro contrast and editorial storytelling across Compatible Creative and Markiewicz Creative Models.',
+      'Sebastian Markiewicz crimson-and-ink chiaroscuro portrait exploring editorial visual direction for Compatible Creative and Markiewicz Creative Models.',
     seoKeywords: [
       'Sebastian Markiewicz',
+      'Sebastian Markiewicz editorial',
       'Compatible Creative',
       'Markiewicz Creative Models',
     ],

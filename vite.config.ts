@@ -53,9 +53,22 @@ export default defineConfig(() => {
           const siteOrigin = 'https://compatible-creative-models.vercel.app';
 
           const blogIndexUrl = `${siteOrigin}/blog`;
-          const blogIndexTitle = 'Blog — Sebastian Markiewicz | Compatible Creative Models';
+          const blogIndexTitle = 'Blog — Sebastian Markiewicz | Compatible Creative';
           const blogIndexDesc =
             'Editorial dispatches, Paris runway features, SEO case studies, and Compatible Music highlights by Sebastian Markiewicz and Compatible Creative.';
+          const blogIndexRootHtml = `<div id="root">
+      <header><a href="/">Compatible Creative</a> · <a href="/blog">Blog</a></header>
+      <main>
+        <h1>Compatible Creative Blog — Sebastian Markiewicz</h1>
+        <p>${escapeHtml(blogIndexDesc)}</p>
+        <ul>
+          ${DEFAULT_ARTICLES.map(
+            (a) =>
+              `<li><article><h2><a href="/blog/${escapeHtml(a.slug)}">${escapeHtml(a.title)}</a></h2><p>${escapeHtml(a.excerpt)}</p></article></li>`
+          ).join('\n          ')}
+        </ul>
+      </main>
+    </div>`;
           const blogIndexHtml = baseHtml
             .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(blogIndexTitle)}</title>`)
             .replace(
@@ -68,14 +81,16 @@ export default defineConfig(() => {
             .replace(
               /<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/,
               `<meta property="og:description" content="${escapeHtml(blogIndexDesc)}" />`
-            );
+            )
+            .replace(/<div id="root">[\s\S]*?<\/footer>\s*<\/div>/, blogIndexRootHtml);
 
           fs.mkdirSync(path.join(distDir, 'blog'), {recursive: true});
           fs.writeFileSync(path.join(distDir, 'blog.html'), blogIndexHtml, 'utf-8');
           fs.writeFileSync(path.join(distDir, 'blog', 'index.html'), blogIndexHtml, 'utf-8');
 
           for (const article of DEFAULT_ARTICLES) {
-            const leadShoot = DEFAULT_SHOOTS.find((s) => article.linkedShootIds.includes(s.id));
+            const linkedShoots = DEFAULT_SHOOTS.filter((s) => article.linkedShootIds.includes(s.id));
+            const leadShoot = linkedShoots[0];
             const leadWebp = leadShoot ? toWebp(leadShoot.imageUrl) : '/assets/aistudio/image_e65c65a0.webp';
             const leadWebp640 = leadWebp.endsWith('image_e65c65a0.webp')
               ? '/assets/aistudio/image_e65c65a0-640.webp 640w, /assets/aistudio/image_e65c65a0.webp 960w'
@@ -85,6 +100,32 @@ export default defineConfig(() => {
             const articleUrl = `${siteOrigin}/blog/${article.slug}`;
             const fullLeadWebpUrl = `${siteOrigin}${leadWebp}`;
             const articleTitle = `${article.title} | Compatible Creative Blog`;
+
+            const articleRootHtml = `<div id="root">
+      <header><a href="/">Compatible Creative</a> · <a href="/blog">Blog</a></header>
+      <main>
+        <article>
+          <h1>${escapeHtml(article.title)}</h1>
+          <p>By <strong>Sebastian Markiewicz</strong> · Compatible Creative &amp; Markiewicz Creative Models · <time datetime="${escapeHtml(article.publishedAt)}">${escapeHtml(article.publishedAt)}</time></p>
+          <p>${escapeHtml(article.excerpt)}</p>
+          ${linkedShoots
+            .map(
+              (s) =>
+                `<figure><img src="${escapeHtml(toWebp(s.imageUrl))}" alt="${escapeHtml(s.altText)}" title="${escapeHtml(s.title)}" /><figcaption>${escapeHtml(s.caption)} (${escapeHtml(s.location)})</figcaption></figure>`
+            )
+            .join('\n          ')}
+          ${article.sections
+            .map(
+              (sec) =>
+                `<section><h2>${escapeHtml(sec.heading)}</h2>${sec.body
+                  .split('\n\n')
+                  .map((p) => `<p>${escapeHtml(p)}</p>`)
+                  .join('')}</section>`
+            )
+            .join('\n          ')}
+        </article>
+      </main>
+    </div>`;
 
             let routeHtml = baseHtml
               .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(articleTitle)}</title>`)
@@ -117,7 +158,8 @@ export default defineConfig(() => {
               .replace(
                 'href="/assets/aistudio/image_2dfd57c7.webp"',
                 `href="${leadWebp}"`
-              );
+              )
+              .replace(/<div id="root">[\s\S]*?<\/footer>\s*<\/div>/, articleRootHtml);
 
             if (leadWebp640) {
               routeHtml = routeHtml.replace(

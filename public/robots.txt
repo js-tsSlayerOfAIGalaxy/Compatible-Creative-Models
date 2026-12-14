@@ -1,10 +1,42 @@
 User-agent: *
 Allow: /
 Allow: /assets/
+Allow: /llms.txt
+
+User-agent: Googlebot
+Allow: /
+Allow: /assets/
 
 User-agent: Googlebot-Image
 Allow: /
 Allow: /assets/
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
 
 Sitemap: https://compatible-creative-models.vercel.app/sitemap.xml
 Sitemap: https://compatible-creative-models.vercel.app/image-sitemap.xml

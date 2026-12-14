@@ -3,39 +3,49 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://compatible-creative-models.vercel.app/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://compatible-creative-models.vercel.app/assets/aistudio/image_2dfd57c7.webp</image:loc>
-      <image:title>Sebastian Markiewicz — Athletic Studio Portrait | Compatible Creative</image:title>
-      <image:caption>Sebastian Markiewicz modeling portrait for Compatible Creative and Markiewicz Creative Models.</image:caption>
+      <image:title>Sebastian Markiewicz — Studio Athleticwear Portrait | Compatible Creative</image:title>
+      <image:caption>Sebastian Markiewicz full-length modeling portrait wearing a neon-green athletic singlet for Compatible Creative and Markiewicz Creative Models.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://compatible-creative-models.vercel.app/assets/aistudio/image_e65c65a0.webp</image:loc>
       <image:title>Sebastian Markiewicz — Catwalk &amp; Runway Presentation | Compatible Creative</image:title>
-      <image:caption>Sebastian Markiewicz walking the fashion week catwalk runway for Compatible Creative and Markiewicz Creative Models.</image:caption>
+      <image:caption>Sebastian Markiewicz walking the fashion week catwalk runway in a neon-green athletic singlet for Compatible Creative and Markiewicz Creative Models.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://compatible-creative-models.vercel.app/assets/aistudio/image_cf826403.webp</image:loc>
+      <image:title>Sebastian Markiewicz — High-Key Streetwear Portrait | Compatible Creative</image:title>
+      <image:caption>Sebastian Markiewicz high-key white studio casting portrait wearing a white graphic t-shirt.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://compatible-creative-models.vercel.app/assets/aistudio/image_9cbec800.webp</image:loc>
+      <image:title>Sebastian Markiewicz — Crimson Noir Editorial Portrait | Compatible Creative</image:title>
+      <image:caption>Sebastian Markiewicz crimson and black ink editorial portrait for Compatible Creative.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://compatible-creative-models.vercel.app/assets/aistudio/image_62db7773.webp</image:loc>
-      <image:title>Compatible Creative Models — Sebastian Markiewicz Portfolio Page Thumbnail</image:title>
+      <image:title>Compatible Creative — Sebastian Markiewicz Portfolio Page Thumbnail</image:title>
       <image:caption>Homepage preview thumbnail for Sebastian Markiewicz official portfolio with Compatible Creative and Markiewicz Creative Models.</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://compatible-creative-models.vercel.app/blog</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://compatible-creative-models.vercel.app/blog/from-bedroom-beats-to-paris-runways-sebastian-markiewicz</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
       <image:loc>https://compatible-creative-models.vercel.app/assets/aistudio/image_e65c65a0.webp</image:loc>
-      <image:title>From Bedroom Beats to Paris Runways: The Unlikely Reinvention of Sebastian Markiewicz</image:title>
+      <image:title>Sebastian Markiewicz — From Bedroom Beats to Paris Runways Catwalk Photo</image:title>
       <image:caption>Sebastian Markiewicz walking the runway catwalk for Compatible Creative and Markiewicz Creative Models.</image:caption>
     </image:image>
     <image:image>
@@ -69,8 +79,14 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://compatible-creative-models.vercel.app/llms.txt</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://compatible-creative-models.vercel.app/feed.xml</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>

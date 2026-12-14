@@ -66,8 +66,8 @@ export function HeroSection({
             <div className="relative h-full min-h-[420px] lg:min-h-[560px] rounded-2xl overflow-hidden border border-zinc-800/90 bg-[#0D0D0F]">
               <ResilientImage
                 src={profile.heroImage}
-                alt={`${profile.name} — ${profile.tagline} portrait`}
-                title={profile.name}
+                alt={`${profile.name} modeling portrait wearing a neon-green athletic singlet — ${profile.agency}`}
+                title={`${profile.name} — ${profile.agency}`}
                 priority
                 sizes="(max-width: 1023px) 100vw, 50vw"
                 className="w-full h-full object-cover object-top"

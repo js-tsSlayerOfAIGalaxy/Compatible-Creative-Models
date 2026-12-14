@@ -37,29 +37,29 @@ const PORTFOLIO_PLATES: SyndicationPlate[] = [
   },
   {
     id: 'shoot-sebastian-athletic',
-    title: 'Sebastian Markiewicz — Athletic Studio Portrait | Markiewicz Creative Models',
+    title: 'Sebastian Markiewicz — Athletic Singlet Studio Portrait | Compatible Creative',
     imagePath: '/assets/aistudio/image_2dfd57c7.png',
     webpPath: '/assets/aistudio/image_2dfd57c7.webp',
     caption:
-      'Sebastian Markiewicz photographed for Compatible Creative and Markiewicz Creative Models athleticwear and lifestyle casting.',
+      'Sebastian Markiewicz full-length studio portrait wearing a neon-green athletic singlet for Compatible Creative and Markiewicz Creative Models.',
     category: 'Campaign',
   },
   {
     id: 'shoot-sebastian-skate-tee',
-    title: 'Sebastian Markiewicz — High-Key Streetwear Study | Compatible Creative',
+    title: 'Sebastian Markiewicz — High-Key Streetwear Portrait | Compatible Creative',
     imagePath: '/assets/aistudio/image_cf826403.png',
     webpPath: '/assets/aistudio/image_cf826403.webp',
     caption:
-      'High-key monochrome studio portrait of Sebastian Markiewicz represented by Compatible Creative and Markiewicz Creative Models.',
+      'Sebastian Markiewicz high-key white studio portrait wearing a white graphic skateboard t-shirt for Compatible Creative and Markiewicz Creative Models.',
     category: 'Editorial',
   },
   {
     id: 'shoot-sebastian-crimson-noir',
-    title: 'Sebastian Markiewicz — Crimson Noir Visual Monograph | Markiewicz Creative Models',
+    title: 'Sebastian Markiewicz — Crimson Noir Editorial Portrait | Compatible Creative',
     imagePath: '/assets/aistudio/image_9cbec800.png',
     webpPath: '/assets/aistudio/image_9cbec800.webp',
     caption:
-      'Crimson and ink visual monograph created for Sebastian Markiewicz under Compatible Creative and Markiewicz Creative Models.',
+      'Sebastian Markiewicz dramatic crimson and black ink editorial portrait for Compatible Creative and Markiewicz Creative Models.',
     category: 'Creative Direction',
   },
 ];
@@ -217,10 +217,29 @@ async function startServer() {
         'User-agent: *',
         'Allow: /',
         'Allow: /assets/',
+        'Allow: /llms.txt',
         '',
         'User-agent: Googlebot-Image',
         'Allow: /',
         'Allow: /assets/',
+        '',
+        'User-agent: OAI-SearchBot',
+        'Allow: /',
+        '',
+        'User-agent: ChatGPT-User',
+        'Allow: /',
+        '',
+        'User-agent: GPTBot',
+        'Allow: /',
+        '',
+        'User-agent: PerplexityBot',
+        'Allow: /',
+        '',
+        'User-agent: ClaudeBot',
+        'Allow: /',
+        '',
+        'User-agent: Google-Extended',
+        'Allow: /',
         '',
         `Sitemap: ${baseUrl}/sitemap.xml`,
         `Sitemap: ${baseUrl}/image-sitemap.xml`,
@@ -300,6 +319,12 @@ async function startServer() {
     <lastmod>2026-10-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>${escapeXml(baseUrl)}/llms.txt</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>${escapeXml(baseUrl)}/feed.xml</loc>
