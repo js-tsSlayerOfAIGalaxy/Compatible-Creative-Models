@@ -92,7 +92,9 @@ export default defineConfig(() => {
             const linkedShoots = DEFAULT_SHOOTS.filter((s) => article.linkedShootIds.includes(s.id));
             const leadShoot = linkedShoots[0];
             const leadWebp = leadShoot ? toWebp(leadShoot.imageUrl) : '/assets/aistudio/image_e65c65a0.webp';
-            const leadWebp640 = leadWebp.endsWith('image_e65c65a0.webp')
+            const leadWebp640 = leadWebp.endsWith('New_York_Fashion_Week_Runway_Strut_a036edf4.webp')
+              ? '/assets/aistudio/New_York_Fashion_Week_Runway_Strut_a036edf4-640.webp 640w, /assets/aistudio/New_York_Fashion_Week_Runway_Strut_a036edf4.webp 1200w'
+              : leadWebp.endsWith('image_e65c65a0.webp')
               ? '/assets/aistudio/image_e65c65a0-640.webp 640w, /assets/aistudio/image_e65c65a0.webp 960w'
               : leadWebp.endsWith('image_2dfd57c7.webp')
               ? '/assets/aistudio/image_2dfd57c7-640.webp 640w, /assets/aistudio/image_2dfd57c7.webp 960w'
@@ -149,6 +151,7 @@ export default defineConfig(() => {
                 /<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/,
                 `<meta property="og:description" content="${escapeHtml(article.metaDescription)}" />`
               )
+              .replace(/<meta property="og:image" content="[^"]*"\s*\/>/, `<meta property="og:image" content="${fullLeadWebpUrl}" />`)
               .replace(/<meta name="twitter:title" content="[^"]*"\s*\/>/, `<meta name="twitter:title" content="${escapeHtml(articleTitle)}" />`)
               .replace(
                 /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/>/,

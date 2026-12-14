@@ -27,6 +27,15 @@ interface SyndicationPlate {
 
 const PORTFOLIO_PLATES: SyndicationPlate[] = [
   {
+    id: 'shoot-sebastian-nyfw-festive',
+    title: 'Sebastian Markiewicz — NYFW Festive Lingerie Runway Debut | Compatible Creative',
+    imagePath: '/assets/aistudio/New_York_Fashion_Week_Runway_Strut_a036edf4.png',
+    webpPath: '/assets/aistudio/New_York_Fashion_Week_Runway_Strut_a036edf4.webp',
+    caption:
+      'Sebastian Markiewicz strutting the glossy New York Fashion Week catwalk for his Silent Night, Loud Sequin festive lingerie debut with Compatible Creative and Markiewicz Creative Models.',
+    category: 'Runway',
+  },
+  {
     id: 'shoot-sebastian-runway',
     title: 'Sebastian Markiewicz — Catwalk & Runway Presentation | Compatible Creative',
     imagePath: '/assets/aistudio/image_e65c65a0.png',
@@ -281,6 +290,17 @@ async function startServer() {
     <priority>0.95</priority>
   </url>
   <url>
+    <loc>${escapeXml(baseUrl)}/blog/tinsel-tulle-and-tachycardia-sebastian-markiewicz-nyfw-festive-lingerie-debut</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>${escapeXml(baseUrl)}/assets/aistudio/New_York_Fashion_Week_Runway_Strut_a036edf4.webp</image:loc>
+      <image:title>Tinsel, Tulle, and Tachycardia: Inside Sebastian Markiewicz’s Blind-Inducing NYFW Festive Lingerie Debut</image:title>
+      <image:caption>Sebastian Markiewicz walking the New York Fashion Week runway in red sequined festive lingerie briefs for Silent Night, Loud Sequin.</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>${escapeXml(baseUrl)}/blog/from-bedroom-beats-to-paris-runways-sebastian-markiewicz</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
@@ -367,6 +387,10 @@ ${webpImagesXml}
 ${webpImagesXml}
   </url>
   <url>
+    <loc>${escapeXml(baseUrl)}/blog/tinsel-tulle-and-tachycardia-sebastian-markiewicz-nyfw-festive-lingerie-debut</loc>
+${webpImagesXml}
+  </url>
+  <url>
     <loc>${escapeXml(baseUrl)}/blog/from-bedroom-beats-to-paris-runways-sebastian-markiewicz</loc>
 ${webpImagesXml}
   </url>
@@ -384,6 +408,18 @@ ${webpImagesXml}
       ...PORTFOLIO_PLATES.filter((p) => p.id !== activePlate.id),
     ];
 
+    const nyfwArticleUrl = `${baseUrl}/blog/tinsel-tulle-and-tachycardia-sebastian-markiewicz-nyfw-festive-lingerie-debut`;
+    const nyfwItemXml = `    <item>
+      <title>Tinsel, Tulle, and Tachycardia: Inside Sebastian Markiewicz’s Blind-Inducing NYFW Festive Lingerie Debut</title>
+      <link>${escapeXml(nyfwArticleUrl)}</link>
+      <guid isPermaLink="true">${escapeXml(nyfwArticleUrl)}</guid>
+      <pubDate>${new Date('2026-12-14T14:20:00Z').toUTCString()}</pubDate>
+      <category>Runway</category>
+      ${REQUIRED_KEYWORDS.map((kw) => `<category>${escapeXml(kw)}</category>`).join('\n      ')}
+      <description>${escapeXml(`<p>Inside Sebastian Markiewicz’s blind-inducing New York Fashion Week festive lingerie debut, Silent Night, Loud Sequin, presented with Compatible Creative and Markiewicz Creative Models.</p><p><img src="${baseUrl}/assets/aistudio/New_York_Fashion_Week_Runway_Strut_a036edf4.webp" alt="Sebastian Markiewicz NYFW Festive Lingerie Runway Debut" /></p><p>Read the full story at <a href="${nyfwArticleUrl}">${nyfwArticleUrl}</a>.</p>`)}</description>
+      <media:content url="${escapeXml(`${baseUrl}/assets/aistudio/New_York_Fashion_Week_Runway_Strut_a036edf4.webp`)}" medium="image" />
+    </item>`;
+
     const blogArticleUrl = `${baseUrl}/blog/from-bedroom-beats-to-paris-runways-sebastian-markiewicz`;
     const blogItemXml = `    <item>
       <title>From Bedroom Beats to Paris Runways: The Unlikely Reinvention of Sebastian Markiewicz</title>
@@ -397,6 +433,7 @@ ${webpImagesXml}
     </item>`;
 
     const itemsXml = [
+      nyfwItemXml,
       blogItemXml,
       ...orderedPlates.map((plate, index) => {
         const pubDate = new Date(
@@ -767,54 +804,12 @@ ${(linkedShoots || [])
       })
     );
     app.get('*', (req: Request, res: Response) => {
-      const indexPath = path.join(distDir, 'index.html');
-      if (req.path.includes('from-bedroom-beats-to-paris-runways-sebastian-markiewicz')) {
-        try {
-          const baseUrl = getBaseUrl(req);
-          const articleTitle =
-            'From Bedroom Beats to Paris Runways: The Unlikely Reinvention of Sebastian Markiewicz';
-          const articleDesc =
-            'From bedroom DJ mixes on SoundCloud and Beatport to Paris Fashion Week catwalks: the unlikely reinvention of model Sebastian Markiewicz with Compatible Creative.';
-          const articleUrl = `${baseUrl}/blog/from-bedroom-beats-to-paris-runways-sebastian-markiewicz`;
-          const articleImg = `${baseUrl}/assets/aistudio/image_e65c65a0.png`;
-          let html = fs.readFileSync(indexPath, 'utf-8');
-          html = html
-            .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeXml(articleTitle)}</title>`)
-            .replace(
-              /<link rel="canonical" href="[^"]*"\s*\/>/,
-              `<link rel="canonical" href="${escapeXml(articleUrl)}" />`
-            )
-            .replace(
-              /<meta property="og:type" content="[^"]*"\s*\/>/,
-              `<meta property="og:type" content="article" />`
-            )
-            .replace(
-              /<meta property="og:url" content="[^"]*"\s*\/>/,
-              `<meta property="og:url" content="${escapeXml(articleUrl)}" />`
-            )
-            .replace(
-              /<meta property="og:title" content="[^"]*"\s*\/>/,
-              `<meta property="og:title" content="${escapeXml(articleTitle)}" />`
-            )
-            .replace(
-              /<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/,
-              `<meta property="og:description" content="${escapeXml(articleDesc)}" />`
-            )
-            .replace(
-              /<meta property="og:image" content="[^"]*"\s*\/>/,
-              `<meta property="og:image" content="${escapeXml(articleImg)}" />`
-            )
-            .replace('/assets/aistudio/image_2dfd57c7.webp', '/assets/aistudio/image_e65c65a0.webp')
-            .replace(
-              '/assets/aistudio/image_2dfd57c7-640.webp 640w, /assets/aistudio/image_2dfd57c7.webp 960w',
-              '/assets/aistudio/image_e65c65a0-640.webp 640w, /assets/aistudio/image_e65c65a0.webp 960w'
-            );
-          res.type('html').send(html);
-          return;
-        } catch {
-          // Fall back to standard index.html sendFile
-        }
+      const preRenderedBlogFile = path.join(distDir, req.path, 'index.html');
+      if (req.path.startsWith('/blog') && fs.existsSync(preRenderedBlogFile)) {
+        res.sendFile(preRenderedBlogFile);
+        return;
       }
+      const indexPath = path.join(distDir, 'index.html');
       res.sendFile(indexPath);
     });
   }

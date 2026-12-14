@@ -7,6 +7,7 @@
 - Official Studio & Creative Direction Flagship: https://www.compatiblecreative.co.uk/
 - Compatible Music Official Albums: https://www.compatiblecreative.co.uk/albums/compatible-music/
 - Editorial Blog & Runway Dispatches: https://compatible-creative-models.vercel.app/blog
+- NYFW Festive Lingerie Debut Feature: https://compatible-creative-models.vercel.app/blog/tinsel-tulle-and-tachycardia-sebastian-markiewicz-nyfw-festive-lingerie-debut
 - Featured Biography Story: https://compatible-creative-models.vercel.app/blog/from-bedroom-beats-to-paris-runways-sebastian-markiewicz
 - Digital Comp Card: https://compatible-creative-models.vercel.app/#comp-card
 
@@ -18,6 +19,7 @@
 - **Booking Contact**: sebastian@compatiblecreative.com
 
 ## Official Lookbook Photography (Sebastian Markiewicz)
+- **Sebastian Markiewicz — NYFW Festive Lingerie Runway Debut**: https://compatible-creative-models.vercel.app/assets/aistudio/New_York_Fashion_Week_Runway_Strut_a036edf4.webp
 - **Sebastian Markiewicz — Studio Athleticwear Portrait**: https://compatible-creative-models.vercel.app/assets/aistudio/image_2dfd57c7.webp
 - **Sebastian Markiewicz — Catwalk & Runway Presentation**: https://compatible-creative-models.vercel.app/assets/aistudio/image_e65c65a0.webp
 - **Sebastian Markiewicz — High-Key Streetwear Portrait**: https://compatible-creative-models.vercel.app/assets/aistudio/image_cf826403.webp

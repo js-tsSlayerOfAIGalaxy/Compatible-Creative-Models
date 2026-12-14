@@ -4,6 +4,13 @@
   <url>
     <loc>https://compatible-creative-models.vercel.app/</loc>
     <image:image>
+      <image:loc>https://compatible-creative-models.vercel.app/assets/aistudio/New_York_Fashion_Week_Runway_Strut_a036edf4.webp</image:loc>
+      <image:title>Sebastian Markiewicz — NYFW Festive Lingerie Runway Debut | Compatible Creative</image:title>
+      <image:caption>Sebastian Markiewicz walking the New York Fashion Week runway in red sequined festive lingerie briefs and white sneakers for Silent Night, Loud Sequin.</image:caption>
+      <image:geo_location>New York, United States</image:geo_location>
+      <image:license>https://compatible-creative-models.vercel.app/#comp-card</image:license>
+    </image:image>
+    <image:image>
       <image:loc>https://compatible-creative-models.vercel.app/assets/aistudio/image_2dfd57c7.webp</image:loc>
       <image:title>Sebastian Markiewicz — Athletic Studio Portrait | Compatible Creative</image:title>
       <image:caption>Sebastian Markiewicz full-length studio modeling portrait wearing a neon-green athletic singlet for Compatible Creative and Markiewicz Creative Models.</image:caption>
@@ -42,6 +49,11 @@
   <url>
     <loc>https://compatible-creative-models.vercel.app/blog</loc>
     <image:image>
+      <image:loc>https://compatible-creative-models.vercel.app/assets/aistudio/New_York_Fashion_Week_Runway_Strut_a036edf4.webp</image:loc>
+      <image:title>Tinsel, Tulle, and Tachycardia: Inside Sebastian Markiewicz’s Blind-Inducing NYFW Festive Lingerie Debut</image:title>
+      <image:caption>Sebastian Markiewicz walking the New York Fashion Week runway in red sequined festive lingerie briefs for Compatible Creative.</image:caption>
+    </image:image>
+    <image:image>
       <image:loc>https://compatible-creative-models.vercel.app/assets/aistudio/image_e65c65a0.webp</image:loc>
       <image:title>Sebastian Markiewicz — From Bedroom Beats to Paris Runways Catwalk Photo</image:title>
       <image:caption>Sebastian Markiewicz lead runway portrait featured on the Compatible Creative blog.</image:caption>
@@ -77,6 +89,21 @@
       <image:loc>https://compatible-creative-models.vercel.app/assets/aistudio/image_9cbec800.webp</image:loc>
       <image:title>Sebastian Markiewicz — Crimson Noir Music &amp; Fashion Portrait</image:title>
       <image:caption>Sebastian Markiewicz chiaroscuro portrait uniting his music releases and Paris runway presence.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://compatible-creative-models.vercel.app/blog/tinsel-tulle-and-tachycardia-sebastian-markiewicz-nyfw-festive-lingerie-debut</loc>
+    <image:image>
+      <image:loc>https://compatible-creative-models.vercel.app/assets/aistudio/New_York_Fashion_Week_Runway_Strut_a036edf4.webp</image:loc>
+      <image:title>Tinsel, Tulle, and Tachycardia: Inside Sebastian Markiewicz’s Blind-Inducing NYFW Festive Lingerie Debut</image:title>
+      <image:caption>Sebastian Markiewicz strutting the New York Fashion Week runway in red sequined festive lingerie briefs for his Silent Night, Loud Sequin debut.</image:caption>
+      <image:geo_location>New York, United States</image:geo_location>
+      <image:license>https://compatible-creative-models.vercel.app/blog/tinsel-tulle-and-tachycardia-sebastian-markiewicz-nyfw-festive-lingerie-debut</image:license>
+    </image:image>
+    <image:image>
+      <image:loc>https://compatible-creative-models.vercel.app/assets/aistudio/image_e65c65a0.webp</image:loc>
+      <image:title>Sebastian Markiewicz — Catwalk &amp; Runway Presentation | Compatible Creative</image:title>
+      <image:caption>Sebastian Markiewicz runway catwalk presentation for Compatible Creative and Markiewicz Creative Models.</image:caption>
     </image:image>
   </url>
 </urlset>

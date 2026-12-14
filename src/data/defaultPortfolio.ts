@@ -122,6 +122,29 @@ export const DEFAULT_PROFILE: ModelProfile = {
 
 export const DEFAULT_SHOOTS: PortfolioShoot[] = [
   {
+    id: 'shoot-sebastian-nyfw-festive',
+    title: 'Sebastian Markiewicz — NYFW Festive Lingerie Runway Debut | Compatible Creative',
+    category: 'Runway',
+    year: '2026',
+    publication: 'New York Fashion Week · Compatible Creative',
+    photographer: 'Compatible Creative Studio',
+    location: 'New York Fashion Week Runway',
+    imageUrl: '/assets/aistudio/New_York_Fashion_Week_Runway_Strut_a036edf4.png',
+    aspectSpan: 'feature',
+    altText:
+      'Sebastian Markiewicz walking the New York Fashion Week runway in red sequined festive lingerie briefs and white sneakers',
+    caption:
+      'Sebastian Markiewicz strutting the glossy New York Fashion Week catwalk for his Silent Night, Loud Sequin festive lingerie debut with Compatible Creative and Markiewicz Creative Models.',
+    seoKeywords: [
+      'Sebastian Markiewicz',
+      'Sebastian Markiewicz NYFW',
+      'Sebastian Markiewicz lingerie',
+      'Compatible Creative',
+      'Markiewicz Creative Models',
+    ],
+    cameraNotes: '70-200mm f/2.8 · NYFW Runway Spotlights · ISO 800',
+  },
+  {
     id: 'shoot-sebastian-runway',
     title: 'Sebastian Markiewicz — Catwalk & Runway Presentation | Compatible Creative',
     category: 'Runway',
@@ -213,6 +236,46 @@ export const DEFAULT_SHOOTS: PortfolioShoot[] = [
 ];
 
 export const DEFAULT_ARTICLES: JournalArticle[] = [
+  {
+    id: 'article-nyfw-tinsel-tulle-tachycardia',
+    slug: 'tinsel-tulle-and-tachycardia-sebastian-markiewicz-nyfw-festive-lingerie-debut',
+    title: 'Tinsel, Tulle, and Tachycardia: Inside Sebastian Markiewicz’s Blind-Inducing NYFW Festive Lingerie Debut',
+    category: 'Runway',
+    metaDescription:
+      'Inside Sebastian Markiewicz’s blind-inducing New York Fashion Week festive lingerie debut, Silent Night, Loud Sequin, presented with Compatible Creative and Markiewicz Creative Models.',
+    targetKeyword: 'Sebastian Markiewicz NYFW',
+    publishedAt: '2026-12-14',
+    readTime: '6 min read',
+    excerpt:
+      'NEW YORK, NY — For decades, the fundamental limitation of holiday intimate apparel has been its tragic inability to be seen from space. Last night, in a converted meatpacking warehouse warmed entirely by the friction of synthetic fabrics and the collective anxiety of three hundred fashion editors, visionary designer Sebastian Markiewicz finally solved that problem.',
+    sections: [
+      {
+        heading: 'Silent Night, Loud Sequin at New York Fashion Week',
+        body: 'Presenting his inaugural festive capsule collection, Silent Night, Loud Sequin, Markiewicz has effectively declared war on ambient lighting, personal comfort, and the traditional boundaries between a romantic evening in and a municipal hazard.\n\n"Why should a Christmas tree have all the glory?" Markiewicz asked backstage, wearing a tailored suit made entirely of brushed aluminum foil and sipping an espresso from a miniature brass bell. "When you enter a room—or a bedroom—this December, you shouldn\'t just seduce. You should disrupt local air traffic. You should trigger a mild epileptic response in anyone not wearing polarized lenses."',
+      },
+      {
+        heading: 'A Symphony in Synthetic Scratch',
+        body: 'The show opened not with music, but with the deafening, unmistakable sound of static electricity building up behind a velvet curtain. When the drapes parted, the front row—armed with complimentary welding goggles tucked into their gift bags—was greeted by a vision of holiday cheer so aggressive it bordered on liturgical warfare.\n\nThe opening look, dubbed The Bethlehem Beacon, consisted of a high-waisted brief and plunge balconette crafted from industrial-grade silver Mylar, reinforced with bona fide pine needles for what the show notes described as "an olfactory journey into mild skin irritation." As the model walked, the sheer kinetic energy of the garment generated enough voltage to briefly reboot the soundboard.\n\nMarkiewicz, previously known for his brutally minimalist concrete furniture and a brief, controversial stint designing aerodynamic ponchos for competitive speed-walkers, has clearly pivoted toward maximalism with the subtlety of a snowplough. Throughout the forty-two-look collection, lace was entirely abandoned in favour of more structural, festive materials: heavy-gauge tinsel, shattered ornament mosaic, and what appeared to be woven copper fairy lights powered by a discreet, yet undeniably bulky, lithium-ion battery pack strapped to the small of the back.',
+      },
+      {
+        heading: 'Engineering the "Un-Cuddle"',
+        body: 'In an era obsessed with "quiet luxury" and breathable, buttery-soft modals, Markiewicz’s refusal to acknowledge human anatomy is nothing short of radical.\n\nTake, for instance, The Partridge in a Pear Tree teddy—a breathtaking feat of structural engineering featuring three-dimensional, hand-beaded pears strategically placed to ensure the wearer can neither sit down, lie flat, nor lean against a wall without risking permanent spinal misalignment.\n\n"Comfort is a bourgeois distraction," Markiewicz explained to a visibly sweating Vogue correspondent after the finale. "If you are comfortable in your festive undergarments, you are not thinking about the spirit of the season. You are thinking about your lower lumbar. My pieces demand constant vigilance. Every movement is a rustle; every embrace is a mild abrasion. It keeps the spark alive—literally, if you stand too close to a radiator."\n\nIndeed, fire safety appeared to be a recurring, if unspoken, motif. Several looks incorporated genuine beeswax tapers mounted directly onto satin garter belts, while the show-stopping bridal-adjacent finale, The Ghost of Christmas Future, featured a floor-length train of dry, untreated cedar shavings dusted with flammable aerosol snow. Two stagehands dressed as sexy elves followed the model down the runway with vintage brass fire extinguishers, lending the closing moments an exhilarating sense of impending doom rarely seen since Alexander McQueen’s late-nineties heyday.',
+      },
+      {
+        heading: 'The Politics of the Candy-Cane Corset',
+        body: 'Beyond the sheer blinding spectacle, Silent Night, Loud Sequin attempts to make a broader cultural statement about modern romance in the age of seasonal affective disorder.\n\nAccording to the twenty-page manifesto left on every attendee’s seat, Markiewicz believes that December intimacy has become far too reliant on dim lighting and flattering shadows. By covering the human form in high-visibility reflective tape, holographic glitter, and miniature sleigh bells, the designer aims to restore radical transparency to the bedroom.\n\n"You cannot hide from your partner when you are wearing a corset equipped with motion-activated LEDs and a built-in chime that plays Jingle Bell Rock every time your heart rate exceeds ninety beats per minute," the manifesto reads. "It is honesty. It is vulnerability. It is an immediate violation of your building’s noise ordinance."\n\nThe highlight of the evening—and arguably the pinnacle of haute holiday absurdism—was the Mistletoe Mirage bodysuit. Constructed from transparent PVC and filled with loose, swirling gold leaf and miniature plastic snowmen, the garment functioned essentially as a wearable snow globe. While visually arresting under the runway spotlights, the piece revealed a minor design flaw halfway down the catwalk when body heat caused the interior to fog up entirely, transforming the model from an ethereal winter nymph into a walking, sweating greenhouse.',
+      },
+      {
+        heading: 'Commercial Viability and the Bottom Line',
+        body: 'Naturally, the question on every buyer\'s lips as they rubbed the purple spots out of their retinas was whether Silent Night, Loud Sequin will translate from the avant-garde catwalk to the suburban master bedroom.\n\nEarly indicators suggest a niche, yet fiercely dedicated market. Representatives from several high-end department stores were seen furiously taking notes, though mostly to ensure their insurance policies covered spontaneous combustion on the sales floor.\n\nPricing for the collection starts at an accessible £450 for the Lump of Coal thong—a piece crafted from raw, unpolished anthracite that promises to leave lasting impressions on both the wearer and any white Egyptian cotton sheets within a fifty-yard radius—and climbs to £18,000 for the bespoke Three Wise Men harness, which comes complete with real frankincense diffusers and a complimentary tetanus shot.\n\nAs the lights finally dimmed and the lingering smell of ozone and hot plastic began to dissipate, one thing became abundantly clear: Sebastian Markiewicz has forever changed the landscape of festive fashion. This December, romance won\'t just be in the air—it will be visible from international airspace, audible from three blocks away, and strictly dry-clean only.',
+      },
+    ],
+    linkedShootIds: [
+      'shoot-sebastian-nyfw-festive',
+      'shoot-sebastian-runway',
+      'shoot-sebastian-athletic',
+    ],
+  },
   {
     id: 'article-bedroom-beats-paris-runways',
     slug: 'from-bedroom-beats-to-paris-runways-sebastian-markiewicz',

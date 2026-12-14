@@ -26,10 +26,10 @@ import type {
 import { syncDocumentSeo } from './utils/seoSync';
 
 const STORAGE_KEYS = {
-  profile: 'sebastian_cc_profile_v8',
-  shoots: 'sebastian_cc_shoots_v8',
-  articles: 'sebastian_cc_articles_v8',
-  backlinks: 'sebastian_cc_backlinks_v8',
+  profile: 'sebastian_cc_profile_v9',
+  shoots: 'sebastian_cc_shoots_v9',
+  articles: 'sebastian_cc_articles_v9',
+  backlinks: 'sebastian_cc_backlinks_v9',
 };
 
 function loadStored<T>(key: string, fallback: T): T {
