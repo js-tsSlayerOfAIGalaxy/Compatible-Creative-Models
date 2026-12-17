@@ -72,20 +72,41 @@ const PORTFOLIO_PLATES: SyndicationPlate[] = [
   },
 ];
 
+const INDEXNOW_KEY = 'c7e94b1a82f34d509e18a6c4f02b7d31';
+const INDEXED_PATHS = [
+  '/',
+  '/blog',
+  '/blog/tinsel-tulle-and-tachycardia-sebastian-markiewicz-nyfw-festive-lingerie-debut',
+  '/blog/from-bedroom-beats-to-paris-runways-sebastian-markiewicz',
+  '/blog/compatible-creative-sebastian-markiewicz-catwalk-runway-notes',
+  '/blog/compatible-music-sebastian-markiewicz-sound-and-runway',
+  '/blog/high-key-studio-streetwear-casting-notes-sebastian-markiewicz',
+];
+
 interface SyndicationState {
   lastPublishedAt: string;
+  lastIndexingPingAt: string | null;
   rotationIndex: number;
   dailyHeadline: string;
   dailyDescription: string;
   webhookStatus: 'not_configured' | 'delivered' | 'failed';
+  indexingStatus: {
+    indexNow: 'pending' | 'submitted' | 'skipped' | 'failed';
+    webSub: 'pending' | 'pinged' | 'skipped' | 'failed';
+  };
 }
 
 const syndicationState: SyndicationState = {
   lastPublishedAt: new Date().toISOString(),
+  lastIndexingPingAt: null,
   rotationIndex: 0,
   dailyHeadline: PORTFOLIO_PLATES[0].title,
   dailyDescription: PORTFOLIO_PLATES[0].caption,
   webhookStatus: 'not_configured',
+  indexingStatus: {
+    indexNow: 'pending',
+    webSub: 'pending',
+  },
 };
 
 function escapeXml(str: string): string {
@@ -147,6 +168,59 @@ function formatApiError(err: unknown): { status: number; message: string } {
   return { status: 500, message: raw || 'Unexpected server error while calling Gemini.' };
 }
 
+async function runDailyIndexingPings(explicitOrigin?: string) {
+  const configuredSiteUrl = process.env.SITE_URL?.trim();
+  const origin = (explicitOrigin || configuredSiteUrl || getBaseUrl()).replace(/\/+$/, '');
+  const isLocal = origin.includes('localhost') || origin.includes('127.0.0.1');
+  if (isLocal && !configuredSiteUrl && !explicitOrigin) {
+    syndicationState.indexingStatus = { indexNow: 'skipped', webSub: 'skipped' };
+    return { origin, indexNow: 'skipped', webSub: 'skipped' };
+  }
+
+  const targetOrigin = configuredSiteUrl && isLocal ? configuredSiteUrl.replace(/\/+$/, '') : origin;
+  const host = new URL(targetOrigin).host;
+  const urlList = INDEXED_PATHS.map((p) => `${targetOrigin}${p}`);
+
+  try {
+    const indexNowRes = await fetch('https://api.indexnow.org/indexnow', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      body: JSON.stringify({
+        host,
+        key: INDEXNOW_KEY,
+        keyLocation: `${targetOrigin}/${INDEXNOW_KEY}.txt`,
+        urlList,
+      }),
+    });
+    syndicationState.indexingStatus.indexNow = indexNowRes.ok ? 'submitted' : 'failed';
+  } catch {
+    syndicationState.indexingStatus.indexNow = 'failed';
+  }
+
+  try {
+    const body = new URLSearchParams({
+      'hub.mode': 'publish',
+      'hub.url': `${targetOrigin}/feed.xml`,
+    });
+    const webSubRes = await fetch('https://pubsubhubbub.appspot.com/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: body.toString(),
+    });
+    syndicationState.indexingStatus.webSub = webSubRes.ok ? 'pinged' : 'failed';
+  } catch {
+    syndicationState.indexingStatus.webSub = 'failed';
+  }
+
+  syndicationState.lastIndexingPingAt = new Date().toISOString();
+  return {
+    origin: targetOrigin,
+    submittedUrls: urlList.length,
+    ...syndicationState.indexingStatus,
+    ranAt: syndicationState.lastIndexingPingAt,
+  };
+}
+
 async function runDailySyndicationCycle() {
   syndicationState.rotationIndex =
     (syndicationState.rotationIndex + 1) % PORTFOLIO_PLATES.length;
@@ -174,6 +248,9 @@ async function runDailySyndicationCycle() {
       // Keep curated caption fallback if Gemini call fails in background cycle
     }
   }
+
+  // Trigger daily IndexNow + Google WebSub discovery pings
+  await runDailyIndexingPings();
 
   // Optional external auto-posting webhook (e.g., Zapier / Make / IFTTT)
   const webhookUrl = process.env.SYNDICATION_WEBHOOK_URL?.trim();
@@ -211,6 +288,21 @@ async function startServer() {
 
   app.get('/api/health', (_req: Request, res: Response) => {
     res.json({ ok: true, model: MODEL_NAME });
+  });
+
+  app.get(`/${INDEXNOW_KEY}.txt`, (_req: Request, res: Response) => {
+    res.setHeader('X-Robots-Tag', 'all');
+    res.type('text/plain; charset=utf-8').send(`${INDEXNOW_KEY}\n`);
+  });
+
+  app.get('/api/cron/daily-index', async (req: Request, res: Response) => {
+    const cronSecret = process.env.CRON_SECRET?.trim();
+    if (cronSecret && req.headers.authorization !== `Bearer ${cronSecret}`) {
+      res.status(401).json({ ok: false, error: 'Unauthorized' });
+      return;
+    }
+    const result = await runDailyIndexingPings(getBaseUrl(req));
+    res.json({ ok: true, ...result });
   });
 
   app.get('/googleb0652478a64b6468.html', (_req: Request, res: Response) => {
@@ -449,10 +541,12 @@ ${webpImagesXml}
     ].join('\n');
 
     const rss = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Compatible Creative — Sebastian Markiewicz</title>
     <link>${escapeXml(baseUrl)}/</link>
+    <atom:link href="${escapeXml(baseUrl)}/feed.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
     <description>Official lookbook, runway notes, Compatible Music updates, and Satire &amp; Personal Writing by Sebastian Markiewicz and Compatible Creative.</description>
     <ttl>1440</ttl>
     <lastBuildDate>${new Date(syndicationState.lastPublishedAt).toUTCString()}</lastBuildDate>
@@ -473,6 +567,8 @@ ${itemsXml}
       intervalHours: 24,
       keywords: REQUIRED_KEYWORDS,
       lastPublishedAt: syndicationState.lastPublishedAt,
+      lastIndexingPingAt: syndicationState.lastIndexingPingAt,
+      indexingStatus: syndicationState.indexingStatus,
       featuredImage: `${baseUrl}${activePlate.imagePath}`,
       headline: syndicationState.dailyHeadline,
       description: syndicationState.dailyDescription,

@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Compatible Creative — Sebastian Markiewicz</title>
     <link>https://compatible-creative-models.vercel.app/</link>
+    <atom:link href="https://compatible-creative-models.vercel.app/rss.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
     <description>Official lookbook, runway notes, Compatible Music updates, and Satire &amp; Personal Writing by Sebastian Markiewicz and Compatible Creative.</description>
     <ttl>1440</ttl>
     <lastBuildDate>Wed, 16 Dec 2026 08:00:00 GMT</lastBuildDate>

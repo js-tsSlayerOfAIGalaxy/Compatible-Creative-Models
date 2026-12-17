@@ -8,7 +8,20 @@
       "destination": "/index.html"
     }
   ],
+  "crons": [
+    {
+      "path": "/api/cron/daily-index",
+      "schedule": "0 8 * * *"
+    }
+  ],
   "headers": [
+    {
+      "source": "/c7e94b1a82f34d509e18a6c4f02b7d31.txt",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "X-Robots-Tag", "value": "all" }
+      ]
+    },
     {
       "source": "/assets/(.*)",
       "headers": [
