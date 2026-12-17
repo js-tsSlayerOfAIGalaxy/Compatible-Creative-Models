@@ -163,11 +163,21 @@ export function EditorialJournal({
 
             <div className="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-zinc-800/80 text-xs text-zinc-400">
               <span>
-                By <strong className="text-zinc-200 font-medium">{modelName}</strong> · Compatible Creative &amp; Markiewicz Creative Models
+                By <strong className="text-zinc-200 font-medium">{modelName}</strong> ·{' '}
+                {activeArticle.editorialSection === 'satire'
+                  ? 'Satire & Personal Writing · Compatible Creative'
+                  : 'Compatible Creative'}
               </span>
               <span className="font-mono text-zinc-500">/blog/{activeArticle.slug}</span>
             </div>
           </header>
+
+          {activeArticle.editorialSection === 'satire' && (
+            <div className="mb-8 rounded-xl border border-[#D4AF37]/30 bg-[#0D0D0F] px-5 py-3.5 text-xs text-zinc-300 leading-relaxed">
+              <span className="text-[#D4AF37] font-medium">Satire &amp; Personal Writing:</span>{' '}
+              This piece is a tongue-in-cheek editorial story kept separate from serious runway &amp; casting notes.
+            </div>
+          )}
 
           {linkedShoots[0] && (
             <figure className="mb-10 rounded-2xl overflow-hidden border border-zinc-800 bg-[#0D0D0F]">
@@ -308,6 +318,86 @@ export function EditorialJournal({
     );
   }
 
+  const visibleList = isFullPage ? filteredArticles : articles;
+  const portfolioArticles = visibleList.filter((a) => a.editorialSection !== 'satire');
+  const satireArticles = visibleList.filter((a) => a.editorialSection === 'satire');
+
+  const renderArticleCard = (article: JournalArticle) => {
+    const linkedShoot = shoots.find((s) => article.linkedShootIds.includes(s.id));
+    return (
+      <article
+        key={article.id}
+        className="group flex flex-col justify-between rounded-2xl border border-zinc-800/90 bg-[#0D0D0F] overflow-hidden"
+      >
+        {linkedShoot && (
+          <a
+            href={`/blog/${article.slug}`}
+            onClick={(e) => {
+              e.preventDefault();
+              onSelectArticleSlug?.(article.slug);
+            }}
+            className="block w-full aspect-[16/9] overflow-hidden border-b border-zinc-800/80 text-left"
+          >
+            <ResilientImage
+              src={linkedShoot.imageUrl}
+              alt={linkedShoot.altText}
+              title={article.title}
+              className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+          </a>
+        )}
+
+        <div className="p-6 lg:p-8 flex-1 flex flex-col justify-between space-y-6">
+          <div>
+            <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-400 mb-3">
+              <span className="text-[#D4AF37]">
+                {article.category || article.targetKeyword}
+              </span>
+              <span aria-hidden="true">·</span>
+              <span className="font-mono tabular-nums">{article.publishedAt}</span>
+              <span aria-hidden="true">·</span>
+              <span>{article.readTime}</span>
+            </div>
+
+            <h3 className="font-display text-2xl lg:text-3xl text-zinc-100 leading-snug mb-3">
+              <a
+                href={`/blog/${article.slug}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onSelectArticleSlug?.(article.slug);
+                }}
+                className="hover:text-[#D4AF37] transition-colors"
+              >
+                {article.title}
+              </a>
+            </h3>
+
+            <p className="text-sm leading-relaxed text-zinc-400">
+              {article.excerpt}
+            </p>
+          </div>
+
+          <div className="pt-4 border-t border-zinc-800/80 flex items-center justify-between">
+            <span className="font-mono text-xs text-zinc-500 truncate max-w-[60%]">
+              /blog/{article.slug}
+            </span>
+            <a
+              href={`/blog/${article.slug}`}
+              onClick={(e) => {
+                e.preventDefault();
+                onSelectArticleSlug?.(article.slug);
+              }}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-100 hover:text-[#D4AF37] transition-colors whitespace-nowrap"
+            >
+              Read Post
+              <ArrowRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
+        </div>
+      </article>
+    );
+  };
+
   return (
     <section
       id="blog-section"
@@ -317,15 +407,15 @@ export function EditorialJournal({
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
             <p className="text-xs text-zinc-500 mb-2">
-              Compatible Creative · Markiewicz Creative Models · Compatible Music
+              Compatible Creative · Writing &amp; Field Notes
             </p>
             {isFullPage ? (
               <h1 className="font-display text-4xl lg:text-5xl font-normal text-zinc-100 tracking-tight">
-                Compatible Creative Blog
+                Journal &amp; Dispatches
               </h1>
             ) : (
               <h2 className="font-display text-3xl lg:text-4xl font-normal text-zinc-100 tracking-tight">
-                Compatible Creative Blog
+                Journal &amp; Dispatches
               </h2>
             )}
           </div>
@@ -364,82 +454,38 @@ export function EditorialJournal({
           )}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {(isFullPage ? filteredArticles : articles).map((article) => {
-            const linkedShoot = shoots.find((s) => article.linkedShootIds.includes(s.id));
-            return (
-              <article
-                key={article.id}
-                className="group flex flex-col justify-between rounded-2xl border border-zinc-800/90 bg-[#0D0D0F] overflow-hidden"
-              >
-                {linkedShoot && (
-                  <a
-                    href={`/blog/${article.slug}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onSelectArticleSlug?.(article.slug);
-                    }}
-                    className="block w-full aspect-[16/9] overflow-hidden border-b border-zinc-800/80 text-left"
-                  >
-                    <ResilientImage
-                      src={linkedShoot.imageUrl}
-                      alt={linkedShoot.altText}
-                      title={article.title}
-                      className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                  </a>
-                )}
+        <div className="space-y-14">
+          {portfolioArticles.length > 0 && (
+            <div className="space-y-6">
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-3 border-b border-zinc-900">
+                <h3 className="font-display text-2xl text-zinc-100">
+                  Portfolio &amp; Runway Notes
+                </h3>
+                <p className="text-xs text-zinc-500">
+                  Straightforward casting perspective, live catwalk notes, and Compatible Music soundscapes.
+                </p>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {portfolioArticles.map(renderArticleCard)}
+              </div>
+            </div>
+          )}
 
-                <div className="p-6 lg:p-8 flex-1 flex flex-col justify-between space-y-6">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-400 mb-3">
-                      <span className="text-[#D4AF37]">
-                        {article.category || article.targetKeyword}
-                      </span>
-                      <span aria-hidden="true">·</span>
-                      <span className="font-mono tabular-nums">{article.publishedAt}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{article.readTime}</span>
-                    </div>
-
-                    <h3 className="font-display text-2xl lg:text-3xl text-zinc-100 leading-snug mb-3">
-                      <a
-                        href={`/blog/${article.slug}`}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          onSelectArticleSlug?.(article.slug);
-                        }}
-                        className="hover:text-[#D4AF37] transition-colors"
-                      >
-                        {article.title}
-                      </a>
-                    </h3>
-
-                    <p className="text-sm leading-relaxed text-zinc-400">
-                      {article.excerpt}
-                    </p>
-                  </div>
-
-                  <div className="pt-4 border-t border-zinc-800/80 flex items-center justify-between">
-                    <span className="font-mono text-xs text-zinc-500 truncate max-w-[60%]">
-                      /blog/{article.slug}
-                    </span>
-                    <a
-                      href={`/blog/${article.slug}`}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        onSelectArticleSlug?.(article.slug);
-                      }}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-100 hover:text-[#D4AF37] transition-colors whitespace-nowrap"
-                    >
-                      Read Post
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </a>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
+          {satireArticles.length > 0 && (
+            <div id="satire-writing" className="space-y-6 pt-4">
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-3 border-b border-zinc-900">
+                <h3 className="font-display text-2xl text-zinc-100">
+                  Satire &amp; Personal Writing
+                </h3>
+                <p className="text-xs text-zinc-500">
+                  Tongue-in-cheek fashion stories and humorous dispatches—kept separate from commercial casting notes.
+                </p>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {satireArticles.map(renderArticleCard)}
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </section>

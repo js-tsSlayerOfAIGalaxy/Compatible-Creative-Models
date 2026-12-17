@@ -24,7 +24,7 @@ export function HeroSection({
               <div className="flex flex-wrap items-center gap-2.5 text-xs tracking-wide text-zinc-400">
                 <span className="text-[#D4AF37] font-medium">{profile.agency}</span>
                 <span aria-hidden="true">·</span>
-                <span>Markiewicz Creative Models</span>
+                <span>Independent Model &amp; Creative Director</span>
                 <span aria-hidden="true">·</span>
                 <span>{profile.location}</span>
               </div>
@@ -66,8 +66,8 @@ export function HeroSection({
             <div className="relative h-full min-h-[420px] lg:min-h-[560px] rounded-2xl overflow-hidden border border-zinc-800/90 bg-[#0D0D0F]">
               <ResilientImage
                 src={profile.heroImage}
-                alt={`${profile.name} modeling portrait wearing a neon-green athletic singlet — ${profile.agency}`}
-                title={`${profile.name} — ${profile.agency}`}
+                alt={`Full-length portrait of ${profile.name} wearing a bright green athletic singlet in warm indoor lighting`}
+                title={`${profile.name} — Sportswear Casting Portrait`}
                 priority
                 sizes="(max-width: 1023px) 100vw, 50vw"
                 className="w-full h-full object-cover object-top"
@@ -108,7 +108,7 @@ export function HeroSection({
             </p>
           </div>
           <div className="col-span-2 sm:col-span-1">
-            <p className="text-xs text-zinc-500 mb-1">Representation</p>
+            <p className="text-xs text-zinc-500 mb-1">Booking</p>
             <p className="font-mono text-sm text-[#D4AF37] tabular-nums">{profile.campaignCount}</p>
           </div>
         </div>
@@ -121,21 +121,21 @@ export function HeroSection({
           <span aria-hidden="true">·</span>
           <span className="mx-6">Compatible Creative</span>
           <span aria-hidden="true">·</span>
-          <span className="mx-6">Markiewicz Creative Models</span>
+          <span className="mx-6">Compatible Music</span>
           <span aria-hidden="true">·</span>
-          <span className="mx-6">Catwalk &amp; Runway Presentations</span>
+          <span className="mx-6">Runway &amp; Catwalk</span>
           <span aria-hidden="true">·</span>
-          <span className="mx-6">Athletic &amp; Lifestyle Campaigns</span>
+          <span className="mx-6">Sportswear &amp; Editorial</span>
           <span aria-hidden="true">·</span>
           <span className="mx-6">Sebastian Markiewicz</span>
           <span aria-hidden="true">·</span>
           <span className="mx-6">Compatible Creative</span>
           <span aria-hidden="true">·</span>
-          <span className="mx-6">Markiewicz Creative Models</span>
+          <span className="mx-6">Compatible Music</span>
           <span aria-hidden="true">·</span>
-          <span className="mx-6">Catwalk &amp; Runway Presentations</span>
+          <span className="mx-6">Runway &amp; Catwalk</span>
           <span aria-hidden="true">·</span>
-          <span className="mx-6">Athletic &amp; Lifestyle Campaigns</span>
+          <span className="mx-6">Sportswear &amp; Editorial</span>
           <span aria-hidden="true">·</span>
         </div>
       </div>

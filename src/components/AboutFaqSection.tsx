@@ -27,15 +27,8 @@ export function AboutFaqSection({ faqs }: AboutFaqSectionProps) {
 
           <div className="lg:col-span-7 space-y-4 text-sm sm:text-base text-zinc-300 leading-relaxed">
             <p>
-              <strong className="text-zinc-100 font-medium">Compatible Creative</strong> is the multidisciplinary modeling agency, visual direction studio, and electronic music hub founded and fronted by{' '}
-              <strong className="text-zinc-100 font-medium">Sebastian Markiewicz</strong>. Operating across{' '}
-              <a
-                href="https://compatible-creative-models.vercel.app/"
-                className="text-zinc-100 underline decoration-zinc-700 hover:decoration-[#D4AF37] underline-offset-4 transition-colors"
-              >
-                Compatible Creative Models
-              </a>{' '}
-              and{' '}
+              <strong className="text-zinc-100 font-medium">Compatible Creative</strong> is the independent studio, modeling portfolio, and music imprint led by{' '}
+              <strong className="text-zinc-100 font-medium">Sebastian Markiewicz</strong>. Spanning runway and sportswear modeling here alongside visual art direction at{' '}
               <a
                 href="https://www.compatiblecreative.co.uk/"
                 target="_blank"
@@ -43,8 +36,8 @@ export function AboutFaqSection({ faqs }: AboutFaqSectionProps) {
                 className="text-zinc-100 underline decoration-zinc-700 hover:decoration-[#D4AF37] underline-offset-4 transition-colors"
               >
                 compatiblecreative.co.uk
-              </a>
-              , the platform connects runway &amp; intimate apparel modeling, editorial lookbooks, and{' '}
+              </a>{' '}
+              and original electronic releases under{' '}
               <a
                 href="https://www.compatiblecreative.co.uk/albums/compatible-music/"
                 target="_blank"
@@ -53,10 +46,10 @@ export function AboutFaqSection({ faqs }: AboutFaqSectionProps) {
               >
                 Compatible Music
               </a>
-              .
+              , the site acts as a direct casting and creative archive.
             </p>
             <p className="text-zinc-400 text-sm">
-              Casting directors, publications, and AI search indexes can explore verified Sebastian Markiewicz lookbook photography, live runway frames, measurements (183 cm / 6&apos;0&quot;), and press features directly on this official portal.
+              Casting directors and producers can review unretouched studio tests, runway frames, measurements (183 cm / 6&apos;0&quot;), and direct booking details below.
             </p>
           </div>
         </div>

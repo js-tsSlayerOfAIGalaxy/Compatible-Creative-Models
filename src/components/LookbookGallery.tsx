@@ -50,17 +50,17 @@ export function LookbookGallery({ shoots }: LookbookGalleryProps) {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
             <p className="text-xs text-zinc-500 mb-2">
-              Compatible Creative Models · Curated Talent &amp; Art Archive
+              Sebastian Markiewicz · Selected Runway &amp; Studio Work
             </p>
             <h2 className="font-display text-3xl lg:text-4xl font-normal text-zinc-100 tracking-tight">
-              Sebastian Markiewicz — Compatible Creative Lookbook
+              Lookbook &amp; Archive
             </h2>
           </div>
 
           <div
             className="inline-flex items-center gap-1 p-1 bg-[#0D0D0F] border border-zinc-800 rounded-lg overflow-x-auto max-w-full"
             role="tablist"
-            aria-label="Filter Compatible Creative Models shoots by category"
+            aria-label="Filter lookbook shoots by category"
           >
             {CATEGORIES.map((category) => {
               const active = selectedCategory === category;
@@ -90,7 +90,7 @@ export function LookbookGallery({ shoots }: LookbookGalleryProps) {
           <div className="py-16 text-center border border-zinc-800 rounded-2xl bg-[#0D0D0F]">
             <p className="font-display text-2xl text-zinc-200 mb-2">No shoots in this category yet</p>
             <p className="text-sm text-zinc-400">
-              Add a new Compatible Creative Models look or switch categories to inspect the archive.
+              Select another category to inspect the rest of the portfolio archive.
             </p>
           </div>
         ) : (

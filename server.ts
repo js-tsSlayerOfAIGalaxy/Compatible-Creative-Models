@@ -12,7 +12,6 @@ const INTERVAL_24H_MS = 24 * 60 * 60 * 1000;
 const REQUIRED_KEYWORDS = [
   'Sebastian Markiewicz',
   'Compatible Creative',
-  'Markiewicz Creative Models',
   'Compatible Music',
 ];
 
@@ -28,47 +27,47 @@ interface SyndicationPlate {
 const PORTFOLIO_PLATES: SyndicationPlate[] = [
   {
     id: 'shoot-sebastian-nyfw-festive',
-    title: 'Sebastian Markiewicz — NYFW Festive Lingerie Runway Debut | Compatible Creative',
+    title: 'Silent Night, Loud Sequin — NYFW Walk',
     imagePath: '/assets/aistudio/New_York_Fashion_Week_Runway_Strut_a036edf4.png',
     webpPath: '/assets/aistudio/New_York_Fashion_Week_Runway_Strut_a036edf4.webp',
     caption:
-      'Sebastian Markiewicz strutting the glossy New York Fashion Week catwalk for his Silent Night, Loud Sequin festive lingerie debut with Compatible Creative and Markiewicz Creative Models.',
+      'Full-length runway walk under backlit LED stage graphics, contrasting sparkling red sequins against mirrored dark flooring and stark spotlights.',
     category: 'Runway',
   },
   {
     id: 'shoot-sebastian-runway',
-    title: 'Sebastian Markiewicz — Catwalk & Runway Presentation | Compatible Creative',
+    title: 'Vertical LED — London Catwalk Presentation',
     imagePath: '/assets/aistudio/image_e65c65a0.png',
     webpPath: '/assets/aistudio/image_e65c65a0.webp',
     caption:
-      'Sebastian Markiewicz walking the runway catwalk for Compatible Creative and Markiewicz Creative Models in sculpted neon-green athleticwear.',
+      'Structured neon athleticwear silhouette photographed mid-stride under tall LED pillars and dark lacquer floor reflections.',
     category: 'Runway',
   },
   {
     id: 'shoot-sebastian-athletic',
-    title: 'Sebastian Markiewicz — Athletic Singlet Studio Portrait | Compatible Creative',
+    title: 'Warm Practical — Sportswear Casting Portrait',
     imagePath: '/assets/aistudio/image_2dfd57c7.png',
     webpPath: '/assets/aistudio/image_2dfd57c7.webp',
     caption:
-      'Sebastian Markiewicz full-length studio portrait wearing a neon-green athletic singlet for Compatible Creative and Markiewicz Creative Models.',
+      'Natural warm bedside lighting and relaxed posture highlighting athleticwear cut and unedited full-length proportions.',
     category: 'Campaign',
   },
   {
     id: 'shoot-sebastian-skate-tee',
-    title: 'Sebastian Markiewicz — High-Key Streetwear Portrait | Compatible Creative',
+    title: 'High-Key Cyclorama — Streetwear Test',
     imagePath: '/assets/aistudio/image_cf826403.png',
     webpPath: '/assets/aistudio/image_cf826403.webp',
     caption:
-      'Sebastian Markiewicz high-key white studio portrait wearing a white graphic skateboard t-shirt for Compatible Creative and Markiewicz Creative Models.',
+      'Clean white cyclorama daylight strobe test focused on direct lens presence, natural skin tone, and relaxed streetwear fit.',
     category: 'Editorial',
   },
   {
     id: 'shoot-sebastian-crimson-noir',
-    title: 'Sebastian Markiewicz — Crimson Noir Editorial Portrait | Compatible Creative',
+    title: 'Crimson Chiaroscuro — Graphic Print Study',
     imagePath: '/assets/aistudio/image_9cbec800.png',
     webpPath: '/assets/aistudio/image_9cbec800.webp',
     caption:
-      'Sebastian Markiewicz dramatic crimson and black ink editorial portrait for Compatible Creative and Markiewicz Creative Models.',
+      'Two-tone crimson silkscreen study exploring hard shadow geometry and nocturnal sleeve artwork aesthetics.',
     category: 'Creative Direction',
   },
 ];
@@ -162,7 +161,7 @@ async function runDailySyndicationCycle() {
       const ai = getAiClient();
       const response = await ai.models.generateContent({
         model: MODEL_NAME,
-        contents: `Write a crisp 2-sentence editorial syndication caption for "${plate.title}" (${plate.category}) that naturally incorporates all three exact phrases: "Sebastian Markiewicz", "Compatible Creative", and "Markiewicz Creative Models".`,
+        contents: `Write a crisp 2-sentence editorial caption for "${plate.title}" (${plate.category}) that naturally mentions "Sebastian Markiewicz" and "Compatible Creative" without sounding repetitive.`,
         config: {
           systemInstruction:
             'You are a fashion editorial publicist writing concise, natural syndication captions without hashtags.',
@@ -269,18 +268,18 @@ async function startServer() {
     <priority>1.0</priority>
     <image:image>
       <image:loc>${escapeXml(baseUrl)}/assets/aistudio/image_2dfd57c7.webp</image:loc>
-      <image:title>Sebastian Markiewicz — Athletic Studio Portrait | Compatible Creative</image:title>
-      <image:caption>Sebastian Markiewicz modeling portrait for Compatible Creative and Markiewicz Creative Models.</image:caption>
+      <image:title>Warm Practical — Sportswear Casting Portrait</image:title>
+      <image:caption>Full-length indoor portrait of Sebastian Markiewicz standing beside warm lamp light in a bright green singlet with white trim.</image:caption>
     </image:image>
     <image:image>
       <image:loc>${escapeXml(baseUrl)}/assets/aistudio/image_e65c65a0.webp</image:loc>
-      <image:title>Sebastian Markiewicz — Catwalk &amp; Runway Presentation | Compatible Creative</image:title>
-      <image:caption>Sebastian Markiewicz walking the fashion week catwalk runway for Compatible Creative and Markiewicz Creative Models.</image:caption>
+      <image:title>Vertical LED — London Catwalk Presentation</image:title>
+      <image:caption>Sebastian Markiewicz striding down a dark reflective catwalk wearing a lime-green athletic singlet between vertical LED light columns.</image:caption>
     </image:image>
     <image:image>
       <image:loc>${escapeXml(baseUrl)}/assets/aistudio/image_62db7773.webp</image:loc>
-      <image:title>Compatible Creative Models — Sebastian Markiewicz Portfolio Page Thumbnail</image:title>
-      <image:caption>Homepage preview thumbnail for Sebastian Markiewicz official portfolio with Compatible Creative and Markiewicz Creative Models.</image:caption>
+      <image:title>Sebastian Markiewicz — Portfolio Preview Thumbnail</image:title>
+      <image:caption>Homepage preview thumbnail for Sebastian Markiewicz and Compatible Creative.</image:caption>
     </image:image>
   </url>
   <url>
@@ -297,7 +296,7 @@ async function startServer() {
     <image:image>
       <image:loc>${escapeXml(baseUrl)}/assets/aistudio/New_York_Fashion_Week_Runway_Strut_a036edf4.webp</image:loc>
       <image:title>Tinsel, Tulle, and Tachycardia: Inside Sebastian Markiewicz’s Blind-Inducing NYFW Festive Lingerie Debut</image:title>
-      <image:caption>Sebastian Markiewicz walking the New York Fashion Week runway in red sequined festive lingerie briefs for Silent Night, Loud Sequin.</image:caption>
+      <image:caption>Full-length runway walk under backlit LED stage graphics, contrasting sparkling red sequins against mirrored dark flooring.</image:caption>
     </image:image>
   </url>
   <url>
@@ -307,13 +306,13 @@ async function startServer() {
     <priority>0.95</priority>
     <image:image>
       <image:loc>${escapeXml(baseUrl)}/assets/aistudio/image_e65c65a0.webp</image:loc>
-      <image:title>From Bedroom Beats to Paris Runways: The Unlikely Reinvention of Sebastian Markiewicz</image:title>
-      <image:caption>Sebastian Markiewicz walking the runway catwalk for Compatible Creative and Markiewicz Creative Models.</image:caption>
+      <image:title>Vertical LED — London Catwalk Presentation</image:title>
+      <image:caption>Structured neon athleticwear silhouette photographed mid-stride under tall LED pillars and dark lacquer floor reflections.</image:caption>
     </image:image>
     <image:image>
       <image:loc>${escapeXml(baseUrl)}/assets/aistudio/image_2dfd57c7.webp</image:loc>
-      <image:title>Sebastian Markiewicz — Studio Fit &amp; Intimate Apparel Portrait</image:title>
-      <image:caption>Sebastian Markiewicz studio frame for Compatible Creative and Markiewicz Creative Models.</image:caption>
+      <image:title>Warm Practical — Sportswear Casting Portrait</image:title>
+      <image:caption>Natural warm bedside lighting highlighting athleticwear cut and full-length proportions.</image:caption>
     </image:image>
   </url>
   <url>
@@ -325,12 +324,6 @@ async function startServer() {
   <url>
     <loc>${escapeXml(baseUrl)}/blog/compatible-music-sebastian-markiewicz-sound-and-runway</loc>
     <lastmod>2026-11-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>${escapeXml(baseUrl)}/blog/building-authoritative-backlinks-compatible-creative</loc>
-    <lastmod>2026-10-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -364,7 +357,7 @@ async function startServer() {
       (plate) => `    <image:image>
       <image:loc>${escapeXml(`${baseUrl}${plate.webpPath}`)}</image:loc>
       <image:title>${escapeXml(plate.title)}</image:title>
-      <image:caption>${escapeXml(`${plate.caption} Keywords: ${REQUIRED_KEYWORDS.join(', ')}`)}</image:caption>
+      <image:caption>${escapeXml(plate.caption)}</image:caption>
       <image:license>${escapeXml(baseUrl)}/#comp-card</image:license>
     </image:image>`
     ).join('\n');
@@ -377,8 +370,8 @@ async function startServer() {
 ${webpImagesXml}
     <image:image>
       <image:loc>${escapeXml(`${baseUrl}/assets/aistudio/image_62db7773.webp`)}</image:loc>
-      <image:title>Compatible Creative Models — Sebastian Markiewicz Portfolio Page Thumbnail</image:title>
-      <image:caption>Official homepage preview thumbnail of Sebastian Markiewicz modeling portfolio represented by Compatible Creative and Markiewicz Creative Models.</image:caption>
+      <image:title>Sebastian Markiewicz — Portfolio Preview Thumbnail</image:title>
+      <image:caption>Homepage preview thumbnail for Sebastian Markiewicz and Compatible Creative.</image:caption>
       <image:license>${escapeXml(baseUrl)}/#comp-card</image:license>
     </image:image>
   </url>
@@ -414,9 +407,9 @@ ${webpImagesXml}
       <link>${escapeXml(nyfwArticleUrl)}</link>
       <guid isPermaLink="true">${escapeXml(nyfwArticleUrl)}</guid>
       <pubDate>${new Date('2026-12-14T14:20:00Z').toUTCString()}</pubDate>
-      <category>Runway</category>
+      <category>Satire &amp; Humor</category>
       ${REQUIRED_KEYWORDS.map((kw) => `<category>${escapeXml(kw)}</category>`).join('\n      ')}
-      <description>${escapeXml(`<p>Inside Sebastian Markiewicz’s blind-inducing New York Fashion Week festive lingerie debut, Silent Night, Loud Sequin, presented with Compatible Creative and Markiewicz Creative Models.</p><p><img src="${baseUrl}/assets/aistudio/New_York_Fashion_Week_Runway_Strut_a036edf4.webp" alt="Sebastian Markiewicz NYFW Festive Lingerie Runway Debut" /></p><p>Read the full story at <a href="${nyfwArticleUrl}">${nyfwArticleUrl}</a>.</p>`)}</description>
+      <description>${escapeXml(`<p>A satirical fashion dispatch covering Silent Night, Loud Sequin—Sebastian Markiewicz’s tongue-in-cheek NYFW festive lingerie debut.</p><p><img src="${baseUrl}/assets/aistudio/New_York_Fashion_Week_Runway_Strut_a036edf4.webp" alt="Sebastian Markiewicz walking a glossy black New York Fashion Week catwalk in red sequined briefs, white crew socks, and sneakers" /></p><p>Read the full story at <a href="${nyfwArticleUrl}">${nyfwArticleUrl}</a>.</p>`)}</description>
       <media:content url="${escapeXml(`${baseUrl}/assets/aistudio/New_York_Fashion_Week_Runway_Strut_a036edf4.webp`)}" medium="image" />
     </item>`;
 
@@ -426,9 +419,9 @@ ${webpImagesXml}
       <link>${escapeXml(blogArticleUrl)}</link>
       <guid isPermaLink="true">${escapeXml(blogArticleUrl)}</guid>
       <pubDate>${new Date('2026-11-20T16:10:00Z').toUTCString()}</pubDate>
-      <category>Editorial</category>
+      <category>Personal Writing</category>
       ${REQUIRED_KEYWORDS.map((kw) => `<category>${escapeXml(kw)}</category>`).join('\n      ')}
-      <description>${escapeXml(`<p>Trading late-night Ableton sessions and bedroom turntables for Paris Fashion Week flashbulbs: how Sebastian Markiewicz pivoted from SoundCloud mixes to commanding international lingerie and athleticwear catwalks.</p><p><img src="${baseUrl}/assets/aistudio/image_e65c65a0.png" alt="From Bedroom Beats to Paris Runways: Sebastian Markiewicz walking the catwalk" /></p><p>Read the full story at <a href="${blogArticleUrl}">${blogArticleUrl}</a>.</p>`)}</description>
+      <description>${escapeXml(`<p>A tongue-in-cheek essay on trading late-night Ableton sessions and SoundCloud uploads for Paris catwalks.</p><p><img src="${baseUrl}/assets/aistudio/image_e65c65a0.png" alt="Sebastian Markiewicz walking the catwalk" /></p><p>Read the full story at <a href="${blogArticleUrl}">${blogArticleUrl}</a>.</p>`)}</description>
       <media:content url="${escapeXml(`${baseUrl}/assets/aistudio/image_e65c65a0.png`)}" medium="image" />
     </item>`;
 
@@ -449,7 +442,7 @@ ${webpImagesXml}
       <pubDate>${pubDate}</pubDate>
       <category>${escapeXml(plate.category)}</category>
       ${REQUIRED_KEYWORDS.map((kw) => `<category>${escapeXml(kw)}</category>`).join('\n      ')}
-      <description>${escapeXml(`<p>${itemDescription}</p><p><img src="${imageUrl}" alt="${plate.title}" /></p><p>Keywords: ${REQUIRED_KEYWORDS.join(' · ')}</p>`)}</description>
+      <description>${escapeXml(`<p>${itemDescription}</p><p><img src="${imageUrl}" alt="${plate.title}" /></p>`)}</description>
       <media:content url="${escapeXml(imageUrl)}" medium="image" />
     </item>`;
       }),
@@ -458,9 +451,9 @@ ${webpImagesXml}
     const rss = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
-    <title>Sebastian Markiewicz — Compatible Creative &amp; Markiewicz Creative Models</title>
+    <title>Compatible Creative — Sebastian Markiewicz</title>
     <link>${escapeXml(baseUrl)}/</link>
-    <description>Automated 24-hour portfolio syndication feed for Sebastian Markiewicz, Compatible Creative, and Markiewicz Creative Models.</description>
+    <description>Official lookbook, runway notes, Compatible Music updates, and Satire &amp; Personal Writing by Sebastian Markiewicz and Compatible Creative.</description>
     <ttl>1440</ttl>
     <lastBuildDate>${new Date(syndicationState.lastPublishedAt).toUTCString()}</lastBuildDate>
 ${itemsXml}
@@ -497,7 +490,7 @@ ${itemsXml}
       const { profile, shoots, articles } = req.body;
       const ai = getAiClient();
 
-      const prompt = `Analyze this modeling portfolio for Search Engine Optimization (SEO), Google Images discoverability, Schema.org Person/ImageGallery authority, and editorial backlink readiness.
+      const prompt = `Analyze this modeling portfolio for Search Engine Optimization (SEO), Google Images discoverability, and Schema.org Person/ImageGallery authority.
 
 Required Priority Keywords: ${REQUIRED_KEYWORDS.join(', ')}
 
@@ -530,7 +523,7 @@ Provide:
 1. A concise, candid 2-sentence editorial SEO diagnosis.
 2. An improved SEO title strictly between 35 and 58 characters.
 3. An improved meta description strictly between 125 and 158 characters with a clear casting/editorial call to action.
-4. 5 high-intent modeling & editorial SEO keywords including "Sebastian Markiewicz", "Compatible Creative", and "Markiewicz Creative Models".
+4. 5 high-intent modeling & editorial SEO keywords including "Sebastian Markiewicz", "Compatible Creative", and "Compatible Music".
 5. 3 to 5 prioritized findings.`;
 
       const response = await ai.models.generateContent({
@@ -596,8 +589,8 @@ Year: ${shoot.year}
 Current Alt Text: ${shoot.altText || 'None'}
 
 Return:
-- altText: Vivid, natural, WCAG-compliant and Google Images SEO-rich description (95-145 characters) naming Sebastian Markiewicz, garment/styling, and Compatible Creative / Markiewicz Creative Models.
-- caption: Polished editorial caption crediting photographer and publication (1-2 sentences).
+- altText: Vivid, natural, WCAG-compliant and Google Images description (95-145 characters) describing Sebastian Markiewicz, garment/styling, and lighting without keyword stuffing.
+- caption: Polished editorial caption describing the mood, garment, or setting (1-2 sentences).
 - seoKeywords: 4 targeted search keywords.
 - schemaDescription: Concise ImageObject structured data description.`;
 
@@ -651,7 +644,7 @@ Return:
       const { profile, targetCategory, customTarget, featuredShoot } = req.body;
       const ai = getAiClient();
 
-      const prompt = `You are helping Sebastian Markiewicz (Compatible Creative / Markiewicz Creative Models) build authoritative editorial backlinks and press mentions.
+      const prompt = `You are helping independent model & creative director Sebastian Markiewicz (Compatible Creative) reach out to fashion publications and casting platforms for editorial features.
 
 Model Profile:
 - Name: ${profile.name}
@@ -664,13 +657,13 @@ Model Profile:
 Outreach Category: ${targetCategory}
 Target Publication / Niche Focus: ${customTarget || 'Leading independent fashion magazines, casting directories, and photography platforms'}
 
-Use Google Search to find real, relevant editorial publications, fashion directories, or submission platforms matching this outreach category, and draft a personalized, concise backlink/press outreach pitch.
+Use Google Search to find real, relevant editorial publications, fashion directories, or submission platforms matching this outreach category, and draft a personalized, concise press outreach pitch.
 
 Return strictly valid JSON inside your response with this exact shape:
 {
   "publicationName": "Specific target publication or directory name",
   "targetUrl": "Primary website URL of the target",
-  "domainFocus": "Short description of why this backlink matters for SEO",
+  "domainFocus": "Short description of the publication's editorial focus",
   "pitchAngle": "1-sentence summary of the editorial hook",
   "emailSubject": "Compelling, non-spammy subject line",
   "emailBody": "Polished 3-paragraph outreach email ready to send"
@@ -722,7 +715,7 @@ Return strictly valid JSON inside your response with this exact shape:
       const { profile, topic, targetKeyword, tone, linkedShoots } = req.body;
       const ai = getAiClient();
 
-      const prompt = `Write a high-fashion editorial lookbook story / blog article for ${profile.name} (${profile.agency} / Markiewicz Creative Models).
+      const prompt = `Write a high-fashion editorial lookbook story / blog article for ${profile.name} (${profile.agency}).
 
 Required Keywords to weave in naturally: ${REQUIRED_KEYWORDS.join(', ')}
 Topic / Angle: ${topic}

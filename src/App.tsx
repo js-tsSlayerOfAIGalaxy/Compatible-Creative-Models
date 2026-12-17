@@ -26,10 +26,10 @@ import type {
 import { syncDocumentSeo } from './utils/seoSync';
 
 const STORAGE_KEYS = {
-  profile: 'sebastian_cc_profile_v9',
-  shoots: 'sebastian_cc_shoots_v9',
-  articles: 'sebastian_cc_articles_v9',
-  backlinks: 'sebastian_cc_backlinks_v9',
+  profile: 'sebastian_cc_profile_v10',
+  shoots: 'sebastian_cc_shoots_v10',
+  articles: 'sebastian_cc_articles_v10',
+  backlinks: 'sebastian_cc_backlinks_v10',
 };
 
 function loadStored<T>(key: string, fallback: T): T {
@@ -292,7 +292,7 @@ export default function App() {
             )}
             <div className="space-y-1">
               <p className="text-zinc-300 font-medium">
-                {profile.agency} · Markiewicz Creative Models · {profile.name}
+                {profile.agency} · {profile.name}
               </p>
               <p>
                 {profile.location} · {profile.email}

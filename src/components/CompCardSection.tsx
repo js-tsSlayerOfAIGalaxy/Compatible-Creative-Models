@@ -54,10 +54,10 @@ export function CompCardSection({
             )}
             <div>
               <p className="text-xs text-zinc-500 mb-1">
-                {profile.agency} · {profile.location}
+                Direct Booking · {profile.location}
               </p>
               <h1 className="font-display text-4xl lg:text-5xl font-normal text-zinc-100 tracking-tight">
-                Compatible Creative Comp Card
+                {profile.name} — Comp Card
               </h1>
             </div>
           </div>
@@ -125,7 +125,7 @@ export function CompCardSection({
               <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-5 border-b border-zinc-800">
                 <div>
                   <h2 className="font-display text-3xl text-zinc-100">{profile.name}</h2>
-                  <p className="text-xs text-zinc-400 mt-0.5">{profile.agency}</p>
+                  <p className="text-xs text-zinc-400 mt-0.5">Self-Represented · {profile.agency}</p>
                 </div>
                 <span className="font-mono text-xs text-zinc-400">{profile.email}</span>
               </div>
@@ -168,14 +168,14 @@ export function CompCardSection({
           </div>
         </div>
 
-        {/* Press & Editorial Backlink Citations */}
+        {/* Official Studio & Music Catalog Links */}
         <div className="pt-4">
           <div className="mb-6">
             <p className="text-xs text-zinc-500 mb-1">
-              {profile.agency} · Verified Industry Index &amp; Press
+              {profile.agency} · Studio, Audio &amp; Press Directory
             </p>
             <h2 className="font-display text-2xl lg:text-3xl text-zinc-100">
-              Compatible Creative Credits &amp; Authority Links
+              Official Studio &amp; Music Catalog
             </h2>
           </div>
 
@@ -183,10 +183,9 @@ export function CompCardSection({
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-zinc-800 text-xs text-zinc-500">
-                  <th className="py-3.5 px-5 font-medium">Publication / Directory</th>
-                  <th className="py-3.5 px-5 font-medium">Editorial Focus</th>
-                  <th className="py-3.5 px-5 font-medium">Backlink Status</th>
-                  <th className="py-3.5 px-5 font-medium text-right">Reference</th>
+                  <th className="py-3.5 px-5 font-medium">Platform / Catalog</th>
+                  <th className="py-3.5 px-5 font-medium">Focus</th>
+                  <th className="py-3.5 px-5 font-medium text-right">Link</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-zinc-800/70 text-sm">
@@ -194,19 +193,6 @@ export function CompCardSection({
                   <tr key={item.id} className="hover:bg-zinc-900/40 transition-colors">
                     <td className="py-4 px-5 font-medium text-zinc-100">{item.publicationName}</td>
                     <td className="py-4 px-5 text-zinc-400">{item.domainFocus}</td>
-                    <td className="py-4 px-5 font-mono text-xs">
-                      <span
-                        className={
-                          item.status === 'Secured'
-                            ? 'text-[#D4AF37]'
-                            : item.status === 'Sent'
-                            ? 'text-zinc-200'
-                            : 'text-zinc-500'
-                        }
-                      >
-                        {item.status}
-                      </span>
-                    </td>
                     <td className="py-4 px-5 text-right">
                       {item.securedBacklinkUrl || item.targetUrl ? (
                         <a

@@ -53,20 +53,38 @@ export default defineConfig(() => {
           const siteOrigin = 'https://compatible-creative-models.vercel.app';
 
           const blogIndexUrl = `${siteOrigin}/blog`;
-          const blogIndexTitle = 'Blog — Sebastian Markiewicz | Compatible Creative';
+          const blogIndexTitle = 'Journal & Writing — Sebastian Markiewicz | Compatible Creative';
           const blogIndexDesc =
-            'Editorial dispatches, Paris runway features, SEO case studies, and Compatible Music highlights by Sebastian Markiewicz and Compatible Creative.';
+            'Runway and casting notes, Compatible Music highlights, and separate Satire & Personal Writing by Sebastian Markiewicz.';
+          const portfolioNotes = DEFAULT_ARTICLES.filter((a) => a.editorialSection !== 'satire');
+          const satirePieces = DEFAULT_ARTICLES.filter((a) => a.editorialSection === 'satire');
           const blogIndexRootHtml = `<div id="root">
-      <header><a href="/">Compatible Creative</a> · <a href="/blog">Blog</a></header>
+      <header><a href="/">Compatible Creative</a> · <a href="/blog">Journal</a></header>
       <main>
-        <h1>Compatible Creative Blog — Sebastian Markiewicz</h1>
+        <h1>Journal &amp; Dispatches — Sebastian Markiewicz</h1>
         <p>${escapeHtml(blogIndexDesc)}</p>
-        <ul>
-          ${DEFAULT_ARTICLES.map(
-            (a) =>
-              `<li><article><h2><a href="/blog/${escapeHtml(a.slug)}">${escapeHtml(a.title)}</a></h2><p>${escapeHtml(a.excerpt)}</p></article></li>`
-          ).join('\n          ')}
-        </ul>
+        <section>
+          <h2>Portfolio &amp; Runway Notes</h2>
+          <ul>
+            ${portfolioNotes
+              .map(
+                (a) =>
+                  `<li><article><h3><a href="/blog/${escapeHtml(a.slug)}">${escapeHtml(a.title)}</a></h3><p>${escapeHtml(a.excerpt)}</p></article></li>`
+              )
+              .join('\n            ')}
+          </ul>
+        </section>
+        <section id="satire-writing">
+          <h2>Satire &amp; Personal Writing</h2>
+          <ul>
+            ${satirePieces
+              .map(
+                (a) =>
+                  `<li><article><h3><a href="/blog/${escapeHtml(a.slug)}">${escapeHtml(a.title)}</a></h3><p>${escapeHtml(a.excerpt)}</p></article></li>`
+              )
+              .join('\n            ')}
+          </ul>
+        </section>
       </main>
     </div>`;
           const blogIndexHtml = baseHtml
@@ -101,14 +119,18 @@ export default defineConfig(() => {
               : '';
             const articleUrl = `${siteOrigin}/blog/${article.slug}`;
             const fullLeadWebpUrl = `${siteOrigin}${leadWebp}`;
-            const articleTitle = `${article.title} | Compatible Creative Blog`;
+            const articleTitle = `${article.title} | Compatible Creative`;
+            const bylineSection =
+              article.editorialSection === 'satire'
+                ? 'Satire &amp; Personal Writing · Compatible Creative'
+                : 'Compatible Creative';
 
             const articleRootHtml = `<div id="root">
-      <header><a href="/">Compatible Creative</a> · <a href="/blog">Blog</a></header>
+      <header><a href="/">Compatible Creative</a> · <a href="/blog">Journal</a></header>
       <main>
         <article>
           <h1>${escapeHtml(article.title)}</h1>
-          <p>By <strong>Sebastian Markiewicz</strong> · Compatible Creative &amp; Markiewicz Creative Models · <time datetime="${escapeHtml(article.publishedAt)}">${escapeHtml(article.publishedAt)}</time></p>
+          <p>By <strong>Sebastian Markiewicz</strong> · ${bylineSection} · <time datetime="${escapeHtml(article.publishedAt)}">${escapeHtml(article.publishedAt)}</time></p>
           <p>${escapeHtml(article.excerpt)}</p>
           ${linkedShoots
             .map(

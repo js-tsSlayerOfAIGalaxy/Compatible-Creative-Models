@@ -64,6 +64,7 @@ export interface JournalArticle {
   slug: string;
   title: string;
   category?: string;
+  editorialSection?: 'portfolio' | 'satire';
   metaDescription: string;
   targetKeyword: string;
   publishedAt: string;

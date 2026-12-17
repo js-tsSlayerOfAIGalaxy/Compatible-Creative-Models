@@ -9,43 +9,43 @@ import type {
 export const OTHER_WORK_LINKS: ExternalWorkLink[] = [
   {
     id: 'work-compatible-creative-uk',
-    title: 'Compatible Creative Studio & Direction',
-    subtitle: 'Official Agency & Multidisciplinary Hub',
+    title: 'Compatible Creative Studio',
+    subtitle: 'Art Direction & Creative Projects',
     domain: 'compatiblecreative.co.uk',
     url: 'https://www.compatiblecreative.co.uk/',
     category: 'Studio & Direction',
     description:
-      'Explore the flagship Compatible Creative platform spanning art direction, visual production, photography collaborations, and talent projects.',
+      'Visual direction, collaborative photography projects, and independent creative work at compatiblecreative.co.uk.',
   },
   {
     id: 'work-compatible-music-album',
-    title: 'Compatible Music — Official Albums',
-    subtitle: 'Original Releases & Sound Design',
+    title: 'Compatible Music — Albums',
+    subtitle: 'Original Electronic Releases',
     domain: 'compatiblecreative.co.uk/albums/compatible-music',
     url: 'https://www.compatiblecreative.co.uk/albums/compatible-music/',
     category: 'Album Release',
     description:
-      'Listen to the Compatible Music album catalog and sonic projects produced alongside Sebastian Markiewicz visual lookbooks.',
+      'Full-length electronic releases and sound design produced by Sebastian Markiewicz under Compatible Music.',
   },
   {
     id: 'work-beatport-catalog',
     title: 'Sebastian Markiewicz on Beatport',
-    subtitle: 'Official Electronic Artist Discography',
+    subtitle: 'Electronic Discography',
     domain: 'beatport.com/artist/sebastian-markiewicz/311129',
     url: 'https://www.beatport.com/artist/sebastian-markiewicz/311129',
     category: 'Streaming & Catalog',
     description:
-      'Verified Beatport artist catalog featuring electronic releases, singles, and DJ-ready tracks by Sebastian Markiewicz.',
+      'Published electronic singles and DJ-ready catalog releases on Beatport.',
   },
   {
     id: 'work-soundcloud-archive',
     title: 'Sebastian Markiewicz on SoundCloud',
-    subtitle: 'Live Sessions, Mixes & Runway Audio',
+    subtitle: 'Studio Sessions & Mixes',
     domain: 'soundcloud.com/sebastianmarkiewicz',
     url: 'https://soundcloud.com/sebastianmarkiewicz',
     category: 'Audio Archive',
     description:
-      'Streaming archive of studio sessions, runway soundscapes, and Compatible Music previews by Sebastian Markiewicz.',
+      'Archived mixes, runway soundscapes, and studio sketches streamed directly on SoundCloud.',
   },
 ];
 
@@ -58,45 +58,44 @@ export const COMPATIBLE_CREATIVE_FAQ: FaqEntry[] = [
   {
     question: 'What is Compatible Creative?',
     answer:
-      'Compatible Creative (compatible-creative-models.vercel.app and compatiblecreative.co.uk) is the official creative agency, modeling portfolio hub (Markiewicz Creative Models), visual direction studio, and electronic music imprint (Compatible Music) led by Sebastian Markiewicz.',
+      'Compatible Creative is the independent creative studio and music imprint founded by Sebastian Markiewicz, uniting his fashion and sportswear modeling book (compatible-creative-models.vercel.app), art direction (compatiblecreative.co.uk), and original Compatible Music releases.',
   },
   {
-    question: 'Who is Sebastian Markiewicz?',
+    question: 'How is Sebastian Markiewicz booked for casting?',
     answer:
-      'Sebastian Markiewicz is a runway, athleticwear, and editorial model represented by Compatible Creative and Markiewicz Creative Models across London, Paris, Warsaw, and New York, as well as the electronic music producer behind Compatible Music on Beatport and SoundCloud.',
+      'Sebastian Markiewicz is a self-represented runway, athleticwear, and editorial model working across London, Warsaw, and New York. Casting directors can review measurements, digital test shots, and send direct booking inquiries through the Comp Card.',
   },
   {
-    question: 'Where can I view official Sebastian Markiewicz modeling photos and comp card specs?',
+    question: 'Where can I view lookbook photos and model specs?',
     answer:
-      'Official runway, athleticwear, studio streetwear, and crimson noir portraits of Sebastian Markiewicz—alongside full measurements (183 cm / 6\'0", Chest 104 cm, Waist 84 cm, Hip 100 cm, Shoe EU 44 / US 10.5) and his digital comp card—are published on Compatible Creative Models at https://compatible-creative-models.vercel.app/.',
+      'Runway frames, studio tests, and exact measurements (183 cm / 6\'0", Chest 104 cm, Waist 84 cm, Hip 100 cm, Shoe EU 44 / US 10.5) are presented directly on the main lookbook and printable Comp Card.',
   },
   {
-    question: 'How do Compatible Creative Models and Compatible Music connect?',
+    question: 'What is in the Satire & Personal Writing section?',
     answer:
-      'Compatible Creative unites fashion modeling and visual storytelling on compatible-creative-models.vercel.app with art direction at compatiblecreative.co.uk and original Compatible Music albums across compatiblecreative.co.uk/albums/compatible-music/, Beatport, and SoundCloud.',
+      'Alongside straightforward runway and casting notes, the blog features a clearly separated Satire & Personal Writing section for tongue-in-cheek fashion dispatches and personal essays—including "Tinsel, Tulle, and Tachycardia" and "From Bedroom Beats to Paris Runways."',
   },
 ];
 
 export const DEFAULT_PROFILE: ModelProfile = {
   name: 'Sebastian Markiewicz',
-  tagline: 'Compatible Creative · Markiewicz Creative Models',
+  tagline: 'Independent Model & Creative Director · Compatible Creative',
   location: 'London · Warsaw · New York',
   agency: 'Compatible Creative',
   logoUrl: '/assets/aistudio/image_556451e3.png',
   email: 'sebastian@compatiblecreative.com',
-  bio: 'Compatible Creative is the official creative direction, modeling portfolio, and Markiewicz Creative Models agency hub led by Sebastian Markiewicz across Paris Fashion Week runways, athleticwear campaigns, monochrome studio portraiture, and Compatible Music.',
-  heroHeadline: 'Compatible Creative — Sebastian Markiewicz',
+  bio: 'Self-represented runway, athleticwear, and editorial model working across London, Warsaw, and New York, alongside creative direction and electronic music releases under Compatible Creative.',
+  heroHeadline: 'Sebastian Markiewicz',
   heroImage: '/assets/aistudio/image_2dfd57c7.png',
   seoTitle: 'Compatible Creative — Sebastian Markiewicz Portfolio',
   seoDescription:
-    'Compatible Creative is the official modeling portfolio, visual studio, and Compatible Music hub led by Sebastian Markiewicz and Markiewicz Creative Models.',
+    'Official modeling portfolio, lookbook, and creative hub of Sebastian Markiewicz with Compatible Creative and Compatible Music across London, Warsaw, and New York.',
   targetKeywords: [
     'Compatible Creative',
     'Sebastian Markiewicz',
     'Sebastian Markiewicz model',
-    'Compatible Creative Models',
-    'Markiewicz Creative Models',
     'Compatible Music',
+    'Compatible Creative studio',
   ],
   sameAs: [
     'https://www.compatiblecreative.co.uk/',
@@ -117,119 +116,114 @@ export const DEFAULT_PROFILE: ModelProfile = {
     hair: 'Dark Brown',
     eyes: 'Hazel',
   },
-  campaignCount: 'Markiewicz Creative Models',
+  campaignCount: 'Direct Booking',
 };
 
 export const DEFAULT_SHOOTS: PortfolioShoot[] = [
   {
     id: 'shoot-sebastian-nyfw-festive',
-    title: 'Sebastian Markiewicz — NYFW Festive Lingerie Runway Debut | Compatible Creative',
+    title: 'Silent Night, Loud Sequin — NYFW Walk',
     category: 'Runway',
     year: '2026',
-    publication: 'New York Fashion Week · Compatible Creative',
-    photographer: 'Compatible Creative Studio',
-    location: 'New York Fashion Week Runway',
+    publication: 'New York Fashion Week',
+    photographer: 'Runway Press Desk',
+    location: 'New York',
     imageUrl: '/assets/aistudio/New_York_Fashion_Week_Runway_Strut_a036edf4.png',
     aspectSpan: 'feature',
     altText:
-      'Sebastian Markiewicz walking the New York Fashion Week runway in red sequined festive lingerie briefs and white sneakers',
+      'Sebastian Markiewicz walking a glossy black New York Fashion Week catwalk in red sequined briefs, white crew socks, and sneakers',
     caption:
-      'Sebastian Markiewicz strutting the glossy New York Fashion Week catwalk for his Silent Night, Loud Sequin festive lingerie debut with Compatible Creative and Markiewicz Creative Models.',
+      'Full-length runway walk under backlit LED stage graphics, contrasting sparkling red sequins against mirrored dark flooring and stark spotlights.',
     seoKeywords: [
       'Sebastian Markiewicz',
-      'Sebastian Markiewicz NYFW',
-      'Sebastian Markiewicz lingerie',
+      'New York Fashion Week runway',
+      'festive swimwear and lingerie',
       'Compatible Creative',
-      'Markiewicz Creative Models',
     ],
-    cameraNotes: '70-200mm f/2.8 · NYFW Runway Spotlights · ISO 800',
+    cameraNotes: '70-200mm f/2.8 · Runway Spotlights · ISO 800',
   },
   {
     id: 'shoot-sebastian-runway',
-    title: 'Sebastian Markiewicz — Catwalk & Runway Presentation | Compatible Creative',
+    title: 'Vertical LED — London Catwalk Presentation',
     category: 'Runway',
     year: '2026',
-    publication: 'Compatible Creative · Markiewicz Creative Models',
-    photographer: 'Compatible Creative Studio',
-    location: 'London Catwalk Stage',
+    publication: 'London Independent Showcase',
+    photographer: 'Studio Runway Desk',
+    location: 'London',
     imageUrl: '/assets/aistudio/image_e65c65a0.png',
     aspectSpan: 'feature',
     altText:
-      'Sebastian Markiewicz modeling portrait walking a glossy fashion week catwalk runway in a neon-green athletic singlet',
+      'Sebastian Markiewicz striding down a dark reflective catwalk wearing a lime-green athletic singlet between vertical LED light columns',
     caption:
-      'Sebastian Markiewicz walking the runway catwalk in a neon-green athletic singlet for Compatible Creative and Markiewicz Creative Models.',
+      'Structured neon athleticwear silhouette photographed mid-stride under tall LED pillars and dark lacquer floor reflections.',
     seoKeywords: [
       'Sebastian Markiewicz',
-      'Sebastian Markiewicz model',
-      'Sebastian Markiewicz runway',
+      'London catwalk model',
+      'athleticwear runway',
       'Compatible Creative',
-      'Markiewicz Creative Models',
     ],
-    cameraNotes: '70-200mm f/2.8 · Catwalk Vertical LEDs · ISO 1250',
+    cameraNotes: '70-200mm f/2.8 · Vertical LED Array · ISO 1250',
   },
   {
     id: 'shoot-sebastian-athletic',
-    title: 'Sebastian Markiewicz — Athletic Singlet Studio Portrait | Compatible Creative',
+    title: 'Warm Practical — Sportswear Casting Portrait',
     category: 'Campaign',
     year: '2026',
-    publication: 'Compatible Creative Lookbook',
-    photographer: 'Markiewicz Creative Models Studio',
+    publication: 'London Casting Study',
+    photographer: 'Indoor Ambient Study',
     location: 'London',
     imageUrl: '/assets/aistudio/image_2dfd57c7.png',
     aspectSpan: 'standard',
     altText:
-      'Sebastian Markiewicz full-length studio portrait wearing a neon-green athletic singlet with white trim',
+      'Full-length indoor portrait of Sebastian Markiewicz standing beside warm lamp light in a bright green singlet with white trim',
     caption:
-      'Sebastian Markiewicz commercial sportswear and intimate apparel studio portrait produced by Compatible Creative and Markiewicz Creative Models.',
+      'Natural warm bedside lighting and relaxed posture highlighting athleticwear cut and unedited full-length proportions.',
     seoKeywords: [
       'Sebastian Markiewicz',
-      'Sebastian Markiewicz portrait',
-      'Compatible Creative',
-      'Markiewicz Creative Models',
+      'athleticwear casting portrait',
+      'sportswear model',
     ],
-    cameraNotes: '50mm f/2.8 · Warm Practical + Ambient Key · ISO 400',
+    cameraNotes: '50mm f/2.8 · Warm Practical Lamp · ISO 400',
   },
   {
     id: 'shoot-sebastian-skate-tee',
-    title: 'Sebastian Markiewicz — High-Key Streetwear Portrait | Compatible Creative',
+    title: 'High-Key Cyclorama — Streetwear Test',
     category: 'Editorial',
     year: '2026',
-    publication: 'Compatible Creative Monograph',
-    photographer: 'Compatible Creative Studio',
+    publication: 'Digital Polaroid Series',
+    photographer: 'Daylight Studio Desk',
     location: 'London · Warsaw',
     imageUrl: '/assets/aistudio/image_cf826403.png',
     aspectSpan: 'standard',
     altText:
-      'Sebastian Markiewicz high-key white studio portrait wearing a white graphic skateboard t-shirt',
+      'High-key white studio portrait of Sebastian Markiewicz wearing a white graphic skateboard t-shirt',
     caption:
-      'Sebastian Markiewicz clean high-key studio casting portrait highlighting streetwear apparel for Compatible Creative and Markiewicz Creative Models.',
+      'Clean white cyclorama daylight strobe test focused on direct lens presence, natural skin tone, and relaxed streetwear fit.',
     seoKeywords: [
       'Sebastian Markiewicz',
-      'Sebastian Markiewicz studio photo',
-      'Compatible Creative',
-      'Markiewicz Creative Models',
+      'studio casting polaroid',
+      'streetwear test shot',
     ],
     cameraNotes: '50mm · High-Key Cyclorama Strobe · ISO 100',
   },
   {
     id: 'shoot-sebastian-crimson-noir',
-    title: 'Sebastian Markiewicz — Crimson Noir Editorial Portrait | Compatible Creative',
+    title: 'Crimson Chiaroscuro — Graphic Print Study',
     category: 'Creative Direction',
     year: '2026',
-    publication: 'Compatible Creative Art Desk',
-    photographer: 'Markiewicz Creative Models',
+    publication: 'Compatible Creative Print',
+    photographer: 'Art Direction Desk',
     location: 'New York · London',
     imageUrl: '/assets/aistudio/image_9cbec800.png',
     aspectSpan: 'feature',
     altText:
-      'Sebastian Markiewicz dramatic crimson and black ink graphic editorial portrait',
+      'Crimson and black ink high-contrast graphic portrait of Sebastian Markiewicz in dramatic shadow',
     caption:
-      'Sebastian Markiewicz crimson-and-ink chiaroscuro portrait exploring editorial visual direction for Compatible Creative and Markiewicz Creative Models.',
+      'Two-tone crimson silkscreen study exploring hard shadow geometry and nocturnal sleeve artwork aesthetics.',
     seoKeywords: [
       'Sebastian Markiewicz',
-      'Sebastian Markiewicz editorial',
+      'crimson editorial artwork',
       'Compatible Creative',
-      'Markiewicz Creative Models',
     ],
     cameraNotes: 'Digital Ink & Chiaroscuro Print Study',
   },
@@ -237,12 +231,88 @@ export const DEFAULT_SHOOTS: PortfolioShoot[] = [
 
 export const DEFAULT_ARTICLES: JournalArticle[] = [
   {
+    id: 'article-compatible-creative-runway',
+    slug: 'compatible-creative-sebastian-markiewicz-catwalk-runway-notes',
+    title: 'Walking the Reflective Runway: Pacing Performance Knitwear Live',
+    category: 'Runway',
+    editorialSection: 'portfolio',
+    metaDescription:
+      'Field notes on pacing reflective catwalks, holding posture under vertical LED rigs, and translating athleticwear fit into live runway movement.',
+    targetKeyword: 'Sebastian Markiewicz',
+    publishedAt: '2026-11-19',
+    readTime: '3 min read',
+    excerpt:
+      'How controlled cadence, clean shoulder alignment, and restrained lighting cues keep high-visibility athletic knitwear balanced on a glossy catwalk.',
+    sections: [
+      {
+        heading: 'Holding Line Under Vertical Stage LEDs',
+        body: 'Walking a reflective lacquer runway flanked by tall vertical LED columns exaggerates every shift in stride. Keeping shoulders quiet and letting chin height stay level allows neon technical jersey silhouettes to read cleanly from both front-row cameras and the pit.',
+      },
+      {
+        heading: 'From Studio Fitting to Live Pacing',
+        body: 'Before stepping onto the stage, each athleticwear piece is tested in warm practical lighting to check seam tension in motion. Carrying that relaxed fit directly into the catwalk turn prevents stiffness and keeps the presentation grounded.',
+      },
+    ],
+    linkedShootIds: ['shoot-sebastian-runway', 'shoot-sebastian-athletic'],
+  },
+  {
+    id: 'article-compatible-music-soundtrack',
+    slug: 'compatible-music-sebastian-markiewicz-sound-and-runway',
+    title: 'Compatible Music: Scoring Runway Presentations & Editorial Films',
+    category: 'Compatible Music',
+    editorialSection: 'portfolio',
+    metaDescription:
+      'Connecting Sebastian Markiewicz modeling presentations with electronic releases from Compatible Music across Beatport, SoundCloud, and Compatible Creative.',
+    targetKeyword: 'Compatible Music',
+    publishedAt: '2026-11-12',
+    readTime: '4 min read',
+    excerpt:
+      'How tempo, bassline weight, and club arrangements from Compatible Music shape runway walk cadence and short-form lookbook edits.',
+    sections: [
+      {
+        heading: 'Sonic Identity Behind Compatible Creative',
+        body: 'Alongside modeling work, Sebastian Markiewicz produces electronic tracks and atmospheric scores under Compatible Music. Writing music specifically with tempo and physical movement in mind bridges visual campaigns and audio pacing.',
+      },
+      {
+        heading: 'Where to Listen',
+        body: 'Full album releases are archived on compatiblecreative.co.uk/albums/compatible-music, alongside individual singles on Beatport and live studio mixes on SoundCloud.',
+      },
+    ],
+    linkedShootIds: ['shoot-sebastian-crimson-noir', 'shoot-sebastian-runway'],
+  },
+  {
+    id: 'article-studio-streetwear-casting',
+    slug: 'high-key-studio-streetwear-casting-notes-sebastian-markiewicz',
+    title: 'High-Key Streetwear & Chiaroscuro Portraiture Notes',
+    category: 'Editorial',
+    editorialSection: 'portfolio',
+    metaDescription:
+      'Balancing unretouched high-key studio tests with graphic print studies in a modern casting portfolio.',
+    targetKeyword: 'Compatible Creative',
+    publishedAt: '2026-10-08',
+    readTime: '3 min read',
+    excerpt:
+      'Why modern casting books pair neutral daylight cyclorama portraits with selective graphic direction.',
+    sections: [
+      {
+        heading: 'Unretouched High-Key Tests for Bookings',
+        body: 'Casting directors and menswear stylists look for clean white-background portraits to judge proportions, skin tone, and garment drape without heavy grading. Direct-to-lens frames keep pre-fitting decisions straightforward.',
+      },
+      {
+        heading: 'Graphic Print Contrast for Music Crossovers',
+        body: 'Contrasting neutral test shots against deep crimson and ink studies connects the modeling book back to Compatible Music visual artwork.',
+      },
+    ],
+    linkedShootIds: ['shoot-sebastian-skate-tee', 'shoot-sebastian-crimson-noir'],
+  },
+  {
     id: 'article-nyfw-tinsel-tulle-tachycardia',
     slug: 'tinsel-tulle-and-tachycardia-sebastian-markiewicz-nyfw-festive-lingerie-debut',
     title: 'Tinsel, Tulle, and Tachycardia: Inside Sebastian Markiewicz’s Blind-Inducing NYFW Festive Lingerie Debut',
-    category: 'Runway',
+    category: 'Satire & Humor',
+    editorialSection: 'satire',
     metaDescription:
-      'Inside Sebastian Markiewicz’s blind-inducing New York Fashion Week festive lingerie debut, Silent Night, Loud Sequin, presented with Compatible Creative and Markiewicz Creative Models.',
+      'A satirical fashion dispatch covering Silent Night, Loud Sequin—Sebastian Markiewicz’s tongue-in-cheek NYFW festive lingerie debut.',
     targetKeyword: 'Sebastian Markiewicz NYFW',
     publishedAt: '2026-12-14',
     readTime: '6 min read',
@@ -280,9 +350,10 @@ export const DEFAULT_ARTICLES: JournalArticle[] = [
     id: 'article-bedroom-beats-paris-runways',
     slug: 'from-bedroom-beats-to-paris-runways-sebastian-markiewicz',
     title: 'From Bedroom Beats to Paris Runways: The Unlikely Reinvention of Sebastian Markiewicz',
-    category: 'Editorial',
+    category: 'Personal Writing',
+    editorialSection: 'satire',
     metaDescription:
-      'From bedroom DJ mixes on SoundCloud and Beatport to Paris Fashion Week catwalks: the unlikely reinvention of model Sebastian Markiewicz with Compatible Creative.',
+      'A tongue-in-cheek essay on trading late-night Ableton sessions and SoundCloud uploads for Paris catwalks.',
     targetKeyword: 'Sebastian Markiewicz',
     publishedAt: '2026-11-20',
     readTime: '5 min read',
@@ -313,106 +384,6 @@ export const DEFAULT_ARTICLES: JournalArticle[] = [
       'shoot-sebastian-crimson-noir',
     ],
   },
-  {
-    id: 'article-compatible-creative-runway',
-    slug: 'compatible-creative-sebastian-markiewicz-catwalk-runway-notes',
-    title: 'Compatible Creative & Markiewicz Creative Models: Walking the Runway',
-    category: 'Runway',
-    metaDescription:
-      'Behind the scenes of Sebastian Markiewicz walking the catwalk for Compatible Creative and Markiewicz Creative Models.',
-    targetKeyword: 'Markiewicz Creative Models',
-    publishedAt: '2026-11-19',
-    readTime: '4 min read',
-    excerpt:
-      'Inside the Compatible Creative and Markiewicz Creative Models runway presentation: pacing the glossy catwalk and indexing live show frames.',
-    sections: [
-      {
-        heading: 'Commanding the Catwalk in Performance Athleticwear',
-        body: 'Walking a reflective runway under vertical LED arrays demands steady cadence and relaxed shoulder alignment. Presenting bold neon-green athletic silhouettes on the catwalk shows casting directors how Sebastian Markiewicz translates studio fit directly into high-energy live runway movement for Compatible Creative and Markiewicz Creative Models.',
-      },
-      {
-        heading: 'Connecting Runway Photography to Search & Press Backlinks',
-        body: 'Every catwalk presentation creates immediate press opportunities. Pairing live runway frames with descriptive alt-text, Schema.org Person and ImageGallery markup, and credited Compatible Creative links turns show coverage into durable organic search authority.',
-      },
-    ],
-    linkedShootIds: ['shoot-sebastian-runway', 'shoot-sebastian-athletic'],
-  },
-  {
-    id: 'article-compatible-music-soundtrack',
-    slug: 'compatible-music-sebastian-markiewicz-sound-and-runway',
-    title: 'Compatible Music: Scoring Runway Presentations & Editorial Films',
-    category: 'Compatible Music',
-    metaDescription:
-      'How Sebastian Markiewicz pairs Compatible Music albums, Beatport releases, and SoundCloud sessions with Compatible Creative fashion productions.',
-    targetKeyword: 'Compatible Music',
-    publishedAt: '2026-11-12',
-    readTime: '4 min read',
-    excerpt:
-      'Connecting visual modeling work with original electronic sound design from Compatible Music across Compatible Creative UK, Beatport, and SoundCloud.',
-    sections: [
-      {
-        heading: 'Sonic Identity Behind Compatible Creative',
-        body: 'Alongside editorial and catwalk modeling with Markiewicz Creative Models, Sebastian Markiewicz produces electronic tracks and atmospheric scores under Compatible Music. Original tempo and bassline phrasing directly inform runway pacing and campaign film edits.',
-      },
-      {
-        heading: 'Cross-Platform Discography & Creative Attribution',
-        body: 'Listeners and creative directors can explore full album releases on compatiblecreative.co.uk/albums/compatible-music, DJ-ready catalog releases on Beatport, and live studio mixes on SoundCloud — uniting modeling and sound direction under one verified identity.',
-      },
-    ],
-    linkedShootIds: ['shoot-sebastian-crimson-noir', 'shoot-sebastian-runway'],
-  },
-  {
-    id: 'article-backlink-strategy-models',
-    slug: 'building-authoritative-backlinks-compatible-creative',
-    title: 'Editorial Direction & Casting with Markiewicz Creative Models',
-    category: 'SEO & Backlinks',
-    metaDescription:
-      'How Sebastian Markiewicz and Compatible Creative pair editorial lookbooks, RSS syndication, and image sitemaps for Markiewicz Creative Models visibility.',
-    targetKeyword: 'Sebastian Markiewicz',
-    publishedAt: '2026-10-20',
-    readTime: '3 min read',
-    excerpt:
-      'A repeatable lookbook workflow connecting Compatible Creative studio collaborations, directory listings, and Markiewicz Creative Models campaigns.',
-    sections: [
-      {
-        heading: 'Turning Compatible Creative Credits into Referral Links',
-        body: 'Every collaborative runway show and studio shoot involves photographers, apparel labels, and independent magazines. Following up with verified attribution summaries and canonical Compatible Creative URLs transforms routine project credits into high-trust editorial backlinks.',
-      },
-      {
-        heading: 'Comp Cards Built for Search Engines and Producers',
-        body: 'A digital comp card should load fast, display exact tabular measurements for casting teams, and embed structured JSON-LD metadata linking Sebastian Markiewicz directly to Compatible Creative and Markiewicz Creative Models.',
-      },
-    ],
-    linkedShootIds: [
-      'shoot-sebastian-runway',
-      'shoot-sebastian-skate-tee',
-      'shoot-sebastian-crimson-noir',
-    ],
-  },
-  {
-    id: 'article-studio-streetwear-casting',
-    slug: 'high-key-studio-streetwear-casting-notes-sebastian-markiewicz',
-    title: 'High-Key Streetwear & Chiaroscuro Portraiture Notes',
-    category: 'Editorial',
-    metaDescription:
-      'Contrasting clean cyclorama streetwear portraits with graphic chiaroscuro studies in the Compatible Creative portfolio.',
-    targetKeyword: 'Compatible Creative',
-    publishedAt: '2026-10-08',
-    readTime: '3 min read',
-    excerpt:
-      'Why modern casting books benefit from pairing unretouched high-key studio tests with bold graphic print direction.',
-    sections: [
-      {
-        heading: 'Unretouched High-Key Tests for Commercial Bookings',
-        body: 'Bookers and menswear stylists rely on neutral white-background portraits to evaluate proportions, skin tone, and apparel drape. Shooting direct-to-lens frames for Markiewicz Creative Models provides immediate clarity ahead of lookbook fittings.',
-      },
-      {
-        heading: 'Graphic Print Contrast for Art & Music Crossovers',
-        body: 'Paired against clean studio tests, high-contrast crimson and ink monographs echo the aesthetic world of Compatible Music artwork and nocturnal visual campaigns.',
-      },
-    ],
-    linkedShootIds: ['shoot-sebastian-skate-tee', 'shoot-sebastian-crimson-noir'],
-  },
 ];
 
 export const DEFAULT_BACKLINKS: BacklinkTarget[] = [
@@ -420,11 +391,10 @@ export const DEFAULT_BACKLINKS: BacklinkTarget[] = [
     id: 'bl-cc-uk',
     publicationName: 'Compatible Creative UK',
     targetUrl: 'https://www.compatiblecreative.co.uk/',
-    domainFocus: 'Official Compatible Creative Multidisciplinary Flagship',
-    pitchAngle: 'Primary brand hub linking modeling, art direction, and Compatible Music',
-    emailSubject: 'Portfolio & Lookbook Sync — Sebastian Markiewicz (Compatible Creative)',
-    emailBody:
-      'Hello Compatible Creative Desk,\n\nSharing the updated digital comp card, blog articles, and runway archive for Sebastian Markiewicz (Markiewicz Creative Models) linked with compatiblecreative.co.uk.\n\nBest regards,\nSebastian Markiewicz\nCompatible Creative',
+    domainFocus: 'Art direction, design, and studio projects',
+    pitchAngle: 'Main creative studio website',
+    emailSubject: 'Compatible Creative Studio & Modeling Portfolio',
+    emailBody: '',
     status: 'Secured',
     securedBacklinkUrl: 'https://www.compatiblecreative.co.uk/',
     createdAt: '2026-11-10',
@@ -433,11 +403,10 @@ export const DEFAULT_BACKLINKS: BacklinkTarget[] = [
     id: 'bl-cc-music',
     publicationName: 'Compatible Music — Official Album Hub',
     targetUrl: 'https://www.compatiblecreative.co.uk/albums/compatible-music/',
-    domainFocus: 'Original Compatible Music Releases & Runway Soundtracks',
-    pitchAngle: 'Cross-linking sonic catalog with visual fashion direction',
-    emailSubject: 'Audio & Runway Direction Feature — Compatible Music',
-    emailBody:
-      'Hello Music & Visuals Team,\n\nConnecting the Compatible Music album catalog with Sebastian Markiewicz runway and lookbook features.\n\nBest regards,\nSebastian Markiewicz',
+    domainFocus: 'Original album catalog and runway audio',
+    pitchAngle: 'Electronic music catalog',
+    emailSubject: 'Compatible Music Releases',
+    emailBody: '',
     status: 'Secured',
     securedBacklinkUrl: 'https://www.compatiblecreative.co.uk/albums/compatible-music/',
     createdAt: '2026-11-12',
@@ -446,11 +415,10 @@ export const DEFAULT_BACKLINKS: BacklinkTarget[] = [
     id: 'bl-beatport',
     publicationName: 'Beatport Official Artist Profile',
     targetUrl: 'https://www.beatport.com/artist/sebastian-markiewicz/311129',
-    domainFocus: 'Electronic Music Discography & Producer Authority',
-    pitchAngle: 'Verified artist citation linking music releases and creative direction',
-    emailSubject: 'Artist & Creative Profile Link — Sebastian Markiewicz',
-    emailBody:
-      'Verified Beatport artist catalog entry for Sebastian Markiewicz.',
+    domainFocus: 'Published electronic singles and DJ tracks',
+    pitchAngle: 'Artist catalog on Beatport',
+    emailSubject: 'Beatport Artist Profile',
+    emailBody: '',
     status: 'Secured',
     securedBacklinkUrl: 'https://www.beatport.com/artist/sebastian-markiewicz/311129',
     createdAt: '2026-11-14',
@@ -459,11 +427,10 @@ export const DEFAULT_BACKLINKS: BacklinkTarget[] = [
     id: 'bl-soundcloud',
     publicationName: 'SoundCloud — Sebastian Markiewicz',
     targetUrl: 'https://soundcloud.com/sebastianmarkiewicz',
-    domainFocus: 'Live Mixes, Runway Audio & Compatible Music Previews',
-    pitchAngle: 'Audio stream integration and cross-domain artist verification',
-    emailSubject: 'Audio & Lookbook Link — Sebastian Markiewicz',
-    emailBody:
-      'Official SoundCloud stream hub for Sebastian Markiewicz and Compatible Music.',
+    domainFocus: 'Live mixes, runway audio, and studio previews',
+    pitchAngle: 'SoundCloud audio archive',
+    emailSubject: 'SoundCloud Audio Archive',
+    emailBody: '',
     status: 'Secured',
     securedBacklinkUrl: 'https://soundcloud.com/sebastianmarkiewicz',
     createdAt: '2026-11-16',
