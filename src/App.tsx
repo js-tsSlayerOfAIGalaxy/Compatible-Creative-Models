@@ -26,10 +26,10 @@ import type {
 import { syncDocumentSeo } from './utils/seoSync';
 
 const STORAGE_KEYS = {
-  profile: 'sebastian_cc_profile_v10',
-  shoots: 'sebastian_cc_shoots_v10',
-  articles: 'sebastian_cc_articles_v10',
-  backlinks: 'sebastian_cc_backlinks_v10',
+  profile: 'sebastian_cc_profile_v11',
+  shoots: 'sebastian_cc_shoots_v11',
+  articles: 'sebastian_cc_articles_v11',
+  backlinks: 'sebastian_cc_backlinks_v11',
 };
 
 function loadStored<T>(key: string, fallback: T): T {
@@ -335,9 +335,10 @@ export default function App() {
               href="https://www.compatiblecreative.co.uk/"
               target="_blank"
               rel="noopener noreferrer"
+              title="CompatibleCreative — compatiblecreative.co.uk"
               className="hover:text-zinc-200 transition-colors"
             >
-              Compatible Creative UK
+              CompatibleCreative
             </a>
             <a
               href="https://www.compatiblecreative.co.uk/albums/compatible-music/"

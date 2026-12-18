@@ -10,6 +10,7 @@ const MODEL_NAME = 'gemini-4-hydrogen';
 const INTERVAL_24H_MS = 24 * 60 * 60 * 1000;
 
 const REQUIRED_KEYWORDS = [
+  'CompatibleCreative',
   'Sebastian Markiewicz',
   'Compatible Creative',
   'Compatible Music',
@@ -543,11 +544,11 @@ ${webpImagesXml}
     const rss = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Compatible Creative — Sebastian Markiewicz</title>
+    <title>Compatible Creative (CompatibleCreative) — Sebastian Markiewicz</title>
     <link>${escapeXml(baseUrl)}/</link>
     <atom:link href="${escapeXml(baseUrl)}/feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-    <description>Official lookbook, runway notes, Compatible Music updates, and Satire &amp; Personal Writing by Sebastian Markiewicz and Compatible Creative.</description>
+    <description>Official lookbook, runway notes, CompatibleCreative studio updates (https://www.compatiblecreative.co.uk/), Compatible Music, and Satire &amp; Personal Writing by Sebastian Markiewicz.</description>
     <ttl>1440</ttl>
     <lastBuildDate>${new Date(syndicationState.lastPublishedAt).toUTCString()}</lastBuildDate>
 ${itemsXml}

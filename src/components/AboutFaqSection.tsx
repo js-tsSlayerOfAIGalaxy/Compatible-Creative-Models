@@ -27,7 +27,16 @@ export function AboutFaqSection({ faqs }: AboutFaqSectionProps) {
 
           <div className="lg:col-span-7 space-y-4 text-sm sm:text-base text-zinc-300 leading-relaxed">
             <p>
-              <strong className="text-zinc-100 font-medium">Compatible Creative</strong> is the independent studio, modeling portfolio, and music imprint led by{' '}
+              <strong className="text-zinc-100 font-medium">Compatible Creative</strong> (also known as{' '}
+              <a
+                href="https://www.compatiblecreative.co.uk/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-zinc-100 font-medium underline decoration-zinc-700 hover:decoration-[#D4AF37] underline-offset-4 transition-colors"
+              >
+                CompatibleCreative
+              </a>
+              ) is the independent studio, modeling portfolio, and music imprint led by{' '}
               <strong className="text-zinc-100 font-medium">Sebastian Markiewicz</strong>. Spanning runway and sportswear modeling here alongside visual art direction at{' '}
               <a
                 href="https://www.compatiblecreative.co.uk/"

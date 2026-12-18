@@ -44,11 +44,17 @@ export function buildJsonLdPayload(
     '@id': orgId,
     name: 'Compatible Creative',
     alternateName: [
+      'CompatibleCreative',
       'Compatible Creative Studio',
       'Compatible Music',
     ],
     url: `${origin}/`,
     mainEntityOfPage: `${origin}/`,
+    subjectOf: {
+      '@type': 'WebSite',
+      name: 'CompatibleCreative',
+      url: 'https://www.compatiblecreative.co.uk/',
+    },
     description: profile.seoDescription,
     ...(logoUrl
       ? {
@@ -68,7 +74,7 @@ export function buildJsonLdPayload(
     '@id': websiteId,
     url: `${origin}/`,
     name: 'Compatible Creative',
-    alternateName: [`Compatible Creative — ${profile.name}`],
+    alternateName: ['CompatibleCreative', `Compatible Creative — ${profile.name}`],
     publisher: { '@id': orgId },
     thumbnailUrl: pageThumbnailUrl,
   };
@@ -82,6 +88,13 @@ export function buildJsonLdPayload(
     isPartOf: { '@id': websiteId },
     mainEntity: { '@id': personId },
     about: [{ '@id': orgId }, { '@id': personId }],
+    mentions: [
+      {
+        '@type': 'WebSite',
+        name: 'CompatibleCreative',
+        url: 'https://www.compatiblecreative.co.uk/',
+      },
+    ],
     relatedLink: [
       'https://www.compatiblecreative.co.uk/',
       'https://www.compatiblecreative.co.uk/albums/compatible-music/',
@@ -89,6 +102,7 @@ export function buildJsonLdPayload(
       'https://soundcloud.com/sebastianmarkiewicz',
     ],
     significantLink: [
+      'https://www.compatiblecreative.co.uk/',
       `${origin}/blog`,
       `${origin}/blog/from-bedroom-beats-to-paris-runways-sebastian-markiewicz`,
       `${origin}/#comp-card`,
@@ -106,7 +120,7 @@ export function buildJsonLdPayload(
       height: 348,
       about: { '@id': personId },
       name: `${profile.name} — Portfolio Preview`,
-      caption: `Portfolio preview thumbnail for ${profile.name} and ${profile.agency}.`,
+      caption: `Portfolio preview thumbnail for ${profile.name} and CompatibleCreative (${profile.agency}).`,
     },
   };
 
@@ -114,7 +128,7 @@ export function buildJsonLdPayload(
     '@type': 'Person',
     '@id': personId,
     name: profile.name,
-    alternateName: ['Compatible Creative', 'Compatible Music'],
+    alternateName: ['CompatibleCreative', 'Compatible Creative', 'Compatible Music'],
     jobTitle: profile.tagline,
     description: profile.bio,
     url: `${origin}/`,
@@ -199,6 +213,7 @@ export function buildJsonLdPayload(
         dateModified: article.publishedAt,
         keywords: [
           article.targetKeyword,
+          'CompatibleCreative',
           'Sebastian Markiewicz',
           'Compatible Creative',
           'Compatible Music',

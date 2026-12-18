@@ -59,7 +59,7 @@ export default defineConfig(() => {
           const portfolioNotes = DEFAULT_ARTICLES.filter((a) => a.editorialSection !== 'satire');
           const satirePieces = DEFAULT_ARTICLES.filter((a) => a.editorialSection === 'satire');
           const blogIndexRootHtml = `<div id="root">
-      <header><a href="/">Compatible Creative</a> · <a href="/blog">Journal</a></header>
+      <header><a href="/">Compatible Creative</a> · <a href="/blog">Journal</a> · <a href="https://www.compatiblecreative.co.uk/">CompatibleCreative</a></header>
       <main>
         <h1>Journal &amp; Dispatches — Sebastian Markiewicz</h1>
         <p>${escapeHtml(blogIndexDesc)}</p>
@@ -126,7 +126,7 @@ export default defineConfig(() => {
                 : 'Compatible Creative';
 
             const articleRootHtml = `<div id="root">
-      <header><a href="/">Compatible Creative</a> · <a href="/blog">Journal</a></header>
+      <header><a href="/">Compatible Creative</a> · <a href="/blog">Journal</a> · <a href="https://www.compatiblecreative.co.uk/">CompatibleCreative</a></header>
       <main>
         <article>
           <h1>${escapeHtml(article.title)}</h1>

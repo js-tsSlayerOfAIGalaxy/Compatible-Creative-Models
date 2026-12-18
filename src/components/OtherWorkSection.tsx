@@ -29,14 +29,23 @@ export function OtherWorkSection({ links, compact = false }: OtherWorkSectionPro
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
             <p className="text-xs text-zinc-500 mb-2">
-              Compatible Creative · Compatible Music · Sebastian Markiewicz
+              CompatibleCreative · Compatible Creative · Compatible Music
             </p>
             <h2 className="font-display text-3xl lg:text-4xl font-normal text-zinc-100 tracking-tight">
               Other Work &amp; Audio Catalog
             </h2>
           </div>
           <p className="text-xs text-zinc-400 max-w-md leading-relaxed">
-            Explore Sebastian Markiewicz&apos;s multidisciplinary creative studio, Compatible Music albums, and verified music releases across the web.
+            Explore Sebastian Markiewicz&apos;s{' '}
+            <a
+              href="https://www.compatiblecreative.co.uk/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-zinc-200 underline decoration-zinc-700 hover:text-[#D4AF37] underline-offset-4 transition-colors"
+            >
+              CompatibleCreative
+            </a>{' '}
+            studio, Compatible Music albums, and verified music releases across the web.
           </p>
         </div>
 

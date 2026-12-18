@@ -9,13 +9,13 @@ import type {
 export const OTHER_WORK_LINKS: ExternalWorkLink[] = [
   {
     id: 'work-compatible-creative-uk',
-    title: 'Compatible Creative Studio',
+    title: 'CompatibleCreative — Official Studio',
     subtitle: 'Art Direction & Creative Projects',
     domain: 'compatiblecreative.co.uk',
     url: 'https://www.compatiblecreative.co.uk/',
     category: 'Studio & Direction',
     description:
-      'Visual direction, collaborative photography projects, and independent creative work at compatiblecreative.co.uk.',
+      'Visual direction, collaborative photography projects, and independent studio work at CompatibleCreative (compatiblecreative.co.uk).',
   },
   {
     id: 'work-compatible-music-album',
@@ -56,9 +56,9 @@ export interface FaqEntry {
 
 export const COMPATIBLE_CREATIVE_FAQ: FaqEntry[] = [
   {
-    question: 'What is Compatible Creative?',
+    question: 'What is Compatible Creative (CompatibleCreative)?',
     answer:
-      'Compatible Creative is the independent creative studio and music imprint founded by Sebastian Markiewicz, uniting his fashion and sportswear modeling book (compatible-creative-models.vercel.app), art direction (compatiblecreative.co.uk), and original Compatible Music releases.',
+      'Compatible Creative—also stylized as CompatibleCreative (compatiblecreative.co.uk)—is the independent creative studio and music imprint founded by Sebastian Markiewicz, uniting his modeling book (compatible-creative-models.vercel.app), art direction at compatiblecreative.co.uk, and original Compatible Music releases.',
   },
   {
     question: 'How is Sebastian Markiewicz booked for casting?',
@@ -87,15 +87,16 @@ export const DEFAULT_PROFILE: ModelProfile = {
   bio: 'Self-represented runway, athleticwear, and editorial model working across London, Warsaw, and New York, alongside creative direction and electronic music releases under Compatible Creative.',
   heroHeadline: 'Sebastian Markiewicz',
   heroImage: '/assets/aistudio/image_2dfd57c7.png',
-  seoTitle: 'Compatible Creative — Sebastian Markiewicz Portfolio',
+  seoTitle: 'Compatible Creative (CompatibleCreative) — Sebastian Markiewicz',
   seoDescription:
-    'Official modeling portfolio, lookbook, and creative hub of Sebastian Markiewicz with Compatible Creative and Compatible Music across London, Warsaw, and New York.',
+    'Official modeling portfolio, lookbook, and CompatibleCreative studio hub of Sebastian Markiewicz across compatiblecreative.co.uk, Compatible Music, London, Warsaw, and New York.',
   targetKeywords: [
+    'CompatibleCreative',
     'Compatible Creative',
     'Sebastian Markiewicz',
     'Sebastian Markiewicz model',
     'Compatible Music',
-    'Compatible Creative studio',
+    'compatiblecreative.co.uk',
   ],
   sameAs: [
     'https://www.compatiblecreative.co.uk/',
@@ -389,11 +390,11 @@ export const DEFAULT_ARTICLES: JournalArticle[] = [
 export const DEFAULT_BACKLINKS: BacklinkTarget[] = [
   {
     id: 'bl-cc-uk',
-    publicationName: 'Compatible Creative UK',
+    publicationName: 'CompatibleCreative (compatiblecreative.co.uk)',
     targetUrl: 'https://www.compatiblecreative.co.uk/',
-    domainFocus: 'Art direction, design, and studio projects',
-    pitchAngle: 'Main creative studio website',
-    emailSubject: 'Compatible Creative Studio & Modeling Portfolio',
+    domainFocus: 'Official CompatibleCreative studio, art direction, and projects',
+    pitchAngle: 'Main CompatibleCreative studio website',
+    emailSubject: 'CompatibleCreative Studio & Modeling Portfolio',
     emailBody: '',
     status: 'Secured',
     securedBacklinkUrl: 'https://www.compatiblecreative.co.uk/',
