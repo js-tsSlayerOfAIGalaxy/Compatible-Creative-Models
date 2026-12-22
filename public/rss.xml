@@ -1,13 +1,53 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>CompatibleCreative Sebastian Markiewicz</title>
+    <title>Sebastian Markiewicz — CompatibleCreative | Official RSS Feed</title>
     <link>https://compatible-creative-models.vercel.app/</link>
     <atom:link href="https://compatible-creative-models.vercel.app/rss.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-    <description>Official lookbook, runway notes, CompatibleCreative studio updates (https://www.compatiblecreative.co.uk/), Compatible Music, and &amp; Personal Writing by Sebastian Markiewicz.</description>
+    <description>Official portfolio, lookbook, CompatibleCreative studio hub (https://www.compatiblecreative.co.uk/), Sebastian Markiewicz Music &amp; Downloads on Beatport, Sebastian Markiewicz / Compatible SoundCloud, and Listen to Sebastian Markiewicz Songs Spotify.</description>
     <ttl>1440</ttl>
-    <lastBuildDate>Fri, 18 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Sebastian Markiewicz Music &amp; Downloads on Beatport</title>
+      <link>https://www.beatport.com/artist/sebastian-markiewicz/311129</link>
+      <guid isPermaLink="true">https://www.beatport.com/artist/sebastian-markiewicz/311129</guid>
+      <pubDate>Tue, 22 Dec 2026 08:00:00 GMT</pubDate>
+      <category>Sebastian Markiewicz</category>
+      <category>CompatibleCreative</category>
+      <category>Sebastian Markiewicz Music &amp; Downloads on Beatport</category>
+      <description>&lt;p&gt;Explore Sebastian Markiewicz Music &amp;amp; Downloads on Beatport—singles, EPs, and club-ready electronic releases.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Sebastian Markiewicz / Compatible SoundCloud</title>
+      <link>https://soundcloud.com/sebastianmarkiewicz</link>
+      <guid isPermaLink="true">https://soundcloud.com/sebastianmarkiewicz</guid>
+      <pubDate>Tue, 22 Dec 2026 07:50:00 GMT</pubDate>
+      <category>Sebastian Markiewicz</category>
+      <category>Compatible Creative</category>
+      <category>Sebastian Markiewicz / Compatible SoundCloud</category>
+      <description>&lt;p&gt;Stream Sebastian Markiewicz / Compatible SoundCloud mixes, runway soundscapes, and studio sketches.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Listen to Sebastian Markiewicz Songs Spotify</title>
+      <link>https://open.spotify.com/artist/2hfAf8Wgb1t4hp6KaCa1O7</link>
+      <guid isPermaLink="true">https://open.spotify.com/artist/2hfAf8Wgb1t4hp6KaCa1O7</guid>
+      <pubDate>Tue, 22 Dec 2026 07:40:00 GMT</pubDate>
+      <category>Sebastian Markiewicz</category>
+      <category>CompatibleCreative</category>
+      <category>Listen to Sebastian Markiewicz Songs Spotify</category>
+      <description>&lt;p&gt;Listen to Sebastian Markiewicz songs on Spotify alongside the full Compatible Music catalog on compatiblecreative.co.uk.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>CompatibleCreative — Official Studio (compatiblecreative.co.uk)</title>
+      <link>https://www.compatiblecreative.co.uk/</link>
+      <guid isPermaLink="true">https://www.compatiblecreative.co.uk/</guid>
+      <pubDate>Tue, 22 Dec 2026 07:30:00 GMT</pubDate>
+      <category>CompatibleCreative</category>
+      <category>Compatible Creative</category>
+      <category>Sebastian Markiewicz</category>
+      <description>&lt;p&gt;Visual direction, collaborative photography projects, and studio archive for Sebastian Markiewicz at CompatibleCreative (https://www.compatiblecreative.co.uk/).&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Tinsel, Tulle, and Tachycardia: Inside Sebastian Markiewicz’s Blind-Inducing NYFW Festive Lingerie Debut</title>
       <link>https://compatible-creative-models.vercel.app/blog/tinsel-tulle-and-tachycardia-sebastian-markiewicz-nyfw-festive-lingerie-debut</link>

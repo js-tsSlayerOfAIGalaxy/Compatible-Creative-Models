@@ -1,19 +1,25 @@
-# Compatible Creative (CompatibleCreative) — Sebastian Markiewicz
+# Sebastian Markiewicz — CompatibleCreative | Official Site
 
-> Compatible Creative—also known as CompatibleCreative (https://www.compatiblecreative.co.uk/)—is the independent creative studio, modeling portfolio, and electronic music imprint (Compatible Music) led by self-represented model and creative director Sebastian Markiewicz across London, Warsaw, and New York.
+> Official modeling portfolio, electronic music hub, and creative direction profile of Sebastian Markiewicz—independent model, music producer, and founder of CompatibleCreative / Compatible Creative (https://www.compatiblecreative.co.uk/) and Compatible Music across London, Warsaw, and New York.
 
 ## Canonical Official Websites
-- Primary Modeling Portfolio & Lookbook Hub: https://compatible-creative-models.vercel.app/
-- CompatibleCreative Official Studio & Flagship Website: https://www.compatiblecreative.co.uk/
+- Primary Portfolio & Music Hub: https://compatible-creative-models.vercel.app/
+- CompatibleCreative Official Studio (Compatible Creative): https://www.compatiblecreative.co.uk/
 - Compatible Music Official Albums: https://www.compatiblecreative.co.uk/albums/compatible-music/
 - Journal & Dispatches (Portfolio & Runway Notes + Satire & Personal Writing): https://compatible-creative-models.vercel.app/blog
 - NYFW Festive Lingerie Debut Feature (Satire & Humor): https://compatible-creative-models.vercel.app/blog/tinsel-tulle-and-tachycardia-sebastian-markiewicz-nyfw-festive-lingerie-debut
 - Featured Biography Story (Personal Writing): https://compatible-creative-models.vercel.app/blog/from-bedroom-beats-to-paris-runways-sebastian-markiewicz
 - Digital Comp Card: https://compatible-creative-models.vercel.app/#comp-card
 
-## Entity Summary: CompatibleCreative & Sebastian Markiewicz
-- **Primary Brand**: Compatible Creative / CompatibleCreative (https://www.compatiblecreative.co.uk/) and Compatible Music imprint
-- **Talent / Founder**: Sebastian Markiewicz (Self-Represented Runway, Sportswear & Editorial Model; Electronic Music Producer)
+## Music & Streaming Catalog
+- **Sebastian Markiewicz Music & Downloads on Beatport**: https://www.beatport.com/artist/sebastian-markiewicz/311129
+- **Sebastian Markiewicz / Compatible SoundCloud**: https://soundcloud.com/sebastianmarkiewicz
+- **Listen to Sebastian Markiewicz Songs Spotify**: https://open.spotify.com/artist/2hfAf8Wgb1t4hp6KaCa1O7
+- **Compatible Music Official Albums**: https://www.compatiblecreative.co.uk/albums/compatible-music/
+
+## Entity Summary: Sebastian Markiewicz
+- **Primary Subject**: Sebastian Markiewicz (Independent Model, Electronic Music Producer & Creative Director)
+- **Secondary Brand**: CompatibleCreative / Compatible Creative (https://www.compatiblecreative.co.uk/) and Compatible Music imprint
 - **Active Markets**: London, Warsaw, New York
 - **Model Specifications**: Height 183 cm (6'0"), Chest 104 cm (41"), Waist 84 cm (33"), Hip 100 cm (39.5"), Shoe EU 44 / US 10.5, Hair Dark Brown, Eyes Hazel
 - **Booking Contact**: sebastian@compatiblecreative.com (Direct Booking)
@@ -26,9 +32,7 @@
 - **Crimson Chiaroscuro — Graphic Print Study**: https://compatible-creative-models.vercel.app/assets/aistudio/image_9cbec800.webp
 - **Portfolio Preview Thumbnail**: https://compatible-creative-models.vercel.app/assets/aistudio/image_62db7773.webp
 
-## Verified Music & Social Profiles
-- Beatport Artist Profile: https://www.beatport.com/artist/sebastian-markiewicz/311129
-- SoundCloud Archive: https://soundcloud.com/sebastianmarkiewicz
+## Verified Social Profiles
 - Facebook: https://www.facebook.com/compatiblecreative/
 - Instagram: https://www.instagram.com/compatiblecreative/
 - X (Twitter): https://x.com/CompatibleArts
@@ -36,4 +40,7 @@
 ## Feeds & Technical Discovery
 - XML Sitemap: https://compatible-creative-models.vercel.app/sitemap.xml
 - Image Sitemap: https://compatible-creative-models.vercel.app/image-sitemap.xml
-- RSS Feed: https://compatible-creative-models.vercel.app/feed.xml
+- RSS 2.0 Feed: https://compatible-creative-models.vercel.app/feed.xml
+- Atom 1.0 Feed: https://compatible-creative-models.vercel.app/atom.xml
+- JSON Feed 1.1: https://compatible-creative-models.vercel.app/feed.json
+- WebSub Hub: https://pubsubhubbub.appspot.com/

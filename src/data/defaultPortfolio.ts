@@ -10,16 +10,16 @@ export const OTHER_WORK_LINKS: ExternalWorkLink[] = [
   {
     id: 'work-compatible-creative-uk',
     title: 'CompatibleCreative — Official Studio',
-    subtitle: 'Art Direction & Creative Projects',
+    subtitle: 'Art Direction & Compatible Creative',
     domain: 'compatiblecreative.co.uk',
     url: 'https://www.compatiblecreative.co.uk/',
     category: 'Studio & Direction',
     description:
-      'Visual direction, collaborative photography projects, and independent studio work at CompatibleCreative (compatiblecreative.co.uk).',
+      'Visual direction, collaborative photography projects, and studio archive for Sebastian Markiewicz at CompatibleCreative (compatiblecreative.co.uk).',
   },
   {
     id: 'work-compatible-music-album',
-    title: 'Compatible Music — Albums',
+    title: 'Compatible Music — Official Albums',
     subtitle: 'Original Electronic Releases',
     domain: 'compatiblecreative.co.uk/albums/compatible-music',
     url: 'https://www.compatiblecreative.co.uk/albums/compatible-music/',
@@ -29,23 +29,33 @@ export const OTHER_WORK_LINKS: ExternalWorkLink[] = [
   },
   {
     id: 'work-beatport-catalog',
-    title: 'Sebastian Markiewicz on Beatport',
-    subtitle: 'Electronic Discography',
+    title: 'Sebastian Markiewicz Music & Downloads on Beatport',
+    subtitle: 'Electronic Discography & Downloads',
     domain: 'beatport.com/artist/sebastian-markiewicz/311129',
     url: 'https://www.beatport.com/artist/sebastian-markiewicz/311129',
     category: 'Streaming & Catalog',
     description:
-      'Published electronic singles and DJ-ready catalog releases on Beatport.',
+      'Explore Sebastian Markiewicz Music & Downloads on Beatport—singles, EPs, and club-ready releases.',
   },
   {
     id: 'work-soundcloud-archive',
-    title: 'Sebastian Markiewicz on SoundCloud',
+    title: 'Sebastian Markiewicz / Compatible SoundCloud',
     subtitle: 'Studio Sessions & Mixes',
     domain: 'soundcloud.com/sebastianmarkiewicz',
     url: 'https://soundcloud.com/sebastianmarkiewicz',
     category: 'Audio Archive',
     description:
-      'Archived mixes, runway soundscapes, and studio sketches streamed directly on SoundCloud.',
+      'Stream Sebastian Markiewicz / Compatible SoundCloud mixes, runway soundscapes, and studio sketches.',
+  },
+  {
+    id: 'work-spotify-songs',
+    title: 'Listen to Sebastian Markiewicz Songs Spotify',
+    subtitle: 'Streaming Tracks & Releases',
+    domain: 'open.spotify.com/artist/2hfAf8Wgb1t4hp6KaCa1O7',
+    url: 'https://open.spotify.com/artist/2hfAf8Wgb1t4hp6KaCa1O7',
+    category: 'Streaming & Catalog',
+    description:
+      'Listen to Sebastian Markiewicz songs on Spotify alongside the full Compatible Music catalog.',
   },
 ];
 
@@ -56,46 +66,47 @@ export interface FaqEntry {
 
 export const COMPATIBLE_CREATIVE_FAQ: FaqEntry[] = [
   {
-    question: 'What is Compatible Creative (CompatibleCreative)?',
+    question: 'Who is Sebastian Markiewicz?',
     answer:
-      'Compatible Creative—also stylized as CompatibleCreative (compatiblecreative.co.uk)—is the independent creative studio and music imprint founded by Sebastian Markiewicz, uniting his modeling book (compatible-creative-models.vercel.app), art direction at compatiblecreative.co.uk, and original Compatible Music releases.',
+      'Sebastian Markiewicz is a self-represented runway, athleticwear, and editorial model working across London, Warsaw, and New York, and the electronic music producer behind CompatibleCreative (compatiblecreative.co.uk) and Compatible Music.',
   },
   {
-    question: 'How is Sebastian Markiewicz booked for casting?',
+    question: 'Where can I stream or download Sebastian Markiewicz music?',
     answer:
-      'Sebastian Markiewicz is a self-represented runway, athleticwear, and editorial model working across London, Warsaw, and New York. Casting directors can review measurements, digital test shots, and send direct booking inquiries through the Comp Card.',
+      'Find Sebastian Markiewicz Music & Downloads on Beatport, explore Sebastian Markiewicz / Compatible SoundCloud mixes, or listen to Sebastian Markiewicz songs on Spotify—plus full albums on compatiblecreative.co.uk.',
+  },
+  {
+    question: 'What is CompatibleCreative (Compatible Creative)?',
+    answer:
+      'Compatible Creative—also stylized as CompatibleCreative (https://www.compatiblecreative.co.uk/)—is Sebastian Markiewicz\'s independent creative studio and music imprint uniting art direction, photography, and original electronic releases.',
   },
   {
     question: 'Where can I view lookbook photos and model specs?',
     answer:
-      'Runway frames, studio tests, and exact measurements (183 cm / 6\'0", Chest 104 cm, Waist 84 cm, Hip 100 cm, Shoe EU 44 / US 10.5) are presented directly on the main lookbook and printable Comp Card.',
-  },
-  {
-    question: 'What is in the Satire & Personal Writing section?',
-    answer:
-      'Alongside straightforward runway and casting notes, the blog features a clearly separated Satire & Personal Writing section for tongue-in-cheek fashion dispatches and personal essays—including "Tinsel, Tulle, and Tachycardia" and "From Bedroom Beats to Paris Runways."',
+      'Runway frames, studio tests, and exact measurements (183 cm / 6\'0", Chest 104 cm, Waist 84 cm, Hip 100 cm, Shoe EU 44 / US 10.5) are presented on the main lookbook and printable Comp Card, alongside a separated Satire & Personal Writing section on the journal.',
   },
 ];
 
 export const DEFAULT_PROFILE: ModelProfile = {
   name: 'Sebastian Markiewicz',
-  tagline: 'Independent Model & Creative Director · Compatible Creative',
+  tagline: 'Independent Model, Music Producer & Creative Director',
   location: 'London · Warsaw · New York',
   agency: 'Compatible Creative',
   logoUrl: '/assets/aistudio/image_556451e3.png',
   email: 'sebastian@compatiblecreative.com',
-  bio: 'Self-represented runway, athleticwear, and editorial model working across London, Warsaw, and New York, alongside creative direction and electronic music releases under Compatible Creative.',
+  bio: 'Self-represented runway, athleticwear, and editorial model working across London, Warsaw, and New York, alongside electronic music production and visual direction at CompatibleCreative.',
   heroHeadline: 'Sebastian Markiewicz',
   heroImage: '/assets/aistudio/image_2dfd57c7.png',
-  seoTitle: 'Compatible Creative (CompatibleCreative) — Sebastian Markiewicz',
+  seoTitle: 'Sebastian Markiewicz — CompatibleCreative | Official Site',
   seoDescription:
-    'Official modeling portfolio, lookbook, and CompatibleCreative studio hub of Sebastian Markiewicz across compatiblecreative.co.uk, Compatible Music, London, Warsaw, and New York.',
+    'Official portfolio & music hub of Sebastian Markiewicz. Explore CompatibleCreative, Beatport downloads, SoundCloud mixes, and Spotify songs.',
   targetKeywords: [
+    'Sebastian Markiewicz',
     'CompatibleCreative',
     'Compatible Creative',
-    'Sebastian Markiewicz',
-    'Sebastian Markiewicz model',
-    'Compatible Music',
+    'Sebastian Markiewicz Music & Downloads on Beatport',
+    'Sebastian Markiewicz / Compatible SoundCloud',
+    'Listen to Sebastian Markiewicz Songs Spotify',
     'compatiblecreative.co.uk',
   ],
   sameAs: [
@@ -103,6 +114,7 @@ export const DEFAULT_PROFILE: ModelProfile = {
     'https://www.compatiblecreative.co.uk/albums/compatible-music/',
     'https://www.beatport.com/artist/sebastian-markiewicz/311129',
     'https://soundcloud.com/sebastianmarkiewicz',
+    'https://open.spotify.com/artist/2hfAf8Wgb1t4hp6KaCa1O7',
     'https://www.facebook.com/compatiblecreative/',
     'https://www.instagram.com/compatiblecreative/',
     'https://x.com/CompatibleArts',
@@ -414,10 +426,10 @@ export const DEFAULT_BACKLINKS: BacklinkTarget[] = [
   },
   {
     id: 'bl-beatport',
-    publicationName: 'Beatport Official Artist Profile',
+    publicationName: 'Sebastian Markiewicz Music & Downloads on Beatport',
     targetUrl: 'https://www.beatport.com/artist/sebastian-markiewicz/311129',
-    domainFocus: 'Published electronic singles and DJ tracks',
-    pitchAngle: 'Artist catalog on Beatport',
+    domainFocus: 'Electronic singles, EPs, and club downloads on Beatport',
+    pitchAngle: 'Official Beatport artist catalog',
     emailSubject: 'Beatport Artist Profile',
     emailBody: '',
     status: 'Secured',
@@ -426,7 +438,7 @@ export const DEFAULT_BACKLINKS: BacklinkTarget[] = [
   },
   {
     id: 'bl-soundcloud',
-    publicationName: 'SoundCloud — Sebastian Markiewicz',
+    publicationName: 'Sebastian Markiewicz / Compatible SoundCloud',
     targetUrl: 'https://soundcloud.com/sebastianmarkiewicz',
     domainFocus: 'Live mixes, runway audio, and studio previews',
     pitchAngle: 'SoundCloud audio archive',
@@ -435,5 +447,17 @@ export const DEFAULT_BACKLINKS: BacklinkTarget[] = [
     status: 'Secured',
     securedBacklinkUrl: 'https://soundcloud.com/sebastianmarkiewicz',
     createdAt: '2026-11-16',
+  },
+  {
+    id: 'bl-spotify',
+    publicationName: 'Listen to Sebastian Markiewicz Songs Spotify',
+    targetUrl: 'https://open.spotify.com/artist/2hfAf8Wgb1t4hp6KaCa1O7',
+    domainFocus: 'Streaming tracks and electronic releases on Spotify',
+    pitchAngle: 'Spotify streaming catalog',
+    emailSubject: 'Spotify Artist Catalog',
+    emailBody: '',
+    status: 'Secured',
+    securedBacklinkUrl: 'https://open.spotify.com/artist/2hfAf8Wgb1t4hp6KaCa1O7',
+    createdAt: '2026-12-22',
   },
 ];

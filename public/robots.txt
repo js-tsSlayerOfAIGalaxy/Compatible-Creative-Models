@@ -2,6 +2,9 @@ User-agent: *
 Allow: /
 Allow: /assets/
 Allow: /llms.txt
+Allow: /feed.xml
+Allow: /atom.xml
+Allow: /feed.json
 
 User-agent: Googlebot
 Allow: /

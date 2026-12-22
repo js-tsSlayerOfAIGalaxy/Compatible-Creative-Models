@@ -15,19 +15,19 @@ export function AboutFaqSection({ faqs }: AboutFaqSectionProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 mb-12">
           <div className="lg:col-span-5 space-y-4">
             <p className="text-xs text-[#D4AF37]">
-              Official Brand &amp; Talent Overview
+              Official Portfolio &amp; Music Hub
             </p>
             <h2
               id="compatible-creative-heading"
               className="font-display text-3xl lg:text-4xl font-normal text-zinc-100 tracking-tight"
             >
-              What Is Compatible Creative?
+              About Sebastian Markiewicz
             </h2>
           </div>
 
           <div className="lg:col-span-7 space-y-4 text-sm sm:text-base text-zinc-300 leading-relaxed">
             <p>
-              <strong className="text-zinc-100 font-medium">Compatible Creative</strong> (also known as{' '}
+              <strong className="text-zinc-100 font-medium">Sebastian Markiewicz</strong> is an independent runway and sportswear model, creative director, and electronic music producer behind{' '}
               <a
                 href="https://www.compatiblecreative.co.uk/"
                 target="_blank"
@@ -35,9 +35,8 @@ export function AboutFaqSection({ faqs }: AboutFaqSectionProps) {
                 className="text-zinc-100 font-medium underline decoration-zinc-700 hover:decoration-[#D4AF37] underline-offset-4 transition-colors"
               >
                 CompatibleCreative
-              </a>
-              ) is the independent studio, modeling portfolio, and music imprint led by{' '}
-              <strong className="text-zinc-100 font-medium">Sebastian Markiewicz</strong>. Spanning runway and sportswear modeling here alongside visual art direction at{' '}
+              </a>{' '}
+              (<strong className="text-zinc-100 font-medium">Compatible Creative</strong>). Explore art direction at{' '}
               <a
                 href="https://www.compatiblecreative.co.uk/"
                 target="_blank"
@@ -45,17 +44,35 @@ export function AboutFaqSection({ faqs }: AboutFaqSectionProps) {
                 className="text-zinc-100 underline decoration-zinc-700 hover:decoration-[#D4AF37] underline-offset-4 transition-colors"
               >
                 compatiblecreative.co.uk
-              </a>{' '}
-              and original electronic releases under{' '}
+              </a>
+              ,{' '}
               <a
-                href="https://www.compatiblecreative.co.uk/albums/compatible-music/"
+                href="https://www.beatport.com/artist/sebastian-markiewicz/311129"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-zinc-100 underline decoration-zinc-700 hover:decoration-[#D4AF37] underline-offset-4 transition-colors"
               >
-                Compatible Music
+                Sebastian Markiewicz Music &amp; Downloads on Beatport
               </a>
-              , the site acts as a direct casting and creative archive.
+              ,{' '}
+              <a
+                href="https://soundcloud.com/sebastianmarkiewicz"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-zinc-100 underline decoration-zinc-700 hover:decoration-[#D4AF37] underline-offset-4 transition-colors"
+              >
+                Sebastian Markiewicz / Compatible SoundCloud
+              </a>
+              , and{' '}
+              <a
+                href="https://open.spotify.com/artist/2hfAf8Wgb1t4hp6KaCa1O7"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-zinc-100 underline decoration-zinc-700 hover:decoration-[#D4AF37] underline-offset-4 transition-colors"
+              >
+                Listen to Sebastian Markiewicz Songs Spotify
+              </a>
+              .
             </p>
             <p className="text-zinc-400 text-sm">
               Casting directors and producers can review unretouched studio tests, runway frames, measurements (183 cm / 6&apos;0&quot;), and direct booking details below.

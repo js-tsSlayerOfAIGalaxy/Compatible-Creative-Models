@@ -10,11 +10,52 @@ const MODEL_NAME = 'gemini-4-hydrogen';
 const INTERVAL_24H_MS = 24 * 60 * 60 * 1000;
 
 const REQUIRED_KEYWORDS = [
-  'CompatibleCreative',
   'Sebastian Markiewicz',
+  'CompatibleCreative',
   'Compatible Creative',
   'Compatible Music',
 ];
+
+const MUSIC_CATALOG_ITEMS = [
+  {
+    id: 'https://www.beatport.com/artist/sebastian-markiewicz/311129',
+    title: 'Sebastian Markiewicz Music & Downloads on Beatport',
+    url: 'https://www.beatport.com/artist/sebastian-markiewicz/311129',
+    summary:
+      'Explore Sebastian Markiewicz Music & Downloads on Beatport—singles, EPs, and club-ready electronic releases.',
+    datePublished: '2026-12-22T08:00:00Z',
+    tags: ['Sebastian Markiewicz', 'Beatport', 'CompatibleCreative', 'Compatible Music'],
+  },
+  {
+    id: 'https://soundcloud.com/sebastianmarkiewicz',
+    title: 'Sebastian Markiewicz / Compatible SoundCloud',
+    url: 'https://soundcloud.com/sebastianmarkiewicz',
+    summary:
+      'Stream Sebastian Markiewicz / Compatible SoundCloud mixes, runway soundscapes, and studio sketches.',
+    datePublished: '2026-12-22T07:50:00Z',
+    tags: ['Sebastian Markiewicz', 'SoundCloud', 'Compatible Creative', 'Compatible Music'],
+  },
+  {
+    id: 'https://open.spotify.com/artist/2hfAf8Wgb1t4hp6KaCa1O7',
+    title: 'Listen to Sebastian Markiewicz Songs Spotify',
+    url: 'https://open.spotify.com/artist/2hfAf8Wgb1t4hp6KaCa1O7',
+    summary:
+      'Listen to Sebastian Markiewicz songs on Spotify alongside the full Compatible Music catalog on compatiblecreative.co.uk.',
+    datePublished: '2026-12-22T07:40:00Z',
+    tags: ['Sebastian Markiewicz', 'Spotify', 'CompatibleCreative', 'Compatible Music'],
+  },
+  {
+    id: 'https://www.compatiblecreative.co.uk/',
+    title: 'CompatibleCreative — Official Studio (compatiblecreative.co.uk)',
+    url: 'https://www.compatiblecreative.co.uk/',
+    summary:
+      'Visual direction, collaborative photography projects, and studio archive for Sebastian Markiewicz at CompatibleCreative (https://www.compatiblecreative.co.uk/).',
+    datePublished: '2026-12-22T07:30:00Z',
+    tags: ['CompatibleCreative', 'Compatible Creative', 'Sebastian Markiewicz'],
+  },
+];
+
+const INTERVAL_12H_MS = 12 * 60 * 60 * 1000;
 
 interface SyndicationPlate {
   id: string;
@@ -199,16 +240,21 @@ async function runDailyIndexingPings(explicitOrigin?: string) {
   }
 
   try {
-    const body = new URLSearchParams({
-      'hub.mode': 'publish',
-      'hub.url': `${targetOrigin}/feed.xml`,
-    });
-    const webSubRes = await fetch('https://pubsubhubbub.appspot.com/', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: body.toString(),
-    });
-    syndicationState.indexingStatus.webSub = webSubRes.ok ? 'pinged' : 'failed';
+    const feedUrls = [`${targetOrigin}/feed.xml`, `${targetOrigin}/atom.xml`];
+    const responses = await Promise.all(
+      feedUrls.map((hubUrl) => {
+        const body = new URLSearchParams({
+          'hub.mode': 'publish',
+          'hub.url': hubUrl,
+        });
+        return fetch('https://pubsubhubbub.appspot.com/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: body.toString(),
+        });
+      })
+    );
+    syndicationState.indexingStatus.webSub = responses.every((r) => r.ok) ? 'pinged' : 'failed';
   } catch {
     syndicationState.indexingStatus.webSub = 'failed';
   }
@@ -306,6 +352,33 @@ async function startServer() {
     res.json({ ok: true, ...result });
   });
 
+  app.post('/api/seo/background-sync', async (req: Request, res: Response) => {
+    const lastTs = syndicationState.lastIndexingPingAt
+      ? Date.parse(syndicationState.lastIndexingPingAt)
+      : 0;
+    if (lastTs && Date.now() - lastTs < INTERVAL_12H_MS) {
+      res.json({
+        ok: true,
+        skipped: true,
+        reason: 'cooldown',
+        lastRanAt: syndicationState.lastIndexingPingAt,
+      });
+      return;
+    }
+    const origin = getBaseUrl(req);
+    const isLocal = origin.includes('localhost') || origin.includes('127.0.0.1');
+    if (isLocal && !process.env.SITE_URL?.trim()) {
+      res.json({
+        ok: true,
+        skipped: true,
+        reason: 'local_preview',
+      });
+      return;
+    }
+    const result = await runDailyIndexingPings(origin);
+    res.json({ ok: true, skipped: false, ...result });
+  });
+
   app.get('/googleb0652478a64b6468.html', (_req: Request, res: Response) => {
     res.type('text/html; charset=utf-8').send('google-site-verification: googleb0652478a64b6468.html');
   });
@@ -319,6 +392,9 @@ async function startServer() {
         'Allow: /',
         'Allow: /assets/',
         'Allow: /llms.txt',
+        'Allow: /feed.xml',
+        'Allow: /atom.xml',
+        'Allow: /feed.json',
         '',
         'User-agent: Googlebot-Image',
         'Allow: /',
@@ -438,6 +514,18 @@ async function startServer() {
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>${escapeXml(baseUrl)}/atom.xml</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>${escapeXml(baseUrl)}/feed.json</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>`;
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Content-Type', 'application/xml; charset=utf-8');
@@ -518,7 +606,19 @@ ${webpImagesXml}
       <media:content url="${escapeXml(`${baseUrl}/assets/aistudio/image_e65c65a0.png`)}" medium="image" />
     </item>`;
 
+    const catalogItemsXml = MUSIC_CATALOG_ITEMS.map(
+      (item) => `    <item>
+      <title>${escapeXml(item.title)}</title>
+      <link>${escapeXml(item.url)}</link>
+      <guid isPermaLink="true">${escapeXml(item.url)}</guid>
+      <pubDate>${new Date(item.datePublished).toUTCString()}</pubDate>
+      ${item.tags.map((t) => `<category>${escapeXml(t)}</category>`).join('\n      ')}
+      <description>${escapeXml(`<p>${item.summary}</p>`)}</description>
+    </item>`
+    ).join('\n');
+
     const itemsXml = [
+      catalogItemsXml,
       nyfwItemXml,
       blogItemXml,
       ...orderedPlates.map((plate, index) => {
@@ -544,11 +644,11 @@ ${webpImagesXml}
     const rss = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Compatible Creative (CompatibleCreative) — Sebastian Markiewicz</title>
+    <title>Sebastian Markiewicz — CompatibleCreative | Official RSS Feed</title>
     <link>${escapeXml(baseUrl)}/</link>
     <atom:link href="${escapeXml(baseUrl)}/feed.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-    <description>Official lookbook, runway notes, CompatibleCreative studio updates (https://www.compatiblecreative.co.uk/), Compatible Music, and Satire &amp; Personal Writing by Sebastian Markiewicz.</description>
+    <description>Official portfolio, lookbook, CompatibleCreative studio hub (https://www.compatiblecreative.co.uk/), Sebastian Markiewicz Music &amp; Downloads on Beatport, Sebastian Markiewicz / Compatible SoundCloud, and Listen to Sebastian Markiewicz Songs Spotify.</description>
     <ttl>1440</ttl>
     <lastBuildDate>${new Date(syndicationState.lastPublishedAt).toUTCString()}</lastBuildDate>
 ${itemsXml}
@@ -560,6 +660,110 @@ ${itemsXml}
   };
 
   app.get(['/feed.xml', '/feed', '/rss', '/rss.xml'], sendRssFeed);
+
+  app.get('/atom.xml', (req: Request, res: Response) => {
+    const baseUrl = getBaseUrl(req);
+    const updatedIso = syndicationState.lastPublishedAt;
+    const nyfwUrl = `${baseUrl}/blog/tinsel-tulle-and-tachycardia-sebastian-markiewicz-nyfw-festive-lingerie-debut`;
+    const parisUrl = `${baseUrl}/blog/from-bedroom-beats-to-paris-runways-sebastian-markiewicz`;
+    const catalogEntries = MUSIC_CATALOG_ITEMS.map(
+      (item) => `  <entry>
+    <id>${escapeXml(item.id)}</id>
+    <title>${escapeXml(item.title)}</title>
+    <link href="${escapeXml(item.url)}" rel="alternate" />
+    <updated>${item.datePublished}</updated>
+    ${item.tags.map((t) => `<category term="${escapeXml(t)}" />`).join('\n    ')}
+    <summary>${escapeXml(item.summary)}</summary>
+  </entry>`
+    ).join('\n');
+
+    const atom = `<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>${escapeXml(baseUrl)}/</id>
+  <title>Sebastian Markiewicz — CompatibleCreative | Official Feed</title>
+  <subtitle>Official portfolio, lookbook, CompatibleCreative studio updates (https://www.compatiblecreative.co.uk/), Beatport downloads, SoundCloud mixes, and Spotify songs by Sebastian Markiewicz.</subtitle>
+  <updated>${updatedIso}</updated>
+  <link href="${escapeXml(baseUrl)}/" rel="alternate" type="text/html" />
+  <link href="${escapeXml(baseUrl)}/atom.xml" rel="self" type="application/atom+xml" />
+  <link href="https://pubsubhubbub.appspot.com/" rel="hub" />
+  <author>
+    <name>Sebastian Markiewicz</name>
+    <uri>${escapeXml(baseUrl)}/</uri>
+  </author>
+  ${REQUIRED_KEYWORDS.map((kw) => `<category term="${escapeXml(kw)}" />`).join('\n  ')}
+${catalogEntries}
+  <entry>
+    <id>${escapeXml(nyfwUrl)}</id>
+    <title>Tinsel, Tulle, and Tachycardia: Inside Sebastian Markiewicz’s Blind-Inducing NYFW Festive Lingerie Debut</title>
+    <link href="${escapeXml(nyfwUrl)}" rel="alternate" />
+    <updated>2026-12-14T14:20:00Z</updated>
+    <category term="Sebastian Markiewicz" />
+    <category term="Satire &amp; Humor" />
+    <summary>A satirical fashion dispatch covering Silent Night, Loud Sequin—Sebastian Markiewicz’s tongue-in-cheek NYFW festive lingerie debut.</summary>
+  </entry>
+  <entry>
+    <id>${escapeXml(parisUrl)}</id>
+    <title>From Bedroom Beats to Paris Runways: The Unlikely Reinvention of Sebastian Markiewicz</title>
+    <link href="${escapeXml(parisUrl)}" rel="alternate" />
+    <updated>2026-11-20T16:10:00Z</updated>
+    <category term="Sebastian Markiewicz" />
+    <category term="Personal Writing" />
+    <summary>A tongue-in-cheek essay on trading late-night Ableton sessions and SoundCloud uploads for Paris catwalks.</summary>
+  </entry>
+</feed>`;
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Content-Type', 'application/atom+xml; charset=utf-8');
+    res.send(atom);
+  });
+
+  app.get('/feed.json', (req: Request, res: Response) => {
+    const baseUrl = getBaseUrl(req);
+    const jsonFeed = {
+      version: 'https://jsonfeed.org/version/1.1',
+      title: 'Sebastian Markiewicz — CompatibleCreative | Official Feed',
+      home_page_url: `${baseUrl}/`,
+      feed_url: `${baseUrl}/feed.json`,
+      description:
+        'Official portfolio, lookbook, CompatibleCreative studio hub (https://www.compatiblecreative.co.uk/), Beatport downloads, SoundCloud mixes, and Spotify songs by Sebastian Markiewicz.',
+      authors: [{ name: 'Sebastian Markiewicz', url: `${baseUrl}/` }],
+      language: 'en',
+      items: [
+        ...MUSIC_CATALOG_ITEMS.map((item) => ({
+          id: item.id,
+          url: item.url,
+          title: item.title,
+          summary: item.summary,
+          date_published: item.datePublished,
+          tags: item.tags,
+        })),
+        {
+          id: `${baseUrl}/blog/tinsel-tulle-and-tachycardia-sebastian-markiewicz-nyfw-festive-lingerie-debut`,
+          url: `${baseUrl}/blog/tinsel-tulle-and-tachycardia-sebastian-markiewicz-nyfw-festive-lingerie-debut`,
+          title:
+            'Tinsel, Tulle, and Tachycardia: Inside Sebastian Markiewicz’s Blind-Inducing NYFW Festive Lingerie Debut',
+          summary:
+            'A satirical fashion dispatch covering Silent Night, Loud Sequin—Sebastian Markiewicz’s tongue-in-cheek NYFW festive lingerie debut.',
+          image: `${baseUrl}/assets/aistudio/New_York_Fashion_Week_Runway_Strut_a036edf4.webp`,
+          date_published: '2026-12-14T14:20:00Z',
+          tags: ['Sebastian Markiewicz', 'Satire & Humor', 'CompatibleCreative'],
+        },
+        {
+          id: `${baseUrl}/blog/from-bedroom-beats-to-paris-runways-sebastian-markiewicz`,
+          url: `${baseUrl}/blog/from-bedroom-beats-to-paris-runways-sebastian-markiewicz`,
+          title:
+            'From Bedroom Beats to Paris Runways: The Unlikely Reinvention of Sebastian Markiewicz',
+          summary:
+            'A tongue-in-cheek essay on trading late-night Ableton sessions and SoundCloud uploads for Paris catwalks.',
+          image: `${baseUrl}/assets/aistudio/image_e65c65a0.webp`,
+          date_published: '2026-11-20T16:10:00Z',
+          tags: ['Sebastian Markiewicz', 'Personal Writing', 'Compatible Creative'],
+        },
+      ],
+    };
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Content-Type', 'application/feed+json; charset=utf-8');
+    res.json(jsonFeed);
+  });
 
   app.get('/api/public/syndication', (req: Request, res: Response) => {
     const baseUrl = getBaseUrl(req);
@@ -576,6 +780,8 @@ ${itemsXml}
       webhookStatus: syndicationState.webhookStatus,
       feeds: {
         rss: `${baseUrl}/feed.xml`,
+        atom: `${baseUrl}/atom.xml`,
+        json: `${baseUrl}/feed.json`,
         sitemap: `${baseUrl}/sitemap.xml`,
         imageSitemap: `${baseUrl}/image-sitemap.xml`,
       },
@@ -887,7 +1093,7 @@ ${(linkedShoots || [])
         maxAge: '365d',
         immutable: true,
         setHeaders: (res, filePath) => {
-          if (/\.(html|xml|txt)$/i.test(filePath)) {
+          if (/\.(html|xml|txt|json)$/i.test(filePath)) {
             res.setHeader('Cache-Control', 'no-cache');
           }
         },

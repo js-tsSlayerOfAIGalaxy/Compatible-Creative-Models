@@ -70,20 +70,25 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     };
   }
 
-  // 2. Notify Google's WebSub (PubSubHubbub) hub that /feed.xml & /rss.xml are active
+  // 2. Notify Google's WebSub (PubSubHubbub) hub that /feed.xml and /atom.xml are active
   try {
-    const body = new URLSearchParams({
-      'hub.mode': 'publish',
-      'hub.url': `${origin}/feed.xml`,
-    });
-    const webSubRes = await fetch('https://pubsubhubbub.appspot.com/', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: body.toString(),
-    });
+    const feedUrls = [`${origin}/feed.xml`, `${origin}/atom.xml`];
+    const webSubResponses = await Promise.all(
+      feedUrls.map((hubUrl) => {
+        const body = new URLSearchParams({
+          'hub.mode': 'publish',
+          'hub.url': hubUrl,
+        });
+        return fetch('https://pubsubhubbub.appspot.com/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: body.toString(),
+        });
+      })
+    );
     results.webSub = {
-      ok: webSubRes.ok,
-      status: webSubRes.status,
+      ok: webSubResponses.every((r) => r.ok),
+      status: webSubResponses[0]?.status,
     };
   } catch (err) {
     results.webSub = {

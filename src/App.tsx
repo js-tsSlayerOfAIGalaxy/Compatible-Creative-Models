@@ -26,10 +26,11 @@ import type {
 import { syncDocumentSeo } from './utils/seoSync';
 
 const STORAGE_KEYS = {
-  profile: 'sebastian_cc_profile_v11',
-  shoots: 'sebastian_cc_shoots_v11',
-  articles: 'sebastian_cc_articles_v11',
-  backlinks: 'sebastian_cc_backlinks_v11',
+  profile: 'sebastian_cc_profile_v13',
+  shoots: 'sebastian_cc_shoots_v13',
+  articles: 'sebastian_cc_articles_v13',
+  backlinks: 'sebastian_cc_backlinks_v13',
+  lastBgSync: 'sebastian_cc_bg_seo_sync_ts',
 };
 
 function loadStored<T>(key: string, fallback: T): T {
@@ -132,6 +133,32 @@ export default function App() {
     const isBlogIndex = activeView === 'blog' && !selectedBlogSlug;
     syncDocumentSeo(profile, shoots, articles, activeArticle, isBlogIndex);
   }, [profile, shoots, articles, activeView, selectedBlogSlug]);
+
+  // Silent background SEO feed & discovery sync on the index page (throttled every 24h)
+  useEffect(() => {
+    if (typeof window === 'undefined' || activeView !== 'portfolio') return;
+    const INTERVAL_MS = 24 * 60 * 60 * 1000;
+    try {
+      const last = Number(localStorage.getItem(STORAGE_KEYS.lastBgSync) || '0');
+      if (Number.isFinite(last) && Date.now() - last < INTERVAL_MS) {
+        return;
+      }
+      localStorage.setItem(STORAGE_KEYS.lastBgSync, String(Date.now()));
+    } catch {
+      return;
+    }
+
+    const trigger = () => {
+      void fetch('/api/seo/background-sync', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        keepalive: true,
+      }).catch(() => {});
+    };
+
+    const timer = window.setTimeout(trigger, 2500);
+    return () => window.clearTimeout(timer);
+  }, [activeView]);
 
   const showToast = (msg: string) => {
     setToastMsg(msg);
@@ -352,6 +379,7 @@ export default function App() {
               href="https://www.beatport.com/artist/sebastian-markiewicz/311129"
               target="_blank"
               rel="noopener noreferrer"
+              title="Sebastian Markiewicz Music & Downloads on Beatport"
               className="hover:text-zinc-200 transition-colors"
             >
               Beatport
@@ -360,9 +388,19 @@ export default function App() {
               href="https://soundcloud.com/sebastianmarkiewicz"
               target="_blank"
               rel="noopener noreferrer"
+              title="Sebastian Markiewicz / Compatible SoundCloud"
               className="hover:text-zinc-200 transition-colors"
             >
               SoundCloud
+            </a>
+            <a
+              href="https://open.spotify.com/artist/2hfAf8Wgb1t4hp6KaCa1O7"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Listen to Sebastian Markiewicz Songs Spotify"
+              className="hover:text-zinc-200 transition-colors"
+            >
+              Spotify
             </a>
             <a
               href="/sitemap.xml"
@@ -379,6 +417,22 @@ export default function App() {
               className="hover:text-zinc-200 transition-colors"
             >
               image-sitemap.xml
+            </a>
+            <a
+              href="/atom.xml"
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-zinc-200 transition-colors"
+            >
+              atom.xml
+            </a>
+            <a
+              href="/feed.json"
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-zinc-200 transition-colors"
+            >
+              feed.json
             </a>
             <button
               type="button"

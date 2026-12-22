@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>https://compatible-creative-models.vercel.app/</id>
+  <title>Sebastian Markiewicz — CompatibleCreative | Official Feed</title>
+  <subtitle>Official portfolio, lookbook, CompatibleCreative studio updates (https://www.compatiblecreative.co.uk/), Beatport downloads, SoundCloud mixes, and Spotify songs by Sebastian Markiewicz.</subtitle>
+  <updated>2026-12-22T08:00:00Z</updated>
+  <link href="https://compatible-creative-models.vercel.app/" rel="alternate" type="text/html" />
+  <link href="https://compatible-creative-models.vercel.app/atom.xml" rel="self" type="application/atom+xml" />
+  <link href="https://pubsubhubbub.appspot.com/" rel="hub" />
+  <author>
+    <name>Sebastian Markiewicz</name>
+    <uri>https://compatible-creative-models.vercel.app/</uri>
+  </author>
+  <category term="Sebastian Markiewicz" />
+  <category term="CompatibleCreative" />
+  <category term="Compatible Creative" />
+  <entry>
+    <id>https://www.beatport.com/artist/sebastian-markiewicz/311129</id>
+    <title>Sebastian Markiewicz Music &amp; Downloads on Beatport</title>
+    <link href="https://www.beatport.com/artist/sebastian-markiewicz/311129" rel="alternate" />
+    <updated>2026-12-22T08:00:00Z</updated>
+    <category term="Sebastian Markiewicz" />
+    <category term="Sebastian Markiewicz Music &amp; Downloads on Beatport" />
+    <category term="CompatibleCreative" />
+    <summary>Explore Sebastian Markiewicz Music &amp; Downloads on Beatport—electronic singles, EPs, and club releases under Compatible Music.</summary>
+  </entry>
+  <entry>
+    <id>https://soundcloud.com/sebastianmarkiewicz</id>
+    <title>Sebastian Markiewicz / Compatible SoundCloud</title>
+    <link href="https://soundcloud.com/sebastianmarkiewicz" rel="alternate" />
+    <updated>2026-12-22T07:50:00Z</updated>
+    <category term="Sebastian Markiewicz" />
+    <category term="Sebastian Markiewicz / Compatible SoundCloud" />
+    <category term="Compatible Creative" />
+    <summary>Stream Sebastian Markiewicz / Compatible SoundCloud mixes, runway soundscapes, and studio sketches.</summary>
+  </entry>
+  <entry>
+    <id>https://open.spotify.com/artist/2hfAf8Wgb1t4hp6KaCa1O7</id>
+    <title>Listen to Sebastian Markiewicz Songs Spotify</title>
+    <link href="https://open.spotify.com/artist/2hfAf8Wgb1t4hp6KaCa1O7" rel="alternate" />
+    <updated>2026-12-22T07:40:00Z</updated>
+    <category term="Sebastian Markiewicz" />
+    <category term="Listen to Sebastian Markiewicz Songs Spotify" />
+    <category term="CompatibleCreative" />
+    <summary>Listen to Sebastian Markiewicz songs on Spotify alongside the full Compatible Music catalog on compatiblecreative.co.uk.</summary>
+  </entry>
+  <entry>
+    <id>https://www.compatiblecreative.co.uk/</id>
+    <title>CompatibleCreative — Official Studio (compatiblecreative.co.uk)</title>
+    <link href="https://www.compatiblecreative.co.uk/" rel="alternate" />
+    <updated>2026-12-22T07:30:00Z</updated>
+    <category term="CompatibleCreative" />
+    <category term="Compatible Creative" />
+    <category term="Sebastian Markiewicz" />
+    <summary>Visual direction, collaborative photography projects, and studio archive for Sebastian Markiewicz at CompatibleCreative (https://www.compatiblecreative.co.uk/).</summary>
+  </entry>
+  <entry>
+    <id>https://compatible-creative-models.vercel.app/blog/tinsel-tulle-and-tachycardia-sebastian-markiewicz-nyfw-festive-lingerie-debut</id>
+    <title>Tinsel, Tulle, and Tachycardia: Inside Sebastian Markiewicz’s Blind-Inducing NYFW Festive Lingerie Debut</title>
+    <link href="https://compatible-creative-models.vercel.app/blog/tinsel-tulle-and-tachycardia-sebastian-markiewicz-nyfw-festive-lingerie-debut" rel="alternate" />
+    <updated>2026-12-14T14:20:00Z</updated>
+    <category term="Sebastian Markiewicz" />
+    <category term="Satire &amp; Humor" />
+    <category term="CompatibleCreative" />
+    <summary>A satirical fashion dispatch covering Silent Night, Loud Sequin—Sebastian Markiewicz’s tongue-in-cheek NYFW festive lingerie debut.</summary>
+  </entry>
+  <entry>
+    <id>https://compatible-creative-models.vercel.app/blog/from-bedroom-beats-to-paris-runways-sebastian-markiewicz</id>
+    <title>From Bedroom Beats to Paris Runways: The Unlikely Reinvention of Sebastian Markiewicz</title>
+    <link href="https://compatible-creative-models.vercel.app/blog/from-bedroom-beats-to-paris-runways-sebastian-markiewicz" rel="alternate" />
+    <updated>2026-11-20T16:10:00Z</updated>
+    <category term="Sebastian Markiewicz" />
+    <category term="Personal Writing" />
+    <category term="Compatible Creative" />
+    <summary>A tongue-in-cheek essay on trading late-night Ableton sessions and SoundCloud uploads for Paris catwalks.</summary>
+  </entry>
+  <entry>
+    <id>https://compatible-creative-models.vercel.app/blog/compatible-creative-sebastian-markiewicz-catwalk-runway-notes</id>
+    <title>Walking the Reflective Runway: Pacing Performance Knitwear Live</title>
+    <link href="https://compatible-creative-models.vercel.app/blog/compatible-creative-sebastian-markiewicz-catwalk-runway-notes" rel="alternate" />
+    <updated>2026-11-19T10:00:00Z</updated>
+    <category term="Sebastian Markiewicz" />
+    <category term="Runway" />
+    <summary>Field notes on pacing reflective catwalks, holding posture under vertical LED rigs, and translating athleticwear fit into live runway movement.</summary>
+  </entry>
+  <entry>
+    <id>https://compatible-creative-models.vercel.app/blog/compatible-music-sebastian-markiewicz-sound-and-runway</id>
+    <title>Compatible Music: Scoring Runway Presentations &amp; Editorial Films</title>
+    <link href="https://compatible-creative-models.vercel.app/blog/compatible-music-sebastian-markiewicz-sound-and-runway" rel="alternate" />
+    <updated>2026-11-12T10:00:00Z</updated>
+    <category term="Sebastian Markiewicz" />
+    <category term="Compatible Music" />
+    <summary>Connecting Sebastian Markiewicz modeling presentations with electronic releases from Compatible Music across Beatport, SoundCloud, and CompatibleCreative.</summary>
+  </entry>
+  <entry>
+    <id>https://compatible-creative-models.vercel.app/blog/high-key-studio-streetwear-casting-notes-sebastian-markiewicz</id>
+    <title>High-Key Streetwear &amp; Chiaroscuro Portraiture Notes</title>
+    <link href="https://compatible-creative-models.vercel.app/blog/high-key-studio-streetwear-casting-notes-sebastian-markiewicz" rel="alternate" />
+    <updated>2026-10-08T10:00:00Z</updated>
+    <category term="Sebastian Markiewicz" />
+    <category term="Editorial" />
+    <summary>Balancing unretouched high-key studio tests with graphic print studies in a modern casting portfolio.</summary>
+  </entry>
+</feed>

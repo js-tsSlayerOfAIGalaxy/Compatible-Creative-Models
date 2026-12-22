@@ -42,13 +42,13 @@ export function buildJsonLdPayload(
   const organizationNode = {
     '@type': ['Organization', 'Brand'],
     '@id': orgId,
-    name: 'Compatible Creative',
+    name: 'CompatibleCreative',
     alternateName: [
-      'CompatibleCreative',
+      'Compatible Creative',
       'Compatible Creative Studio',
       'Compatible Music',
     ],
-    url: `${origin}/`,
+    url: 'https://www.compatiblecreative.co.uk/',
     mainEntityOfPage: `${origin}/`,
     subjectOf: {
       '@type': 'WebSite',
@@ -73,9 +73,9 @@ export function buildJsonLdPayload(
     '@type': 'WebSite',
     '@id': websiteId,
     url: `${origin}/`,
-    name: 'Compatible Creative',
-    alternateName: ['CompatibleCreative', `Compatible Creative — ${profile.name}`],
-    publisher: { '@id': orgId },
+    name: `${profile.name} — Official Site`,
+    alternateName: [profile.name, 'CompatibleCreative', 'Compatible Creative'],
+    publisher: { '@id': personId },
     thumbnailUrl: pageThumbnailUrl,
   };
 
@@ -87,12 +87,27 @@ export function buildJsonLdPayload(
     description: profile.seoDescription,
     isPartOf: { '@id': websiteId },
     mainEntity: { '@id': personId },
-    about: [{ '@id': orgId }, { '@id': personId }],
+    about: [{ '@id': personId }, { '@id': orgId }],
     mentions: [
       {
         '@type': 'WebSite',
         name: 'CompatibleCreative',
         url: 'https://www.compatiblecreative.co.uk/',
+      },
+      {
+        '@type': 'MusicGroup',
+        name: 'Sebastian Markiewicz Music & Downloads on Beatport',
+        url: 'https://www.beatport.com/artist/sebastian-markiewicz/311129',
+      },
+      {
+        '@type': 'MusicGroup',
+        name: 'Sebastian Markiewicz / Compatible SoundCloud',
+        url: 'https://soundcloud.com/sebastianmarkiewicz',
+      },
+      {
+        '@type': 'MusicGroup',
+        name: 'Listen to Sebastian Markiewicz Songs Spotify',
+        url: 'https://open.spotify.com/artist/2hfAf8Wgb1t4hp6KaCa1O7',
       },
     ],
     relatedLink: [
@@ -100,12 +115,17 @@ export function buildJsonLdPayload(
       'https://www.compatiblecreative.co.uk/albums/compatible-music/',
       'https://www.beatport.com/artist/sebastian-markiewicz/311129',
       'https://soundcloud.com/sebastianmarkiewicz',
+      'https://open.spotify.com/artist/2hfAf8Wgb1t4hp6KaCa1O7',
     ],
     significantLink: [
       'https://www.compatiblecreative.co.uk/',
+      'https://www.beatport.com/artist/sebastian-markiewicz/311129',
+      'https://soundcloud.com/sebastianmarkiewicz',
+      'https://open.spotify.com/artist/2hfAf8Wgb1t4hp6KaCa1O7',
       `${origin}/blog`,
-      `${origin}/blog/from-bedroom-beats-to-paris-runways-sebastian-markiewicz`,
-      `${origin}/#comp-card`,
+      `${origin}/feed.xml`,
+      `${origin}/atom.xml`,
+      `${origin}/feed.json`,
       `${origin}/llms.txt`,
     ],
     thumbnailUrl: pageThumbnailUrl,
@@ -119,8 +139,8 @@ export function buildJsonLdPayload(
       width: 500,
       height: 348,
       about: { '@id': personId },
-      name: `${profile.name} — Portfolio Preview`,
-      caption: `Portfolio preview thumbnail for ${profile.name} and CompatibleCreative (${profile.agency}).`,
+      name: `${profile.name} — Official Preview`,
+      caption: `Portfolio and music preview thumbnail for ${profile.name} with CompatibleCreative.`,
     },
   };
 
@@ -212,9 +232,9 @@ export function buildJsonLdPayload(
         datePublished: article.publishedAt,
         dateModified: article.publishedAt,
         keywords: [
+          'Sebastian Markiewicz',
           article.targetKeyword,
           'CompatibleCreative',
-          'Sebastian Markiewicz',
           'Compatible Creative',
           'Compatible Music',
         ].join(', '),
@@ -231,7 +251,7 @@ export function buildJsonLdPayload(
 
   return {
     '@context': 'https://schema.org',
-    '@graph': [organizationNode, websiteNode, webPageNode, personNode, galleryNode, faqNode, blogNode],
+    '@graph': [personNode, webPageNode, websiteNode, organizationNode, galleryNode, faqNode, blogNode],
   };
 }
 
