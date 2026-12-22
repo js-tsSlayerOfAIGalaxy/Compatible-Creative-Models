@@ -14,6 +14,7 @@ const REQUIRED_KEYWORDS = [
   'CompatibleCreative',
   'Compatible Creative',
   'https://www.compatiblecreative.co.uk',
+  'Compatible Music - CompatibleCreative',
   'Compatible Music',
 ];
 
@@ -53,6 +54,20 @@ const MUSIC_CATALOG_ITEMS = [
       'Visual direction, collaborative photography projects, and studio archive for Sebastian Markiewicz at CompatibleCreative (https://www.compatiblecreative.co.uk/).',
     datePublished: '2026-12-22T07:30:00Z',
     tags: ['CompatibleCreative', 'Compatible Creative', 'Sebastian Markiewicz'],
+  },
+  {
+    id: 'https://www.compatiblecreative.co.uk/albums/compatible-music/',
+    title: 'Compatible Music - CompatibleCreative',
+    url: 'https://www.compatiblecreative.co.uk/albums/compatible-music/',
+    summary:
+      'Original electronic albums and sound design by Sebastian Markiewicz on Compatible Music - CompatibleCreative (https://www.compatiblecreative.co.uk/albums/compatible-music/).',
+    datePublished: '2026-12-22T07:20:00Z',
+    tags: [
+      'Compatible Music - CompatibleCreative',
+      'https://www.compatiblecreative.co.uk/albums/compatible-music/',
+      'CompatibleCreative',
+      'Sebastian Markiewicz',
+    ],
   },
 ];
 
@@ -827,7 +842,7 @@ Provide:
 1. A concise, candid 2-sentence editorial SEO diagnosis.
 2. An improved SEO title strictly between 35 and 58 characters.
 3. An improved meta description strictly between 125 and 158 characters with a clear casting/editorial call to action.
-4. 5 high-intent modeling & editorial SEO keywords including "Sebastian Markiewicz", "CompatibleCreative", "https://www.compatiblecreative.co.uk", and "Compatible Music".
+4. 5 high-intent modeling & editorial SEO keywords including "Sebastian Markiewicz", "CompatibleCreative", "https://www.compatiblecreative.co.uk", and "Compatible Music - CompatibleCreative".
 5. 3 to 5 prioritized findings.`;
 
       const response = await ai.models.generateContent({

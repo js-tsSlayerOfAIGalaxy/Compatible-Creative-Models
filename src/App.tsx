@@ -26,10 +26,10 @@ import type {
 import { syncDocumentSeo } from './utils/seoSync';
 
 const STORAGE_KEYS = {
-  profile: 'sebastian_cc_profile_v14',
-  shoots: 'sebastian_cc_shoots_v14',
-  articles: 'sebastian_cc_articles_v14',
-  backlinks: 'sebastian_cc_backlinks_v14',
+  profile: 'sebastian_cc_profile_v15',
+  shoots: 'sebastian_cc_shoots_v15',
+  articles: 'sebastian_cc_articles_v15',
+  backlinks: 'sebastian_cc_backlinks_v15',
   lastBgSync: 'sebastian_cc_bg_seo_sync_ts',
 };
 
@@ -371,6 +371,7 @@ export default function App() {
               href="https://www.compatiblecreative.co.uk/albums/compatible-music/"
               target="_blank"
               rel="noopener noreferrer"
+              title="Compatible Music - CompatibleCreative"
               className="hover:text-zinc-200 transition-colors"
             >
               Compatible Music

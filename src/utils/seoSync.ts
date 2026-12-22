@@ -95,6 +95,11 @@ export function buildJsonLdPayload(
         url: 'https://www.compatiblecreative.co.uk/',
       },
       {
+        '@type': 'MusicAlbum',
+        name: 'Compatible Music - CompatibleCreative',
+        url: 'https://www.compatiblecreative.co.uk/albums/compatible-music/',
+      },
+      {
         '@type': 'MusicGroup',
         name: 'Sebastian Markiewicz Music & Downloads on Beatport',
         url: 'https://www.beatport.com/artist/sebastian-markiewicz/311129',
@@ -119,6 +124,7 @@ export function buildJsonLdPayload(
     ],
     significantLink: [
       'https://www.compatiblecreative.co.uk/',
+      'https://www.compatiblecreative.co.uk/albums/compatible-music/',
       'https://www.beatport.com/artist/sebastian-markiewicz/311129',
       'https://soundcloud.com/sebastianmarkiewicz',
       'https://open.spotify.com/artist/2hfAf8Wgb1t4hp6KaCa1O7',

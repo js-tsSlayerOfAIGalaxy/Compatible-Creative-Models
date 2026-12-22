@@ -19,13 +19,13 @@ export const OTHER_WORK_LINKS: ExternalWorkLink[] = [
   },
   {
     id: 'work-compatible-music-album',
-    title: 'Compatible Music — Official Albums',
+    title: 'Compatible Music - CompatibleCreative',
     subtitle: 'Original Electronic Releases',
     domain: 'compatiblecreative.co.uk/albums/compatible-music',
     url: 'https://www.compatiblecreative.co.uk/albums/compatible-music/',
     category: 'Album Release',
     description:
-      'Full-length electronic releases and sound design produced by Sebastian Markiewicz under Compatible Music.',
+      'Full-length electronic releases and sound design produced by Sebastian Markiewicz under Compatible Music - CompatibleCreative.',
   },
   {
     id: 'work-beatport-catalog',
@@ -105,6 +105,8 @@ export const DEFAULT_PROFILE: ModelProfile = {
     'CompatibleCreative',
     'Compatible Creative',
     'https://www.compatiblecreative.co.uk',
+    'Compatible Music - CompatibleCreative',
+    'https://www.compatiblecreative.co.uk/albums/compatible-music/',
     'Sebastian Markiewicz Music & Downloads on Beatport',
     'Sebastian Markiewicz / Compatible SoundCloud',
     'Listen to Sebastian Markiewicz Songs Spotify',
@@ -415,7 +417,7 @@ export const DEFAULT_BACKLINKS: BacklinkTarget[] = [
   },
   {
     id: 'bl-cc-music',
-    publicationName: 'Compatible Music — Official Album Hub',
+    publicationName: 'Compatible Music - CompatibleCreative',
     targetUrl: 'https://www.compatiblecreative.co.uk/albums/compatible-music/',
     domainFocus: 'Original album catalog and runway audio',
     pitchAngle: 'Electronic music catalog',
