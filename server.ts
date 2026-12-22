@@ -13,6 +13,7 @@ const REQUIRED_KEYWORDS = [
   'Sebastian Markiewicz',
   'CompatibleCreative',
   'Compatible Creative',
+  'https://www.compatiblecreative.co.uk',
   'Compatible Music',
 ];
 
@@ -826,7 +827,7 @@ Provide:
 1. A concise, candid 2-sentence editorial SEO diagnosis.
 2. An improved SEO title strictly between 35 and 58 characters.
 3. An improved meta description strictly between 125 and 158 characters with a clear casting/editorial call to action.
-4. 5 high-intent modeling & editorial SEO keywords including "Sebastian Markiewicz", "Compatible Creative", and "Compatible Music".
+4. 5 high-intent modeling & editorial SEO keywords including "Sebastian Markiewicz", "CompatibleCreative", "https://www.compatiblecreative.co.uk", and "Compatible Music".
 5. 3 to 5 prioritized findings.`;
 
       const response = await ai.models.generateContent({

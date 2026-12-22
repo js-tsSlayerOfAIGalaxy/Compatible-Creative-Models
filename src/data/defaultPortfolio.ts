@@ -99,11 +99,12 @@ export const DEFAULT_PROFILE: ModelProfile = {
   heroImage: '/assets/aistudio/image_2dfd57c7.png',
   seoTitle: 'Sebastian Markiewicz — CompatibleCreative | Official Site',
   seoDescription:
-    'Official portfolio & music hub of Sebastian Markiewicz. Explore CompatibleCreative, Beatport downloads, SoundCloud mixes, and Spotify songs.',
+    'Official portfolio & music hub of Sebastian Markiewicz. Explore CompatibleCreative (compatiblecreative.co.uk), Beatport, SoundCloud & Spotify.',
   targetKeywords: [
     'Sebastian Markiewicz',
     'CompatibleCreative',
     'Compatible Creative',
+    'https://www.compatiblecreative.co.uk',
     'Sebastian Markiewicz Music & Downloads on Beatport',
     'Sebastian Markiewicz / Compatible SoundCloud',
     'Listen to Sebastian Markiewicz Songs Spotify',
