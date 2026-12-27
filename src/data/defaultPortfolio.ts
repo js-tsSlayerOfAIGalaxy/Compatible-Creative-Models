@@ -96,7 +96,7 @@ export const DEFAULT_PROFILE: ModelProfile = {
   email: 'sebastian@compatiblecreative.com',
   bio: 'Self-represented runway, athleticwear, and editorial model working across London, Warsaw, and New York, alongside electronic music production and visual direction at CompatibleCreative.',
   heroHeadline: 'Sebastian Markiewicz',
-  heroImage: '/assets/aistudio/image_2dfd57c7.png',
+  heroImage: '/assets/aistudio/Red_Fishnet_Runway_Confidence_e91ddab1.png',
   seoTitle: 'Sebastian Markiewicz — CompatibleCreative | Official Site',
   seoDescription:
     'Official portfolio & music hub of Sebastian Markiewicz. Explore CompatibleCreative (compatiblecreative.co.uk), Beatport, SoundCloud & Spotify.',
@@ -137,6 +137,29 @@ export const DEFAULT_PROFILE: ModelProfile = {
 };
 
 export const DEFAULT_SHOOTS: PortfolioShoot[] = [
+  {
+    id: 'shoot-sebastian-nyfw-red-mesh',
+    title: 'Red Mesh Runway — NYFW Walk',
+    category: 'Runway',
+    year: '2026',
+    publication: 'New York Fashion Week',
+    photographer: 'Runway Press Desk',
+    location: 'New York',
+    imageUrl: '/assets/aistudio/Red_Fishnet_Runway_Confidence_e91ddab1.png',
+    aspectSpan: 'feature',
+    altText:
+      'Sebastian Markiewicz walking a glossy dark New York Fashion Week runway wearing a red fishnet tank top, distressed denim micro-shorts, and red patent platform heels',
+    caption:
+      'Full-length runway walk under blue stage lighting and backlit LED signage, pairing a red fishnet tank and distressed denim shorts with red patent platform heels on a reflective black catwalk.',
+    seoKeywords: [
+      'Sebastian Markiewicz',
+      'New York Fashion Week runway',
+      'red fishnet runway look',
+      'CompatibleCreative',
+      'Compatible Creative',
+    ],
+    cameraNotes: '70-200mm f/2.8 · Runway Spotlights · 1122×1402 (4:5)',
+  },
   {
     id: 'shoot-sebastian-nyfw-festive',
     title: 'Silent Night, Loud Sequin — NYFW Walk',

@@ -14,6 +14,17 @@ interface CampaignPostItem {
 
 const POSTS: CampaignPostItem[] = [
   {
+    id: 'ig-00-nyfw-red-mesh',
+    title: 'Red Mesh Runway — NYFW Walk',
+    imagePath: '/assets/instagram/ig_00_nyfw_red_mesh.jpg',
+    targetPathOrUrl: '/#comp-card',
+    altText:
+      'Sebastian Markiewicz walking a glossy dark New York Fashion Week runway wearing a red fishnet tank top, distressed denim micro-shorts, and red patent platform heels.',
+    caption:
+      'Red Mesh Runway — NYFW Walk.\n\nFull-length catwalk frame under blue stage lighting and backlit LED signage, now featured on the main portfolio and Comp Card at compatible-creative-models.vercel.app.\n\nFollow @compatiblecreativemodels & explore compatiblecreative.co.uk.\n\nDirect Booking (LDN · WAW · NYC): sebastian@compatiblecreative.com',
+    hashtags: ['#SebastianMarkiewicz', '#CompatibleCreativeModels', '#CompatibleCreative', '#NYFW', '#RunwayWalk', '#EditorialFashion'],
+  },
+  {
     id: 'ig-01-evolution-portrait',
     title: 'Expanding the Canvas — @compatiblecreativemodels',
     imagePath: '/assets/instagram/ig_01_evolution_portrait.jpg',

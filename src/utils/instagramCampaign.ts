@@ -29,8 +29,31 @@ export interface ScheduledInstagramPost extends InstagramCampaignPostTemplate {
 
 export const INSTAGRAM_CAMPAIGN_TEMPLATES: InstagramCampaignPostTemplate[] = [
   {
-    id: 'ig-01-evolution-portrait',
+    id: 'ig-00-nyfw-red-mesh',
     slotIndex: 0,
+    title: 'Red Mesh Runway — NYFW Walk',
+    pillar: 'Runway',
+    imagePath: '/assets/instagram/ig_00_nyfw_red_mesh.jpg',
+    width: 1080,
+    height: 1350,
+    aspectRatio: '4:5',
+    targetPathOrUrl: '/#comp-card',
+    altText:
+      'Sebastian Markiewicz walking a glossy dark New York Fashion Week runway wearing a red fishnet tank top, distressed denim micro-shorts, and red patent platform heels.',
+    captionBody:
+      'Red Mesh Runway — NYFW Walk.\n\nFull-length catwalk frame under blue stage lighting and backlit LED signage, now featured on the main portfolio and Comp Card at compatible-creative-models.vercel.app.\n\nFollow @compatiblecreativemodels & explore compatiblecreative.co.uk.\n\nDirect Booking (LDN · WAW · NYC): sebastian@compatiblecreative.com',
+    hashtags: [
+      '#SebastianMarkiewicz',
+      '#CompatibleCreativeModels',
+      '#CompatibleCreative',
+      '#NYFW',
+      '#RunwayWalk',
+      '#EditorialFashion',
+    ],
+  },
+  {
+    id: 'ig-01-evolution-portrait',
+    slotIndex: 1,
     title: 'Expanding the Canvas — @compatiblecreativemodels',
     pillar: 'Brand Launch',
     imagePath: '/assets/instagram/ig_01_evolution_portrait.jpg',

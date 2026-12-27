@@ -77,8 +77,8 @@ export function HeroSection({
             <div className="relative h-full min-h-[420px] lg:min-h-[560px] rounded-2xl overflow-hidden border border-zinc-800/90 bg-[#0D0D0F]">
               <ResilientImage
                 src={profile.heroImage}
-                alt={`Full-length portrait of ${profile.name} wearing a bright green athletic singlet in warm indoor lighting`}
-                title={`${profile.name} — Sportswear Casting Portrait`}
+                alt={`Full-length runway portrait of ${profile.name} walking a glossy dark New York Fashion Week catwalk wearing a red fishnet tank top, distressed denim micro-shorts, and red patent platform heels`}
+                title={`${profile.name} — Red Mesh Runway, NYFW Walk`}
                 priority
                 sizes="(max-width: 1023px) 100vw, 50vw"
                 className="w-full h-full object-cover object-top"

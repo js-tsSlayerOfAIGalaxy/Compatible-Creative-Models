@@ -4,6 +4,13 @@
   <url>
     <loc>https://compatible-creative-models.vercel.app/</loc>
     <image:image>
+      <image:loc>https://compatible-creative-models.vercel.app/assets/aistudio/Red_Fishnet_Runway_Confidence_e91ddab1.webp</image:loc>
+      <image:title>Red Mesh Runway — NYFW Walk</image:title>
+      <image:caption>Sebastian Markiewicz walking a glossy dark New York Fashion Week runway wearing a red fishnet tank top, distressed denim micro-shorts, and red patent platform heels.</image:caption>
+      <image:geo_location>New York, United States</image:geo_location>
+      <image:license>https://compatible-creative-models.vercel.app/#comp-card</image:license>
+    </image:image>
+    <image:image>
       <image:loc>https://compatible-creative-models.vercel.app/assets/aistudio/New_York_Fashion_Week_Runway_Strut_a036edf4.webp</image:loc>
       <image:title>Silent Night, Loud Sequin — NYFW Walk</image:title>
       <image:caption>Sebastian Markiewicz walking a glossy black New York Fashion Week catwalk in red sequined briefs, white crew socks, and sneakers.</image:caption>

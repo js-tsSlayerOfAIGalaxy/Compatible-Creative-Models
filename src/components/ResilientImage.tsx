@@ -17,6 +17,12 @@ const RESPONSIVE_WEBP_MAP: Record<
   string,
   { srcSet: string; fallbackWebp: string; width: number; height: number }
 > = {
+  '/assets/aistudio/Red_Fishnet_Runway_Confidence_e91ddab1.png': {
+    srcSet: '/assets/aistudio/Red_Fishnet_Runway_Confidence_e91ddab1-640.webp 640w, /assets/aistudio/Red_Fishnet_Runway_Confidence_e91ddab1.webp 1122w',
+    fallbackWebp: '/assets/aistudio/Red_Fishnet_Runway_Confidence_e91ddab1.webp',
+    width: 1122,
+    height: 1402,
+  },
   '/assets/aistudio/New_York_Fashion_Week_Runway_Strut_a036edf4.png': {
     srcSet: '/assets/aistudio/New_York_Fashion_Week_Runway_Strut_a036edf4-640.webp 640w, /assets/aistudio/New_York_Fashion_Week_Runway_Strut_a036edf4.webp 1200w',
     fallbackWebp: '/assets/aistudio/New_York_Fashion_Week_Runway_Strut_a036edf4.webp',

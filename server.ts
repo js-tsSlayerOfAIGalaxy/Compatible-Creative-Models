@@ -110,6 +110,15 @@ interface SyndicationPlate {
 
 const PORTFOLIO_PLATES: SyndicationPlate[] = [
   {
+    id: 'shoot-sebastian-nyfw-red-mesh',
+    title: 'Red Mesh Runway — NYFW Walk',
+    imagePath: '/assets/aistudio/Red_Fishnet_Runway_Confidence_e91ddab1.png',
+    webpPath: '/assets/aistudio/Red_Fishnet_Runway_Confidence_e91ddab1.webp',
+    caption:
+      'Full-length runway walk under blue stage lighting and backlit LED signage, pairing a red fishnet tank and distressed denim shorts with red patent platform heels on a reflective black catwalk.',
+    category: 'Runway',
+  },
+  {
     id: 'shoot-sebastian-nyfw-festive',
     title: 'Silent Night, Loud Sequin — NYFW Walk',
     imagePath: '/assets/aistudio/New_York_Fashion_Week_Runway_Strut_a036edf4.png',
@@ -647,6 +656,11 @@ async function startServer() {
     <lastmod>${lastmod}</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>${escapeXml(baseUrl)}/assets/aistudio/Red_Fishnet_Runway_Confidence_e91ddab1.webp</image:loc>
+      <image:title>Red Mesh Runway — NYFW Walk</image:title>
+      <image:caption>Sebastian Markiewicz walking a glossy dark New York Fashion Week runway wearing a red fishnet tank top, distressed denim micro-shorts, and red patent platform heels.</image:caption>
+    </image:image>
     <image:image>
       <image:loc>${escapeXml(baseUrl)}/assets/aistudio/image_2dfd57c7.webp</image:loc>
       <image:title>Warm Practical — Sportswear Casting Portrait</image:title>
@@ -1498,8 +1512,13 @@ ${catalogEntries}
       }
     }
 
-    // 3. Fallback rotating @compatiblecreativemodels feed
-    const fallbackItems = getScheduledInstagramPosts(baseUrl).map((post) => ({
+    // 3. Fallback rotating @compatiblecreativemodels feed (latest featured post first)
+    const scheduled = getScheduledInstagramPosts(baseUrl);
+    const ordered = [
+      ...scheduled.filter((p) => p.id === 'ig-00-nyfw-red-mesh'),
+      ...scheduled.filter((p) => p.id !== 'ig-00-nyfw-red-mesh'),
+    ];
+    const fallbackItems = ordered.map((post) => ({
       id: post.id,
       title: post.title,
       pillar: post.pillar,

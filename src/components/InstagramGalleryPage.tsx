@@ -28,7 +28,12 @@ interface GalleryApiPayload {
 }
 
 function buildFallbackItems(origin: string): GalleryMediaItem[] {
-  return getScheduledInstagramPosts(origin).map((post) => ({
+  const scheduled = getScheduledInstagramPosts(origin);
+  const ordered = [
+    ...scheduled.filter((p) => p.id === 'ig-00-nyfw-red-mesh'),
+    ...scheduled.filter((p) => p.id !== 'ig-00-nyfw-red-mesh'),
+  ];
+  return ordered.map((post) => ({
     id: post.id,
     title: post.title,
     pillar: post.pillar,

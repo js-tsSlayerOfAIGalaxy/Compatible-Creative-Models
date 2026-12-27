@@ -214,14 +214,14 @@ export default defineConfig(() => {
               )
               .replace(/<meta name="twitter:image" content="[^"]*"\s*\/>/, `<meta name="twitter:image" content="${fullLeadWebpUrl}" />`)
               .replace(
-                'href="/assets/aistudio/image_2dfd57c7.webp"',
+                'href="/assets/aistudio/Red_Fishnet_Runway_Confidence_e91ddab1.webp"',
                 `href="${leadWebp}"`
               )
               .replace(/<div id="root">[\s\S]*?<\/footer>\s*<\/div>/, articleRootHtml);
 
             if (leadWebp640) {
               routeHtml = routeHtml.replace(
-                '/assets/aistudio/image_2dfd57c7-640.webp 640w, /assets/aistudio/image_2dfd57c7.webp 960w',
+                '/assets/aistudio/Red_Fishnet_Runway_Confidence_e91ddab1-640.webp 640w, /assets/aistudio/Red_Fishnet_Runway_Confidence_e91ddab1.webp 1122w',
                 leadWebp640
               );
             }

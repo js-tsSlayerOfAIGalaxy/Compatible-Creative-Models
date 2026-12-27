@@ -30,6 +30,7 @@
 - **Music & Licensing Email**: music@compatiblecreative.co.uk (Official Compatible Music & Licensing Inquiries)
 
 ## Official Lookbook Photography (Sebastian Markiewicz)
+- **Red Mesh Runway — NYFW Walk**: https://compatible-creative-models.vercel.app/assets/aistudio/Red_Fishnet_Runway_Confidence_e91ddab1.webp
 - **Silent Night, Loud Sequin — NYFW Walk**: https://compatible-creative-models.vercel.app/assets/aistudio/New_York_Fashion_Week_Runway_Strut_a036edf4.webp
 - **Warm Practical — Sportswear Casting Portrait**: https://compatible-creative-models.vercel.app/assets/aistudio/image_2dfd57c7.webp
 - **Vertical LED — London Catwalk Presentation**: https://compatible-creative-models.vercel.app/assets/aistudio/image_e65c65a0.webp

@@ -6,6 +6,18 @@ const INSTAGRAM_PROFILE_URL = 'https://www.instagram.com/compatiblecreativemodel
 
 const FALLBACK_POSTS = [
   {
+    id: 'ig-00-nyfw-red-mesh',
+    title: 'Red Mesh Runway — NYFW Walk',
+    pillar: 'Runway',
+    imageUrl: '/assets/instagram/ig_00_nyfw_red_mesh.jpg',
+    targetPathOrUrl: '/#comp-card',
+    altText:
+      'Sebastian Markiewicz walking a glossy dark New York Fashion Week runway wearing a red fishnet tank top, distressed denim micro-shorts, and red patent platform heels.',
+    caption:
+      'Red Mesh Runway — NYFW Walk. Full-length catwalk frame under blue stage lighting and backlit LED signage, now featured on the main portfolio and Comp Card.\n\nFollow @compatiblecreativemodels & explore compatiblecreative.co.uk.',
+    hashtags: ['#SebastianMarkiewicz', '#CompatibleCreativeModels', '#CompatibleCreative', '#NYFW', '#RunwayWalk'],
+  },
+  {
     id: 'ig-01-evolution-portrait',
     title: 'Expanding the Canvas — @compatiblecreativemodels',
     pillar: 'Brand Launch',
@@ -280,8 +292,15 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
   const activeIdx = utcDay % FALLBACK_POSTS.length;
   const baseMs = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 11, 0, 0);
 
-  const items = Array.from({ length: FALLBACK_POSTS.length }, (_, offset) => {
-    const p = FALLBACK_POSTS[(activeIdx + offset) % FALLBACK_POSTS.length];
+  const orderedFallback = [
+    FALLBACK_POSTS[0],
+    ...Array.from({ length: FALLBACK_POSTS.length - 1 }, (_, offset) => {
+      const rest = FALLBACK_POSTS.slice(1);
+      return rest[(activeIdx + offset) % rest.length];
+    }),
+  ];
+
+  const items = orderedFallback.map((p, offset) => {
     const permalink = p.targetPathOrUrl.startsWith('http') ? p.targetPathOrUrl : `${origin}${p.targetPathOrUrl}`;
     return {
       id: p.id,
@@ -292,7 +311,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
       caption: p.caption,
       hashtags: p.hashtags,
       permalink,
-      timestamp: new Date(baseMs + offset * 24 * 60 * 60 * 1000).toISOString(),
+      timestamp: new Date(baseMs - offset * 24 * 60 * 60 * 1000).toISOString(),
       mediaType: 'IMAGE',
       isSatire: p.isSatire,
     };
