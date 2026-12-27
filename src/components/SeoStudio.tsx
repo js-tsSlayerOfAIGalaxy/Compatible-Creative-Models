@@ -24,9 +24,10 @@ import type {
 } from '../types';
 import { buildJsonLdPayload, generateSitemapXml } from '../utils/seoSync';
 import { AnnFeedPanel } from './AnnFeedPanel';
+import { InstagramCampaignPanel } from './InstagramCampaignPanel';
 import { ResilientImage } from './ResilientImage';
 
-export type StudioTab = 'audit' | 'shoots' | 'outreach' | 'editorial' | 'ann';
+export type StudioTab = 'audit' | 'shoots' | 'outreach' | 'editorial' | 'ann' | 'instagram';
 
 interface SeoStudioProps {
   profile: ModelProfile;
@@ -52,6 +53,7 @@ const STUDIO_TABS: { id: StudioTab; label: string }[] = [
   { id: 'outreach', label: 'Backlink Outreach' },
   { id: 'editorial', label: 'Editorial Story AI' },
   { id: 'ann', label: 'ANN AI Feed' },
+  { id: 'instagram', label: 'Instagram Campaign' },
 ];
 
 export function SeoStudio({
@@ -1410,6 +1412,10 @@ export function SeoStudio({
             articles={articles}
             onNotify={onNotify}
           />
+        )}
+
+        {activeTab === 'instagram' && (
+          <InstagramCampaignPanel onNotify={onNotify} />
         )}
       </div>
     </section>

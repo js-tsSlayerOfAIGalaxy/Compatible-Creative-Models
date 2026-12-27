@@ -5,7 +5,9 @@ const INDEXNOW_KEY = 'c7e94b1a82f34d509e18a6c4f02b7d31';
 
 const INDEXED_PATHS = [
   '/',
+  '/gallery',
   '/blog',
+  '/blog/expanding-the-canvas-compatiblecreativemodels-sebastian-markiewicz',
   '/blog/from-underground-beats-to-high-fashion-lenses-compatible-creative-models',
   '/blog/tinsel-tulle-and-tachycardia-sebastian-markiewicz-nyfw-festive-lingerie-debut',
   '/blog/from-bedroom-beats-to-paris-runways-sebastian-markiewicz',

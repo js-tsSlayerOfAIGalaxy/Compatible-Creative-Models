@@ -21,6 +21,15 @@ import {
   buildWellKnownManifest,
   queryAnnIndex,
 } from './src/utils/annFeedBuilder.ts';
+import {
+  INSTAGRAM_HANDLE,
+  INSTAGRAM_PROFILE_URL,
+  buildInstagramCampaignCsv,
+  buildInstagramCampaignFeedJson,
+  buildInstagramCampaignRssXml,
+  getNextScheduledInstagramPost,
+  getScheduledInstagramPosts,
+} from './src/utils/instagramCampaign.ts';
 
 const PORT = Number(process.env.PORT) || 3000;
 const MODEL_NAME = 'gemini-4-hydrogen';
@@ -150,7 +159,9 @@ const PORTFOLIO_PLATES: SyndicationPlate[] = [
 const INDEXNOW_KEY = 'c7e94b1a82f34d509e18a6c4f02b7d31';
 const INDEXED_PATHS = [
   '/',
+  '/gallery',
   '/blog',
+  '/blog/expanding-the-canvas-compatiblecreativemodels-sebastian-markiewicz',
   '/blog/from-underground-beats-to-high-fashion-lenses-compatible-creative-models',
   '/blog/tinsel-tulle-and-tachycardia-sebastian-markiewicz-nyfw-festive-lingerie-debut',
   '/blog/from-bedroom-beats-to-paris-runways-sebastian-markiewicz',
@@ -421,6 +432,128 @@ async function startServer() {
     res.json({ ok: true, ...result });
   });
 
+  app.get('/api/cron/instagram-post', async (req: Request, res: Response) => {
+    const cronSecret = process.env.CRON_SECRET?.trim();
+    if (cronSecret && req.headers.authorization !== `Bearer ${cronSecret}`) {
+      res.status(401).json({ ok: false, error: 'Unauthorized' });
+      return;
+    }
+    const origin = getBaseUrl(req);
+    const post = getNextScheduledInstagramPost(origin);
+    const igUserId = process.env.IG_USER_ID?.trim();
+    const igAccessToken = process.env.IG_ACCESS_TOKEN?.trim();
+
+    if (igUserId && igAccessToken) {
+      try {
+        const containerParams = new URLSearchParams({
+          image_url: post.imageUrl,
+          caption: post.fullCaptionWithTags,
+          alt_text: post.altText,
+          access_token: igAccessToken,
+        });
+        const cRes = await fetch(
+          `https://graph.facebook.com/v21.0/${encodeURIComponent(igUserId)}/media`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: containerParams.toString(),
+          }
+        );
+        const cData = (await cRes.json()) as { id?: string; error?: { message?: string } };
+        if (!cRes.ok || !cData.id) {
+          res.status(502).json({
+            ok: false,
+            mode: 'instagram_graph_api',
+            error: cData.error?.message || 'Failed to create Instagram media container.',
+          });
+          return;
+        }
+        const pRes = await fetch(
+          `https://graph.facebook.com/v21.0/${encodeURIComponent(igUserId)}/media_publish`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams({
+              creation_id: cData.id,
+              access_token: igAccessToken,
+            }).toString(),
+          }
+        );
+        const pData = (await pRes.json()) as { id?: string; error?: { message?: string } };
+        if (!pRes.ok || !pData.id) {
+          res.status(502).json({
+            ok: false,
+            mode: 'instagram_graph_api',
+            error: pData.error?.message || 'Failed to publish Instagram media.',
+          });
+          return;
+        }
+        res.json({
+          ok: true,
+          mode: 'instagram_graph_api',
+          publishedId: pData.id,
+          post: { id: post.id, title: post.title, imageUrl: post.imageUrl, targetUrl: post.targetUrl },
+        });
+        return;
+      } catch (err) {
+        res.status(502).json({
+          ok: false,
+          mode: 'instagram_graph_api',
+          error: err instanceof Error ? err.message : 'Graph API request failed.',
+        });
+        return;
+      }
+    }
+
+    const webhookUrl = process.env.INSTAGRAM_WEBHOOK_URL?.trim();
+    if (webhookUrl) {
+      try {
+        const resp = await fetch(webhookUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            id: post.id,
+            title: post.title,
+            imageUrl: post.imageUrl,
+            targetUrl: post.targetUrl,
+            altText: post.altText,
+            caption: post.fullCaptionWithTags,
+            hashtags: post.hashtags,
+            account: '@compatiblecreative',
+            publishedAt: new Date().toISOString(),
+          }),
+        });
+        res.status(resp.ok ? 200 : 502).json({
+          ok: resp.ok,
+          mode: 'webhook',
+          status: resp.status,
+          post: { id: post.id, title: post.title, imageUrl: post.imageUrl, targetUrl: post.targetUrl },
+        });
+        return;
+      } catch (err) {
+        res.status(502).json({
+          ok: false,
+          mode: 'webhook',
+          error: err instanceof Error ? err.message : 'Webhook request failed.',
+        });
+        return;
+      }
+    }
+
+    res.json({
+      ok: true,
+      mode: 'feed_ready',
+      autoPostConfigured: false,
+      note: 'Configure IG_USER_ID + IG_ACCESS_TOKEN or INSTAGRAM_WEBHOOK_URL in server environment variables, or connect /instagram-feed.xml to Buffer/Zapier/Make.',
+      feeds: {
+        rss: `${origin}/instagram-feed.xml`,
+        json: `${origin}/instagram-feed.json`,
+        csv: `${origin}/instagram-campaign.csv`,
+      },
+      nextPost: { id: post.id, title: post.title, imageUrl: post.imageUrl, targetUrl: post.targetUrl },
+    });
+  });
+
   app.post('/api/seo/background-sync', async (req: Request, res: Response) => {
     const lastTs = syndicationState.lastIndexingPingAt
       ? Date.parse(syndicationState.lastIndexingPingAt)
@@ -471,6 +604,9 @@ async function startServer() {
         'Allow: /feed.xml',
         'Allow: /atom.xml',
         'Allow: /feed.json',
+        'Allow: /instagram-feed.xml',
+        'Allow: /instagram-feed.json',
+        'Allow: /instagram-campaign.csv',
         '',
         'User-agent: Googlebot-Image',
         'Allow: /',
@@ -528,10 +664,42 @@ async function startServer() {
     </image:image>
   </url>
   <url>
+    <loc>${escapeXml(baseUrl)}/gallery</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
     <loc>${escapeXml(baseUrl)}/blog</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>${escapeXml(baseUrl)}/blog/expanding-the-canvas-compatiblecreativemodels-sebastian-markiewicz</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>${escapeXml(baseUrl)}/assets/aistudio/cc_sebastian_profile_art.webp</image:loc>
+      <image:title>Sebastian Markiewicz — Official CompatibleCreative Portrait Art</image:title>
+      <image:caption>Founder Sebastian Markiewicz portrait from the official compatiblecreative.co.uk archive.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>${escapeXml(baseUrl)}/assets/aistudio/image_e65c65a0.webp</image:loc>
+      <image:title>Vertical LED — London Catwalk Presentation</image:title>
+      <image:caption>Runway presentation directed under the CompatibleCreative and @compatiblecreativemodels visual banner.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>${escapeXml(baseUrl)}/assets/aistudio/image_2dfd57c7.webp</image:loc>
+      <image:title>Warm Practical — Sportswear Casting Portrait</image:title>
+      <image:caption>Natural practical-light casting portrait showcasing editorial character and direct presence.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>${escapeXml(baseUrl)}/assets/aistudio/cc_compatible_music_grey.webp</image:loc>
+      <image:title>Compatible Music — Official Label Emblem</image:title>
+      <image:caption>Visual mark of Compatible Music, founded in 2013 and linked with compatiblecreative.co.uk.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>${escapeXml(baseUrl)}/blog/from-underground-beats-to-high-fashion-lenses-compatible-creative-models</loc>
@@ -698,6 +866,33 @@ ${webpImagesXml}
 ${webpImagesXml}
   </url>
   <url>
+    <loc>${escapeXml(baseUrl)}/blog/expanding-the-canvas-compatiblecreativemodels-sebastian-markiewicz</loc>
+    <image:image>
+      <image:loc>${escapeXml(`${baseUrl}/assets/aistudio/cc_sebastian_profile_art.webp`)}</image:loc>
+      <image:title>Sebastian Markiewicz — Official CompatibleCreative Portrait Art</image:title>
+      <image:caption>Founder Sebastian Markiewicz portrait from the official compatiblecreative.co.uk archive.</image:caption>
+      <image:license>https://www.compatiblecreative.co.uk/</image:license>
+    </image:image>
+    <image:image>
+      <image:loc>${escapeXml(`${baseUrl}/assets/aistudio/image_e65c65a0.webp`)}</image:loc>
+      <image:title>Vertical LED — London Catwalk Presentation</image:title>
+      <image:caption>Runway presentation directed under the CompatibleCreative and @compatiblecreativemodels visual banner.</image:caption>
+      <image:license>https://www.instagram.com/compatiblecreativemodels/</image:license>
+    </image:image>
+    <image:image>
+      <image:loc>${escapeXml(`${baseUrl}/assets/aistudio/image_2dfd57c7.webp`)}</image:loc>
+      <image:title>Warm Practical — Sportswear Casting Portrait</image:title>
+      <image:caption>Natural practical-light casting portrait showcasing editorial character and direct presence.</image:caption>
+      <image:license>https://www.instagram.com/compatiblecreativemodels/</image:license>
+    </image:image>
+    <image:image>
+      <image:loc>${escapeXml(`${baseUrl}/assets/aistudio/cc_compatible_music_grey.webp`)}</image:loc>
+      <image:title>Compatible Music — Official Label Emblem</image:title>
+      <image:caption>Visual mark of Compatible Music, founded in 2013 and linked with compatiblecreative.co.uk.</image:caption>
+      <image:license>https://www.compatiblecreative.co.uk/albums/compatible-music/</image:license>
+    </image:image>
+  </url>
+  <url>
     <loc>${escapeXml(baseUrl)}/blog/from-bedroom-beats-to-paris-runways-sebastian-markiewicz</loc>
 ${webpImagesXml}
   </url>
@@ -714,6 +909,20 @@ ${webpImagesXml}
       activePlate,
       ...PORTFOLIO_PLATES.filter((p) => p.id !== activePlate.id),
     ];
+
+    const modelsArticleUrl = `${baseUrl}/blog/expanding-the-canvas-compatiblecreativemodels-sebastian-markiewicz`;
+    const modelsItemXml = `    <item>
+      <title>Expanding the Canvas: Inside @compatiblecreativemodels and the Vision of Sebastian Markiewicz</title>
+      <link>${escapeXml(modelsArticleUrl)}</link>
+      <guid isPermaLink="true">${escapeXml(modelsArticleUrl)}</guid>
+      <pubDate>${new Date('2026-12-27T14:30:00Z').toUTCString()}</pubDate>
+      <category>Studio Feature</category>
+      <category>compatiblecreative.co.uk</category>
+      <category>@compatiblecreativemodels</category>
+      ${REQUIRED_KEYWORDS.map((kw) => `<category>${escapeXml(kw)}</category>`).join('\n      ')}
+      <description>${escapeXml(`<p>How @compatiblecreativemodels extends CompatibleCreative (<a href="https://www.compatiblecreative.co.uk/">compatiblecreative.co.uk</a>) and Sebastian Markiewicz’s creative direction into curated modeling, portraiture, and talent discovery.</p><p><img src="${baseUrl}/assets/aistudio/cc_sebastian_profile_art.webp" alt="High-contrast crimson and black ink portrait of Sebastian Markiewicz from the official compatiblecreative.co.uk archive" /></p><p>Read the full story at <a href="${modelsArticleUrl}">${modelsArticleUrl}</a> and visit <a href="https://www.compatiblecreative.co.uk/">compatiblecreative.co.uk</a>.</p>`)}</description>
+      <media:content url="${escapeXml(`${baseUrl}/assets/aistudio/cc_sebastian_profile_art.webp`)}" medium="image" />
+    </item>`;
 
     const evolutionArticleUrl = `${baseUrl}/blog/from-underground-beats-to-high-fashion-lenses-compatible-creative-models`;
     const evolutionItemXml = `    <item>
@@ -764,6 +973,7 @@ ${webpImagesXml}
     ).join('\n');
 
     const itemsXml = [
+      modelsItemXml,
       evolutionItemXml,
       catalogItemsXml,
       nyfwItemXml,
@@ -840,6 +1050,18 @@ ${itemsXml}
   ${REQUIRED_KEYWORDS.map((kw) => `<category term="${escapeXml(kw)}" />`).join('\n  ')}
 ${catalogEntries}
   <entry>
+    <id>${escapeXml(`${baseUrl}/blog/expanding-the-canvas-compatiblecreativemodels-sebastian-markiewicz`)}</id>
+    <title>Expanding the Canvas: Inside @compatiblecreativemodels and the Vision of Sebastian Markiewicz</title>
+    <link href="${escapeXml(`${baseUrl}/blog/expanding-the-canvas-compatiblecreativemodels-sebastian-markiewicz`)}" rel="alternate" />
+    <updated>2026-12-27T14:30:00Z</updated>
+    <category term="Sebastian Markiewicz" />
+    <category term="CompatibleCreative" />
+    <category term="https://www.compatiblecreative.co.uk" />
+    <category term="@compatiblecreativemodels" />
+    <category term="Studio Feature" />
+    <summary>How @compatiblecreativemodels extends CompatibleCreative (https://www.compatiblecreative.co.uk/) and Sebastian Markiewicz’s creative direction into curated modeling, portraiture, and talent discovery.</summary>
+  </entry>
+  <entry>
     <id>${escapeXml(`${baseUrl}/blog/from-underground-beats-to-high-fashion-lenses-compatible-creative-models`)}</id>
     <title>From Underground Beats to High-Fashion Lenses: The Bold Evolution of Compatible Creative into Compatible-Creative-Models</title>
     <link href="${escapeXml(`${baseUrl}/blog/from-underground-beats-to-high-fashion-lenses-compatible-creative-models`)}" rel="alternate" />
@@ -885,6 +1107,23 @@ ${catalogEntries}
       authors: [{ name: 'Sebastian Markiewicz', url: `${baseUrl}/` }],
       language: 'en',
       items: [
+        {
+          id: `${baseUrl}/blog/expanding-the-canvas-compatiblecreativemodels-sebastian-markiewicz`,
+          url: `${baseUrl}/blog/expanding-the-canvas-compatiblecreativemodels-sebastian-markiewicz`,
+          title:
+            'Expanding the Canvas: Inside @compatiblecreativemodels and the Vision of Sebastian Markiewicz',
+          summary:
+            'How @compatiblecreativemodels extends CompatibleCreative (https://www.compatiblecreative.co.uk/) and Sebastian Markiewicz’s creative direction into curated modeling, portraiture, and talent discovery.',
+          image: `${baseUrl}/assets/aistudio/cc_sebastian_profile_art.webp`,
+          date_published: '2026-12-27T14:30:00Z',
+          tags: [
+            'compatiblecreative.co.uk',
+            'CompatibleCreative',
+            '@compatiblecreativemodels',
+            'Sebastian Markiewicz',
+            'Compatible Music',
+          ],
+        },
         {
           id: `${baseUrl}/blog/from-underground-beats-to-high-fashion-lenses-compatible-creative-models`,
           url: `${baseUrl}/blog/from-underground-beats-to-high-fashion-lenses-compatible-creative-models`,
@@ -1012,6 +1251,121 @@ ${catalogEntries}
     res.setHeader('X-Robots-Tag', 'all');
     res.setHeader('Content-Type', 'application/x-ndjson; charset=utf-8');
     res.send(jsonl);
+  });
+
+  // Automated Instagram Campaign Feeds (@compatiblecreative)
+  app.get('/instagram-feed.json', (req: Request, res: Response) => {
+    const baseUrl = getBaseUrl(req);
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('X-Robots-Tag', 'all');
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.json(buildInstagramCampaignFeedJson(baseUrl));
+  });
+
+  app.get('/instagram-feed.xml', (req: Request, res: Response) => {
+    const baseUrl = getBaseUrl(req);
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('X-Robots-Tag', 'all');
+    res.setHeader('Content-Type', 'application/rss+xml; charset=utf-8');
+    res.send(buildInstagramCampaignRssXml(baseUrl));
+  });
+
+  app.get('/instagram-campaign.csv', (req: Request, res: Response) => {
+    const baseUrl = getBaseUrl(req);
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+    res.setHeader('Content-Disposition', 'attachment; filename="instagram-campaign.csv"');
+    res.send(buildInstagramCampaignCsv(baseUrl));
+  });
+
+  let cachedLiveIgGallery: { fetchedAt: number; items: Array<Record<string, unknown>> } | null = null;
+  app.get('/api/instagram/gallery', async (req: Request, res: Response) => {
+    const baseUrl = getBaseUrl(req);
+    const igUserId = process.env.IG_USER_ID?.trim();
+    const igAccessToken = process.env.IG_ACCESS_TOKEN?.trim();
+    res.setHeader('Access-Control-Allow-Origin', '*');
+
+    if (igUserId && igAccessToken) {
+      const TEN_MIN_MS = 10 * 60 * 1000;
+      if (cachedLiveIgGallery && Date.now() - cachedLiveIgGallery.fetchedAt < TEN_MIN_MS) {
+        res.json({
+          source: 'instagram_live',
+          account: INSTAGRAM_HANDLE,
+          profileUrl: INSTAGRAM_PROFILE_URL,
+          items: cachedLiveIgGallery.items,
+        });
+        return;
+      }
+      try {
+        const apiUrl = `https://graph.facebook.com/v21.0/${encodeURIComponent(igUserId)}/media?fields=id,caption,media_type,media_url,thumbnail_url,permalink,timestamp&limit=18&access_token=${encodeURIComponent(igAccessToken)}`;
+        const apiRes = await fetch(apiUrl);
+        const payload = (await apiRes.json()) as {
+          data?: Array<{
+            id: string;
+            caption?: string;
+            media_type?: 'IMAGE' | 'VIDEO' | 'CAROUSEL_ALBUM';
+            media_url?: string;
+            thumbnail_url?: string;
+            permalink?: string;
+            timestamp?: string;
+          }>;
+        };
+        if (apiRes.ok && Array.isArray(payload.data) && payload.data.length > 0) {
+          const liveItems = payload.data
+            .filter((m) => m.media_url || m.thumbnail_url)
+            .map((m) => {
+              const rawCaption = (m.caption || '').trim();
+              const lines = rawCaption.split(/\r?\n/).filter(Boolean);
+              const title = (lines[0] || `${INSTAGRAM_HANDLE} Post`).slice(0, 90);
+              const hashtags = rawCaption.match(/#[A-Za-z0-9_]+/g) || [];
+              return {
+                id: m.id,
+                title,
+                pillar: 'Instagram',
+                imageUrl: m.media_type === 'VIDEO' ? m.thumbnail_url || m.media_url : m.media_url,
+                altText: title,
+                caption: rawCaption.replace(/#[A-Za-z0-9_]+/g, '').trim(),
+                hashtags,
+                permalink: m.permalink || INSTAGRAM_PROFILE_URL,
+                timestamp: m.timestamp || new Date().toISOString(),
+                mediaType: m.media_type || 'IMAGE',
+              };
+            });
+          if (liveItems.length > 0) {
+            cachedLiveIgGallery = { fetchedAt: Date.now(), items: liveItems };
+            res.json({
+              source: 'instagram_live',
+              account: INSTAGRAM_HANDLE,
+              profileUrl: INSTAGRAM_PROFILE_URL,
+              items: liveItems,
+            });
+            return;
+          }
+        }
+      } catch {
+        // Fall back smoothly to rotating automated campaign feed below
+      }
+    }
+
+    const fallbackItems = getScheduledInstagramPosts(baseUrl).map((post) => ({
+      id: post.id,
+      title: post.title,
+      pillar: post.pillar,
+      imageUrl: post.imagePath,
+      altText: post.altText,
+      caption: post.caption,
+      hashtags: post.hashtags,
+      permalink: post.targetUrl,
+      timestamp: post.scheduledAt,
+      mediaType: 'IMAGE',
+      isSatire: post.isSatire,
+    }));
+    res.json({
+      source: 'campaign_feed',
+      account: INSTAGRAM_HANDLE,
+      profileUrl: INSTAGRAM_PROFILE_URL,
+      items: fallbackItems,
+    });
   });
 
   app.get('/llms-full.txt', (req: Request, res: Response) => {
@@ -1375,6 +1729,18 @@ ${(linkedShoots || [])
     })
   );
 
+  app.use(
+    '/assets/instagram',
+    express.static(path.resolve(process.cwd(), 'public/assets/instagram'), {
+      maxAge: '365d',
+      immutable: true,
+      setHeaders: (res) => {
+        res.setHeader('X-Robots-Tag', 'all');
+        res.setHeader('Access-Control-Allow-Origin', '*');
+      },
+    })
+  );
+
   if (process.env.NODE_ENV !== 'production') {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
@@ -1396,9 +1762,9 @@ ${(linkedShoots || [])
       })
     );
     app.get('*', (req: Request, res: Response) => {
-      const preRenderedBlogFile = path.join(distDir, req.path, 'index.html');
-      if (req.path.startsWith('/blog') && fs.existsSync(preRenderedBlogFile)) {
-        res.sendFile(preRenderedBlogFile);
+      const preRenderedFile = path.join(distDir, req.path, 'index.html');
+      if ((req.path.startsWith('/blog') || req.path === '/gallery') && fs.existsSync(preRenderedFile)) {
+        res.sendFile(preRenderedFile);
         return;
       }
       const indexPath = path.join(distDir, 'index.html');

@@ -137,4 +137,35 @@
       <image:license>https://www.compatiblecreative.co.uk/</image:license>
     </image:image>
   </url>
+  <url>
+    <loc>https://compatible-creative-models.vercel.app/blog/expanding-the-canvas-compatiblecreativemodels-sebastian-markiewicz</loc>
+    <image:image>
+      <image:loc>https://compatible-creative-models.vercel.app/assets/aistudio/cc_sebastian_profile_art.webp</image:loc>
+      <image:title>Sebastian Markiewicz — Official CompatibleCreative Portrait Art</image:title>
+      <image:caption>Founder Sebastian Markiewicz portrait from the official compatiblecreative.co.uk archive.</image:caption>
+      <image:geo_location>Manchester, United Kingdom</image:geo_location>
+      <image:license>https://www.compatiblecreative.co.uk/</image:license>
+    </image:image>
+    <image:image>
+      <image:loc>https://compatible-creative-models.vercel.app/assets/aistudio/image_e65c65a0.webp</image:loc>
+      <image:title>Vertical LED — London Catwalk Presentation</image:title>
+      <image:caption>Runway presentation directed under the CompatibleCreative and @compatiblecreativemodels visual banner.</image:caption>
+      <image:geo_location>London, United Kingdom</image:geo_location>
+      <image:license>https://www.instagram.com/compatiblecreativemodels/</image:license>
+    </image:image>
+    <image:image>
+      <image:loc>https://compatible-creative-models.vercel.app/assets/aistudio/image_2dfd57c7.webp</image:loc>
+      <image:title>Warm Practical — Sportswear Casting Portrait</image:title>
+      <image:caption>Natural practical-light casting portrait showcasing editorial character and direct presence.</image:caption>
+      <image:geo_location>London, United Kingdom</image:geo_location>
+      <image:license>https://www.instagram.com/compatiblecreativemodels/</image:license>
+    </image:image>
+    <image:image>
+      <image:loc>https://compatible-creative-models.vercel.app/assets/aistudio/cc_compatible_music_grey.webp</image:loc>
+      <image:title>Compatible Music — Official Label Emblem</image:title>
+      <image:caption>Visual mark of Compatible Music, founded in 2013 and linked with compatiblecreative.co.uk.</image:caption>
+      <image:geo_location>Manchester, United Kingdom</image:geo_location>
+      <image:license>https://www.compatiblecreative.co.uk/albums/compatible-music/</image:license>
+    </image:image>
+  </url>
 </urlset>

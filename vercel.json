@@ -4,7 +4,7 @@
     { "source": "/feed", "destination": "/feed.xml" },
     { "source": "/rss", "destination": "/rss.xml" },
     {
-      "source": "/blog/:slug((?!from-underground-beats-to-high-fashion-lenses-compatible-creative-models$|tinsel-tulle-and-tachycardia-sebastian-markiewicz-nyfw-festive-lingerie-debut$|from-bedroom-beats-to-paris-runways-sebastian-markiewicz$|compatible-creative-sebastian-markiewicz-catwalk-runway-notes$|compatible-music-sebastian-markiewicz-sound-and-runway$|high-key-studio-streetwear-casting-notes-sebastian-markiewicz$)[^/]+)",
+      "source": "/blog/:slug((?!expanding-the-canvas-compatiblecreativemodels-sebastian-markiewicz$|from-underground-beats-to-high-fashion-lenses-compatible-creative-models$|tinsel-tulle-and-tachycardia-sebastian-markiewicz-nyfw-festive-lingerie-debut$|from-bedroom-beats-to-paris-runways-sebastian-markiewicz$|compatible-creative-sebastian-markiewicz-catwalk-runway-notes$|compatible-music-sebastian-markiewicz-sound-and-runway$|high-key-studio-streetwear-casting-notes-sebastian-markiewicz$)[^/]+)",
       "destination": "/index.html"
     }
   ],
@@ -12,6 +12,10 @@
     {
       "path": "/api/cron/daily-index",
       "schedule": "0 8 * * *"
+    },
+    {
+      "path": "/api/cron/instagram-post",
+      "schedule": "0 11 * * *"
     }
   ],
   "headers": [
@@ -38,7 +42,7 @@
       ]
     },
     {
-      "source": "/(feed|rss)(\\.xml)?",
+      "source": "/(feed|rss|instagram-feed)(\\.xml)?",
       "headers": [
         { "key": "Content-Type", "value": "application/rss+xml; charset=utf-8" },
         { "key": "Access-Control-Allow-Origin", "value": "*" }
@@ -67,10 +71,17 @@
       ]
     },
     {
-      "source": "/(ai-feed|ann-index)\\.json",
+      "source": "/(ai-feed|ann-index|instagram-feed)\\.json",
       "headers": [
         { "key": "Content-Type", "value": "application/json; charset=utf-8" },
         { "key": "X-Robots-Tag", "value": "all" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" }
+      ]
+    },
+    {
+      "source": "/instagram-campaign\\.csv",
+      "headers": [
+        { "key": "Content-Type", "value": "text/csv; charset=utf-8" },
         { "key": "Access-Control-Allow-Origin", "value": "*" }
       ]
     },

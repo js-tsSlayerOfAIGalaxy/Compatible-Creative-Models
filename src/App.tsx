@@ -14,6 +14,7 @@ import { CompCardSection } from './components/CompCardSection';
 import { EditorialJournal } from './components/EditorialJournal';
 import { Header, type ActiveView } from './components/Header';
 import { HeroSection } from './components/HeroSection';
+import { InstagramGalleryPage } from './components/InstagramGalleryPage';
 import { LookbookGallery } from './components/LookbookGallery';
 import { OtherWorkSection } from './components/OtherWorkSection';
 import { SeoStudio } from './components/SeoStudio';
@@ -52,6 +53,9 @@ function parseLocationRoute(): { view: ActiveView; blogSlug: string | null } {
 
   if (hash === '#studio') {
     return { view: 'studio', blogSlug: null };
+  }
+  if (pathname === '/gallery' || hash === '#gallery') {
+    return { view: 'gallery', blogSlug: null };
   }
   if (pathname === '/blog') {
     return { view: 'blog', blogSlug: null };
@@ -131,7 +135,8 @@ export default function App() {
         ? articles.find((a) => a.slug === selectedBlogSlug) ?? null
         : null;
     const isBlogIndex = activeView === 'blog' && !selectedBlogSlug;
-    syncDocumentSeo(profile, shoots, articles, activeArticle, isBlogIndex);
+    const isGalleryPage = activeView === 'gallery';
+    syncDocumentSeo(profile, shoots, articles, activeArticle, isBlogIndex, isGalleryPage);
   }, [profile, shoots, articles, activeView, selectedBlogSlug]);
 
   // Silent background SEO feed & discovery sync on the index page (throttled every 24h)
@@ -180,7 +185,9 @@ export default function App() {
   }, []);
 
   const handleNavigate = (view: ActiveView) => {
-    if (view === 'blog') {
+    if (view === 'gallery') {
+      navigateToPath('/gallery', 'gallery', null);
+    } else if (view === 'blog') {
       navigateToPath('/blog', 'blog', null);
     } else if (view === 'compcard') {
       navigateToPath('/#comp-card', 'compcard', null);
@@ -244,6 +251,8 @@ export default function App() {
             <AboutFaqSection faqs={COMPATIBLE_CREATIVE_FAQ} />
           </>
         )}
+
+        {activeView === 'gallery' && <InstagramGalleryPage />}
 
         {activeView === 'blog' && (
           <EditorialJournal
@@ -337,6 +346,16 @@ export default function App() {
               className="hover:text-zinc-200 transition-colors"
             >
               Portfolio
+            </a>
+            <a
+              href="/gallery"
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavigate('gallery');
+              }}
+              className="hover:text-zinc-200 transition-colors"
+            >
+              Gallery
             </a>
             <a
               href="/blog"
@@ -493,6 +512,15 @@ export default function App() {
               className="hover:text-zinc-200 transition-colors"
             >
               knowledge-triples.jsonl
+            </a>
+            <a
+              href="/instagram-feed.xml"
+              target="_blank"
+              rel="noreferrer"
+              title="CompatibleCreative (@compatiblecreative) Instagram Campaign RSS Feed"
+              className="hover:text-zinc-200 transition-colors"
+            >
+              instagram-feed.xml
             </a>
             <button
               type="button"

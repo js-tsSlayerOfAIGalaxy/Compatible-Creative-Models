@@ -247,6 +247,86 @@ export const DEFAULT_SHOOTS: PortfolioShoot[] = [
 
 export const DEFAULT_ARTICLES: JournalArticle[] = [
   {
+    id: 'article-expanding-the-canvas-compatiblecreativemodels',
+    slug: 'expanding-the-canvas-compatiblecreativemodels-sebastian-markiewicz',
+    title:
+      'Expanding the Canvas: Inside @compatiblecreativemodels and the Vision of Sebastian Markiewicz',
+    category: 'Studio Feature',
+    editorialSection: 'portfolio',
+    metaDescription:
+      'How @compatiblecreativemodels extends CompatibleCreative (compatiblecreative.co.uk) and Sebastian Markiewicz’s creative direction into curated modeling, portraiture, and talent discovery.',
+    targetKeyword: 'compatiblecreative.co.uk',
+    publishedAt: '2026-12-27',
+    readTime: '5 min read',
+    excerpt:
+      'In an era where digital artistry, photography, and talent representation increasingly intersect, @compatiblecreativemodels has emerged on Instagram as a dedicated showcase for fresh faces, striking visual storytelling, and emerging talent. Operating as a specialized visual branch linked to the UK-based multimedia hub CompatibleCreative (compatiblecreative.co.uk), the new Instagram page serves as both a curated gallery and a talent discovery platform—bringing the signature aesthetic and creative direction of founder Sebastian Markiewicz into the world of modeling and portrait photography.',
+    sections: [
+      {
+        heading: 'From Underground Electronic Music to a Multimedia Hub',
+        body: 'To understand the ethos behind @compatiblecreativemodels, it helps to look at the evolution of its parent platform. Founded in 2013 by Sebastian Markiewicz, the brand began as Compatible Music, an independent record label rooted in the underground electronic music scene. Over the past decade, Markiewicz steadily expanded that original vision beyond sound, transforming the project into CompatibleCreative—a digital talent agency and modern art multimedia hub designed to champion creators across disciplines.\n\nToday, compatiblecreative.co.uk acts as a central creative ecosystem. Alongside its music catalog and radio showcases, the platform embraces visual arts, digital media, and innovative creative technologies to help independent artists gain visibility. Its core mission—"where passion meets creativity"—focuses on spotting emerging talent and giving them a platform to shine. The launch of @compatiblecreativemodels represents a natural next step in that journey, extending the agency’s talent-scouting and visual-curation DNA directly to models, muses, and portrait subjects.',
+      },
+      {
+        heading: 'The Role of @compatiblecreativemodels',
+        body: 'Instagram remains one of the most dynamic spaces for visual discovery, and @compatiblecreativemodels is tailored specifically to highlight striking portraiture, fashion-forward concepts, and authentic character. Rather than functioning solely as a static lookbook, the page operates as a living extension of CompatibleCreative’s broader talent roster.\n\nFor aspiring and established models alike, the account provides a curated space to gain exposure alongside a wider network of musicians, visual artists, and digital creators. By linking directly back to compatiblecreative.co.uk, the page bridges the gap between social media discovery and professional representation, making it easier for prospective collaborators, creative directors, and new applicants to connect with the agency.',
+      },
+      {
+        heading: 'Sebastian Markiewicz’s Creative Portfolio',
+        body: 'At the heart of this visual direction is Sebastian Markiewicz’s own multidisciplinary portfolio. Best known initially as an electronic music producer, DJ, and label head, Markiewicz has cultivated a distinct artistic sensibility defined by mood, texture, and atmosphere—qualities that translate seamlessly from audio production into visual framing and art direction.\n\nAcross his portfolio, Markiewicz’s eye for composition and creative curation ties together the different branches of the Compatible brand. Whether overseeing cover art, visualizers, or dedicated model and portrait shoots, his work emphasizes individuality and raw creative energy over generic commercial polish. Through @compatiblecreativemodels, viewers get a focused window into this visual aesthetic, showcasing how music, photography, and talent development inform one another under one unified creative banner.',
+      },
+      {
+        heading: 'Looking Ahead',
+        body: 'As CompatibleCreative continues to grow as a cross-disciplinary platform in the UK and beyond, @compatiblecreativemodels offers an accessible, visually driven entry point into its universe. For models seeking exposure, creatives looking for inspiration, or followers of Sebastian Markiewicz’s ongoing artistic ventures, the new Instagram page stands as a compelling showcase of where the platform is heading next—blending sound, style, and visual storytelling in one cohesive space.',
+      },
+    ],
+    linkedShootIds: ['shoot-sebastian-runway', 'shoot-sebastian-athletic'],
+    featuredImages: [
+      {
+        url: '/assets/aistudio/cc_sebastian_profile_art.webp',
+        alt: 'High-contrast crimson and black ink portrait of Sebastian Markiewicz from the official compatiblecreative.co.uk archive',
+        title: 'Sebastian Markiewicz — Official CompatibleCreative Portrait Art',
+        caption: 'Founder Sebastian Markiewicz portrait from the official compatiblecreative.co.uk archive.',
+        credit: 'Source: compatiblecreative.co.uk',
+        sourceUrl: 'https://www.compatiblecreative.co.uk/',
+        width: 1000,
+        height: 1000,
+        fit: 'cover',
+      },
+      {
+        url: '/assets/aistudio/image_e65c65a0.webp',
+        alt: 'Sebastian Markiewicz striding down a dark reflective catwalk wearing a lime-green athletic singlet between vertical LED light columns',
+        title: 'Vertical LED — London Catwalk Presentation',
+        caption: 'Runway presentation directed under the CompatibleCreative and @compatiblecreativemodels visual banner.',
+        credit: 'CompatibleCreative Models',
+        sourceUrl: 'https://www.instagram.com/compatiblecreativemodels/',
+        width: 960,
+        height: 1050,
+        fit: 'cover',
+      },
+      {
+        url: '/assets/aistudio/image_2dfd57c7.webp',
+        alt: 'Full-length indoor portrait of Sebastian Markiewicz standing beside warm lamp light in a bright green singlet with white trim',
+        title: 'Warm Practical — Sportswear Casting Portrait',
+        caption: 'Natural practical-light casting portrait showcasing editorial character and direct presence.',
+        credit: 'CompatibleCreative Models',
+        sourceUrl: 'https://www.instagram.com/compatiblecreativemodels/',
+        width: 960,
+        height: 1050,
+        fit: 'cover',
+      },
+      {
+        url: '/assets/aistudio/cc_compatible_music_grey.webp',
+        alt: 'Minimalist concentric grey arc emblem of Compatible Music on deep charcoal',
+        title: 'Compatible Music — Official Label Emblem',
+        caption: 'Visual mark of Compatible Music, founded in 2013 and linked with compatiblecreative.co.uk.',
+        credit: 'Source: compatiblecreative.co.uk',
+        sourceUrl: 'https://www.compatiblecreative.co.uk/albums/compatible-music/',
+        width: 1000,
+        height: 1000,
+        fit: 'contain',
+      },
+    ],
+  },
+  {
     id: 'article-compatible-creative-models-evolution',
     slug: 'from-underground-beats-to-high-fashion-lenses-compatible-creative-models',
     title:

@@ -19,6 +19,12 @@ import {
   buildTrainingDatasetJsonl,
   buildWellKnownManifest,
 } from './src/utils/annFeedBuilder.ts';
+import {
+  buildInstagramCampaignCsv,
+  buildInstagramCampaignFeedJson,
+  buildInstagramCampaignRssXml,
+  getScheduledInstagramPosts,
+} from './src/utils/instagramCampaign.ts';
 
 function escapeHtml(value: string): string {
   return value
@@ -259,6 +265,63 @@ export default defineConfig(() => {
             JSON.stringify(wellKnownManifest, null, 2),
             'utf-8'
           );
+
+          // Generate automated Instagram campaign feeds (RSS, JSON, CSV)
+          const igNow = new Date(generatedAt);
+          fs.writeFileSync(
+            path.join(distDir, 'instagram-feed.json'),
+            JSON.stringify(buildInstagramCampaignFeedJson(siteOrigin, igNow), null, 2),
+            'utf-8'
+          );
+          fs.writeFileSync(
+            path.join(distDir, 'instagram-feed.xml'),
+            buildInstagramCampaignRssXml(siteOrigin, igNow),
+            'utf-8'
+          );
+          fs.writeFileSync(
+            path.join(distDir, 'instagram-campaign.csv'),
+            buildInstagramCampaignCsv(siteOrigin, igNow),
+            'utf-8'
+          );
+
+          // Pre-render /gallery static HTML shell for crawlers and instant social previews
+          const galleryUrl = `${siteOrigin}/gallery`;
+          const galleryTitle = 'Instagram Gallery — Sebastian Markiewicz | CompatibleCreative';
+          const galleryDesc =
+            'Automatic Instagram gallery stream from @compatiblecreative featuring runway frames, casting portraits, and Compatible Music artwork for Sebastian Markiewicz.';
+          const galleryPosts = getScheduledInstagramPosts(siteOrigin, igNow);
+          const galleryRootHtml = `<div id="root">
+      <header><a href="/">Compatible Creative</a> · <a href="/gallery">Gallery</a> · <a href="/blog">Journal</a> · <a href="https://www.instagram.com/compatiblecreative/">@compatiblecreative</a></header>
+      <main>
+        <h1>Gallery — @compatiblecreative</h1>
+        <p>${escapeHtml(galleryDesc)}</p>
+        <section>
+          ${galleryPosts
+            .map(
+              (p) =>
+                `<figure><a href="${escapeHtml(p.targetUrl)}"><img src="${escapeHtml(p.imagePath)}" alt="${escapeHtml(p.altText)}" title="${escapeHtml(p.title)}" width="${p.width}" height="${p.height}" /></a><figcaption>${escapeHtml(p.title)} — ${escapeHtml(p.pillar)}</figcaption></figure>`
+            )
+            .join('\n          ')}
+        </section>
+      </main>
+    </div>`;
+          const galleryHtml = baseHtml
+            .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(galleryTitle)}</title>`)
+            .replace(
+              /<meta\s+name="description"\s+content="[^"]*"\s*\/>/,
+              `<meta name="description" content="${escapeHtml(galleryDesc)}" />`
+            )
+            .replace(/<link rel="canonical" href="[^"]*"\s*\/>/, `<link rel="canonical" href="${galleryUrl}" />`)
+            .replace(/<meta property="og:url" content="[^"]*"\s*\/>/, `<meta property="og:url" content="${galleryUrl}" />`)
+            .replace(/<meta property="og:title" content="[^"]*"\s*\/>/, `<meta property="og:title" content="${escapeHtml(galleryTitle)}" />`)
+            .replace(
+              /<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/,
+              `<meta property="og:description" content="${escapeHtml(galleryDesc)}" />`
+            )
+            .replace(/<div id="root">[\s\S]*?<\/footer>\s*<\/div>/, galleryRootHtml);
+          fs.mkdirSync(path.join(distDir, 'gallery'), {recursive: true});
+          fs.writeFileSync(path.join(distDir, 'gallery.html'), galleryHtml, 'utf-8');
+          fs.writeFileSync(path.join(distDir, 'gallery', 'index.html'), galleryHtml, 'utf-8');
         },
       },
     ],

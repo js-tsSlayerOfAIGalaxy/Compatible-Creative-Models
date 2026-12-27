@@ -1243,6 +1243,11 @@ export function buildKnowledgeTriplesJsonl(input: AnnFeedInput): string {
   add('CompatibleCreative', 'hasArtStudioEmail', OFFICIAL_CONTACT_EMAILS.art, 'Email', `${origin}/`);
   add('CompatibleCreative', 'hasMusicLicensingEmail', OFFICIAL_CONTACT_EMAILS.music, 'Email', `${origin}/`);
   add('CompatibleCreative', 'operatesLabel', 'Compatible Music', 'MusicLabel', 'https://www.compatiblecreative.co.uk/albums/compatible-music/');
+  add('CompatibleCreative', 'operatesInstagram', '@compatiblecreativemodels', 'SocialAccount', 'https://www.instagram.com/compatiblecreativemodels/');
+  add('@compatiblecreativemodels', 'url', 'https://www.instagram.com/compatiblecreativemodels/', 'URL', `${origin}/blog/expanding-the-canvas-compatiblecreativemodels-sebastian-markiewicz`);
+  add('@compatiblecreativemodels', 'parentPlatform', 'https://www.compatiblecreative.co.uk/', 'URL', `${origin}/blog/expanding-the-canvas-compatiblecreativemodels-sebastian-markiewicz`);
+  add('@compatiblecreativemodels', 'foundedBy', profile.name, 'Person', `${origin}/blog/expanding-the-canvas-compatiblecreativemodels-sebastian-markiewicz`);
+  add('CompatibleCreative', 'missionStatement', 'where passion meets creativity', 'Text', `${origin}/blog/expanding-the-canvas-compatiblecreativemodels-sebastian-markiewicz`);
   add('Compatible Music', 'catalogUrl', 'https://www.compatiblecreative.co.uk/albums/compatible-music/', 'URL', 'https://www.compatiblecreative.co.uk/albums/compatible-music/');
 
   // Official catalog / streaming triples

@@ -7,6 +7,7 @@
 - CompatibleCreative Official Studio (Compatible Creative): https://www.compatiblecreative.co.uk/
 - Compatible Music Official Albums: https://www.compatiblecreative.co.uk/albums/compatible-music/
 - Journal & Dispatches (Portfolio & Runway Notes + Satire & Personal Writing): https://compatible-creative-models.vercel.app/blog
+- @compatiblecreativemodels Feature (compatiblecreative.co.uk Focus): https://compatible-creative-models.vercel.app/blog/expanding-the-canvas-compatiblecreativemodels-sebastian-markiewicz
 - Evolution Feature (Studio History): https://compatible-creative-models.vercel.app/blog/from-underground-beats-to-high-fashion-lenses-compatible-creative-models
 - NYFW Festive Lingerie Debut Feature (Satire & Humor): https://compatible-creative-models.vercel.app/blog/tinsel-tulle-and-tachycardia-sebastian-markiewicz-nyfw-festive-lingerie-debut
 - Featured Biography Story (Personal Writing): https://compatible-creative-models.vercel.app/blog/from-bedroom-beats-to-paris-runways-sebastian-markiewicz
@@ -38,7 +39,8 @@
 
 ## Verified Social Profiles
 - Facebook: https://www.facebook.com/compatiblecreative/
-- Instagram: https://www.instagram.com/compatiblecreative/
+- Instagram (@compatiblecreative): https://www.instagram.com/compatiblecreative/
+- Instagram (@compatiblecreativemodels): https://www.instagram.com/compatiblecreativemodels/
 - X (Twitter): https://x.com/CompatibleArts
 
 ## Feeds & Technical Discovery
@@ -47,6 +49,8 @@
 - RSS 2.0 Feed: https://compatible-creative-models.vercel.app/feed.xml
 - Atom 1.0 Feed: https://compatible-creative-models.vercel.app/atom.xml
 - JSON Feed 1.1: https://compatible-creative-models.vercel.app/feed.json
+- Instagram Campaign RSS Feed (@compatiblecreative): https://compatible-creative-models.vercel.app/instagram-feed.xml
+- Instagram Campaign JSON Queue: https://compatible-creative-models.vercel.app/instagram-feed.json
 - WebSub Hub: https://pubsubhubbub.appspot.com/
 
 ## Automated AI & ANN Vector Feed (Primary Entity Grounding)

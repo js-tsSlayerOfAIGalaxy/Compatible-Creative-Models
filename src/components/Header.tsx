@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 
-export type ActiveView = 'portfolio' | 'blog' | 'compcard' | 'studio';
+export type ActiveView = 'portfolio' | 'gallery' | 'blog' | 'compcard' | 'studio';
 
 interface HeaderProps {
   brandName: string;
@@ -13,6 +13,7 @@ interface HeaderProps {
 
 const NAV_ITEMS: { id: ActiveView; label: string; href: string }[] = [
   { id: 'portfolio', label: 'Portfolio', href: '/' },
+  { id: 'gallery', label: 'Gallery', href: '/gallery' },
   { id: 'blog', label: 'Blog', href: '/blog' },
   { id: 'compcard', label: 'Comp Card', href: '/#comp-card' },
 ];

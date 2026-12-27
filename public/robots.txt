@@ -12,6 +12,9 @@ Allow: /.well-known/ai-feed.json
 Allow: /feed.xml
 Allow: /atom.xml
 Allow: /feed.json
+Allow: /instagram-feed.xml
+Allow: /instagram-feed.json
+Allow: /instagram-campaign.csv
 
 User-agent: Googlebot
 Allow: /
