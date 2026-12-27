@@ -3,7 +3,20 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
-import {DEFAULT_ARTICLES, DEFAULT_SHOOTS} from './src/data/defaultPortfolio.ts';
+import {
+  COMPATIBLE_CREATIVE_FAQ,
+  DEFAULT_ARTICLES,
+  DEFAULT_PROFILE,
+  DEFAULT_SHOOTS,
+  OTHER_WORK_LINKS,
+} from './src/data/defaultPortfolio.ts';
+import {
+  buildAiFeedDocument,
+  buildAiFeedJsonl,
+  buildAnnIndex,
+  buildLlmsFullMarkdown,
+  buildWellKnownManifest,
+} from './src/utils/annFeedBuilder.ts';
 
 function escapeHtml(value: string): string {
   return value
@@ -210,6 +223,36 @@ export default defineConfig(() => {
             fs.writeFileSync(path.join(distDir, 'blog', `${article.slug}.html`), routeHtml, 'utf-8');
             fs.writeFileSync(path.join(slugDir, 'index.html'), routeHtml, 'utf-8');
           }
+
+          // Generate automated AI & ANN (HNSW vector graph) feeds from live portfolio data
+          const generatedAt = new Date().toISOString();
+          const feedInput = {
+            origin: siteOrigin,
+            profile: DEFAULT_PROFILE,
+            shoots: DEFAULT_SHOOTS,
+            articles: DEFAULT_ARTICLES,
+            catalogLinks: OTHER_WORK_LINKS,
+            faqs: COMPATIBLE_CREATIVE_FAQ,
+            generatedAt,
+          };
+          const annIndex = buildAnnIndex(feedInput);
+          const aiFeed = buildAiFeedDocument(feedInput);
+          const aiFeedJsonl = buildAiFeedJsonl(feedInput);
+          const llmsFull = buildLlmsFullMarkdown(feedInput);
+          const wellKnownManifest = buildWellKnownManifest(siteOrigin, generatedAt, annIndex.stats);
+
+          fs.writeFileSync(path.join(distDir, 'ann-index.json'), JSON.stringify(annIndex), 'utf-8');
+          fs.writeFileSync(path.join(distDir, 'ai-feed.json'), JSON.stringify(aiFeed, null, 2), 'utf-8');
+          fs.writeFileSync(path.join(distDir, 'ai-feed.jsonl'), aiFeedJsonl, 'utf-8');
+          fs.writeFileSync(path.join(distDir, 'llms-full.txt'), llmsFull, 'utf-8');
+
+          const wellKnownDir = path.join(distDir, '.well-known');
+          fs.mkdirSync(wellKnownDir, {recursive: true});
+          fs.writeFileSync(
+            path.join(wellKnownDir, 'ai-feed.json'),
+            JSON.stringify(wellKnownManifest, null, 2),
+            'utf-8'
+          );
         },
       },
     ],

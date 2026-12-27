@@ -404,6 +404,20 @@ export default function App() {
               Spotify
             </a>
             <a
+              href="mailto:art@compatiblecreative.co.uk"
+              title="CompatibleCreative Art & Studio Inquiries"
+              className="hover:text-zinc-200 transition-colors"
+            >
+              art@compatiblecreative.co.uk
+            </a>
+            <a
+              href="mailto:music@compatiblecreative.co.uk"
+              title="CompatibleCreative Music & Licensing Inquiries"
+              className="hover:text-zinc-200 transition-colors"
+            >
+              music@compatiblecreative.co.uk
+            </a>
+            <a
               href="/sitemap.xml"
               target="_blank"
               rel="noreferrer"
@@ -434,6 +448,33 @@ export default function App() {
               className="hover:text-zinc-200 transition-colors"
             >
               feed.json
+            </a>
+            <a
+              href="/ai-feed.json"
+              target="_blank"
+              rel="noreferrer"
+              title="Structured AI Knowledge Feed — CompatibleCreative & Sebastian Markiewicz"
+              className="hover:text-zinc-200 transition-colors"
+            >
+              ai-feed.json
+            </a>
+            <a
+              href="/ann-index.json"
+              target="_blank"
+              rel="noreferrer"
+              title="HNSW ANN Vector Graph Index"
+              className="hover:text-zinc-200 transition-colors"
+            >
+              ann-index.json
+            </a>
+            <a
+              href="/llms-full.txt"
+              target="_blank"
+              rel="noreferrer"
+              title="Complete LLM Knowledge Base"
+              className="hover:text-zinc-200 transition-colors"
+            >
+              llms-full.txt
             </a>
             <button
               type="button"

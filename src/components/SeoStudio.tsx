@@ -23,9 +23,10 @@ import type {
   ShootCategory,
 } from '../types';
 import { buildJsonLdPayload, generateSitemapXml } from '../utils/seoSync';
+import { AnnFeedPanel } from './AnnFeedPanel';
 import { ResilientImage } from './ResilientImage';
 
-export type StudioTab = 'audit' | 'shoots' | 'outreach' | 'editorial';
+export type StudioTab = 'audit' | 'shoots' | 'outreach' | 'editorial' | 'ann';
 
 interface SeoStudioProps {
   profile: ModelProfile;
@@ -50,6 +51,7 @@ const STUDIO_TABS: { id: StudioTab; label: string }[] = [
   { id: 'shoots', label: 'Shoots & Alt-Text' },
   { id: 'outreach', label: 'Backlink Outreach' },
   { id: 'editorial', label: 'Editorial Story AI' },
+  { id: 'ann', label: 'ANN AI Feed' },
 ];
 
 export function SeoStudio({
@@ -1399,6 +1401,15 @@ export function SeoStudio({
               )}
             </div>
           </div>
+        )}
+
+        {activeTab === 'ann' && (
+          <AnnFeedPanel
+            profile={profile}
+            shoots={shoots}
+            articles={articles}
+            onNotify={onNotify}
+          />
         )}
       </div>
     </section>

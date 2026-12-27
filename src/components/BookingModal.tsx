@@ -66,6 +66,11 @@ export function BookingModal({
             <h2 className="font-display text-3xl text-zinc-100">
               Book {modelName} · {agencyName}
             </h2>
+            <p className="text-xs text-zinc-500 mt-1.5 flex flex-wrap gap-x-2 gap-y-1">
+              <span>Art: <a href="mailto:art@compatiblecreative.co.uk" className="text-zinc-300 hover:text-[#D4AF37] transition-colors">art@compatiblecreative.co.uk</a></span>
+              <span aria-hidden="true">·</span>
+              <span>Music: <a href="mailto:music@compatiblecreative.co.uk" className="text-zinc-300 hover:text-[#D4AF37] transition-colors">music@compatiblecreative.co.uk</a></span>
+            </p>
           </div>
           <button
             type="button"

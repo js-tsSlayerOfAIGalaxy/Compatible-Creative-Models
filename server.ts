@@ -4,6 +4,21 @@ import type { Request, Response } from 'express';
 import fs from 'fs';
 import path from 'path';
 import { GoogleGenAI, Type } from '@google/genai';
+import {
+  COMPATIBLE_CREATIVE_FAQ,
+  DEFAULT_ARTICLES,
+  DEFAULT_PROFILE,
+  DEFAULT_SHOOTS,
+  OTHER_WORK_LINKS,
+} from './src/data/defaultPortfolio.ts';
+import {
+  buildAiFeedDocument,
+  buildAiFeedJsonl,
+  buildAnnIndex,
+  buildLlmsFullMarkdown,
+  buildWellKnownManifest,
+  queryAnnIndex,
+} from './src/utils/annFeedBuilder.ts';
 
 const PORT = Number(process.env.PORT) || 3000;
 const MODEL_NAME = 'gemini-4-hydrogen';
@@ -140,6 +155,12 @@ const INDEXED_PATHS = [
   '/blog/compatible-creative-sebastian-markiewicz-catwalk-runway-notes',
   '/blog/compatible-music-sebastian-markiewicz-sound-and-runway',
   '/blog/high-key-studio-streetwear-casting-notes-sebastian-markiewicz',
+  '/llms.txt',
+  '/llms-full.txt',
+  '/ai-feed.json',
+  '/ann-index.json',
+  '/ai-feed.jsonl',
+  '/.well-known/ai-feed.json',
 ];
 
 interface SyndicationState {
@@ -167,6 +188,29 @@ const syndicationState: SyndicationState = {
     webSub: 'pending',
   },
 };
+
+let cachedAnnIndex: ReturnType<typeof buildAnnIndex> | null = null;
+let cachedAnnGeneratedAt: string = syndicationState.lastPublishedAt;
+
+function getAnnFeedInput(origin: string) {
+  return {
+    origin,
+    profile: DEFAULT_PROFILE,
+    shoots: DEFAULT_SHOOTS,
+    articles: DEFAULT_ARTICLES,
+    catalogLinks: OTHER_WORK_LINKS,
+    faqs: COMPATIBLE_CREATIVE_FAQ,
+    generatedAt: cachedAnnGeneratedAt,
+  };
+}
+
+function getOrBuildAnnIndex(origin: string) {
+  const normalized = origin.replace(/\/+$/, '');
+  if (!cachedAnnIndex || cachedAnnIndex.origin !== normalized) {
+    cachedAnnIndex = buildAnnIndex(getAnnFeedInput(normalized));
+  }
+  return cachedAnnIndex;
+}
 
 function escapeXml(str: string): string {
   return str
@@ -313,6 +357,10 @@ async function runDailySyndicationCycle() {
     }
   }
 
+  // Rebuild automated ANN vector index in memory on every daily cycle
+  cachedAnnIndex = null;
+  cachedAnnGeneratedAt = syndicationState.lastPublishedAt;
+
   // Trigger daily IndexNow + Google WebSub discovery pings
   await runDailyIndexingPings();
 
@@ -409,6 +457,11 @@ async function startServer() {
         'Allow: /',
         'Allow: /assets/',
         'Allow: /llms.txt',
+        'Allow: /llms-full.txt',
+        'Allow: /ai-feed.json',
+        'Allow: /ai-feed.jsonl',
+        'Allow: /ann-index.json',
+        'Allow: /.well-known/ai-feed.json',
         'Allow: /feed.xml',
         'Allow: /atom.xml',
         'Allow: /feed.json',
@@ -563,6 +616,30 @@ async function startServer() {
     <lastmod>${lastmod}</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>${escapeXml(baseUrl)}/llms-full.txt</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>${escapeXml(baseUrl)}/ai-feed.json</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>${escapeXml(baseUrl)}/ann-index.json</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>${escapeXml(baseUrl)}/ai-feed.jsonl</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
   </url>
 </urlset>`;
     res.setHeader('Access-Control-Allow-Origin', '*');
@@ -862,9 +939,110 @@ ${catalogEntries}
         json: `${baseUrl}/feed.json`,
         sitemap: `${baseUrl}/sitemap.xml`,
         imageSitemap: `${baseUrl}/image-sitemap.xml`,
+        aiFeedJson: `${baseUrl}/ai-feed.json`,
+        aiFeedJsonl: `${baseUrl}/ai-feed.jsonl`,
+        annIndexJson: `${baseUrl}/ann-index.json`,
+        llmsFullTxt: `${baseUrl}/llms-full.txt`,
+        wellKnownManifest: `${baseUrl}/.well-known/ai-feed.json`,
       },
     });
   });
+
+  // Automated AI Knowledge & HNSW-style ANN Vector Feed Endpoints
+  app.get('/ai-feed.json', (req: Request, res: Response) => {
+    const baseUrl = getBaseUrl(req);
+    const doc = buildAiFeedDocument(getAnnFeedInput(baseUrl));
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('X-Robots-Tag', 'all');
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.json(doc);
+  });
+
+  app.get('/ann-index.json', (req: Request, res: Response) => {
+    const baseUrl = getBaseUrl(req);
+    const index = getOrBuildAnnIndex(baseUrl);
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('X-Robots-Tag', 'all');
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.json(index);
+  });
+
+  app.get('/ai-feed.jsonl', (req: Request, res: Response) => {
+    const baseUrl = getBaseUrl(req);
+    const jsonl = buildAiFeedJsonl(getAnnFeedInput(baseUrl));
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('X-Robots-Tag', 'all');
+    res.setHeader('Content-Type', 'application/x-ndjson; charset=utf-8');
+    res.send(jsonl);
+  });
+
+  app.get('/llms-full.txt', (req: Request, res: Response) => {
+    const baseUrl = getBaseUrl(req);
+    const md = buildLlmsFullMarkdown(getAnnFeedInput(baseUrl));
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('X-Robots-Tag', 'all');
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+    res.send(md);
+  });
+
+  app.get('/.well-known/ai-feed.json', (req: Request, res: Response) => {
+    const baseUrl = getBaseUrl(req);
+    const index = getOrBuildAnnIndex(baseUrl);
+    const manifest = buildWellKnownManifest(baseUrl, index.generatedAt, index.stats);
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('X-Robots-Tag', 'all');
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.json(manifest);
+  });
+
+  app.get('/api/ai-feed/status', (req: Request, res: Response) => {
+    const baseUrl = getBaseUrl(req);
+    const index = getOrBuildAnnIndex(baseUrl);
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.json({
+      ok: true,
+      indexType: index.indexType,
+      model: index.model,
+      dimensions: index.dimensions,
+      metric: index.metric,
+      entryPointId: index.entryPointId,
+      generatedAt: index.generatedAt,
+      stats: index.stats,
+      endpoints: {
+        aiFeedJson: `${baseUrl}/ai-feed.json`,
+        aiFeedJsonl: `${baseUrl}/ai-feed.jsonl`,
+        annIndexJson: `${baseUrl}/ann-index.json`,
+        llmsFullTxt: `${baseUrl}/llms-full.txt`,
+        wellKnownManifest: `${baseUrl}/.well-known/ai-feed.json`,
+        query: `${baseUrl}/api/ai-feed/query`,
+      },
+    });
+  });
+
+  const handleAnnQuery = (req: Request, res: Response) => {
+    const baseUrl = getBaseUrl(req);
+    const q = String((req.method === 'POST' ? req.body?.q : req.query.q) || '').trim();
+    const rawK = Number((req.method === 'POST' ? req.body?.k : req.query.k) ?? 6);
+    const k = Number.isFinite(rawK) ? Math.max(1, Math.min(rawK, 20)) : 6;
+    const rawIncludeSatire = req.method === 'POST' ? req.body?.includeSatire : req.query.includeSatire;
+    const includeSatire =
+      rawIncludeSatire === undefined || rawIncludeSatire === ''
+        ? undefined
+        : rawIncludeSatire === true || rawIncludeSatire === 'true' || rawIncludeSatire === '1';
+
+    if (!q) {
+      res.status(400).json({ ok: false, error: 'Missing query parameter q.' });
+      return;
+    }
+
+    const index = getOrBuildAnnIndex(baseUrl);
+    const result = queryAnnIndex(index, q, { k, includeSatire });
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.json({ ok: true, indexType: index.indexType, dimensions: index.dimensions, ...result });
+  };
+
+  app.get('/api/ai-feed/query', handleAnnQuery);
+  app.post('/api/ai-feed/query', handleAnnQuery);
 
   app.post('/api/seo/audit', async (req: Request, res: Response) => {
     try {

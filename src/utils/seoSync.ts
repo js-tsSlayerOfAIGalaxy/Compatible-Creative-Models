@@ -66,6 +66,20 @@ export function buildJsonLdPayload(
         }
       : {}),
     founder: { '@id': personId },
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        contactType: 'art and studio inquiries',
+        email: 'art@compatiblecreative.co.uk',
+        url: 'https://www.compatiblecreative.co.uk/',
+      },
+      {
+        '@type': 'ContactPoint',
+        contactType: 'music and licensing inquiries',
+        email: 'music@compatiblecreative.co.uk',
+        url: 'https://www.compatiblecreative.co.uk/albums/compatible-music/',
+      },
+    ],
     sameAs: profile.sameAs.filter(Boolean),
   };
 
@@ -133,6 +147,10 @@ export function buildJsonLdPayload(
       `${origin}/atom.xml`,
       `${origin}/feed.json`,
       `${origin}/llms.txt`,
+      `${origin}/llms-full.txt`,
+      `${origin}/ai-feed.json`,
+      `${origin}/ann-index.json`,
+      `${origin}/.well-known/ai-feed.json`,
     ],
     thumbnailUrl: pageThumbnailUrl,
     primaryImageOfPage: {

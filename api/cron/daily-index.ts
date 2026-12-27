@@ -12,6 +12,12 @@ const INDEXED_PATHS = [
   '/blog/compatible-creative-sebastian-markiewicz-catwalk-runway-notes',
   '/blog/compatible-music-sebastian-markiewicz-sound-and-runway',
   '/blog/high-key-studio-streetwear-casting-notes-sebastian-markiewicz',
+  '/llms.txt',
+  '/llms-full.txt',
+  '/ai-feed.json',
+  '/ann-index.json',
+  '/ai-feed.jsonl',
+  '/.well-known/ai-feed.json',
 ];
 
 function resolveOrigin(req: IncomingMessage): string {

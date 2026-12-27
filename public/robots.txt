@@ -2,6 +2,11 @@ User-agent: *
 Allow: /
 Allow: /assets/
 Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /ai-feed.json
+Allow: /ai-feed.jsonl
+Allow: /ann-index.json
+Allow: /.well-known/ai-feed.json
 Allow: /feed.xml
 Allow: /atom.xml
 Allow: /feed.json

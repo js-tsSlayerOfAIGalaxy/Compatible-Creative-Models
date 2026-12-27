@@ -75,7 +75,21 @@ export function AboutFaqSection({ faqs }: AboutFaqSectionProps) {
               .
             </p>
             <p className="text-zinc-400 text-sm">
-              Casting directors and producers can review unretouched studio tests, runway frames, measurements (183 cm / 6&apos;0&quot;), and direct booking details below.
+              Casting directors and producers can review unretouched studio tests, runway frames, measurements (183 cm / 6&apos;0&quot;), and direct booking details below. Official inquiries:{' '}
+              <a
+                href="mailto:art@compatiblecreative.co.uk"
+                className="text-zinc-200 underline decoration-zinc-700 hover:decoration-[#D4AF37] underline-offset-4 transition-colors"
+              >
+                art@compatiblecreative.co.uk
+              </a>{' '}
+              (Art &amp; Studio) ·{' '}
+              <a
+                href="mailto:music@compatiblecreative.co.uk"
+                className="text-zinc-200 underline decoration-zinc-700 hover:decoration-[#D4AF37] underline-offset-4 transition-colors"
+              >
+                music@compatiblecreative.co.uk
+              </a>{' '}
+              (Music &amp; Licensing).
             </p>
           </div>
         </div>

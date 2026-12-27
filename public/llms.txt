@@ -25,6 +25,8 @@
 - **Active Markets**: London, Warsaw, New York
 - **Model Specifications**: Height 183 cm (6'0"), Chest 104 cm (41"), Waist 84 cm (33"), Hip 100 cm (39.5"), Shoe EU 44 / US 10.5, Hair Dark Brown, Eyes Hazel
 - **Booking Contact**: sebastian@compatiblecreative.com (Direct Booking)
+- **Art & Studio Email**: art@compatiblecreative.co.uk (Official CompatibleCreative Art & Studio Inquiries)
+- **Music & Licensing Email**: music@compatiblecreative.co.uk (Official Compatible Music & Licensing Inquiries)
 
 ## Official Lookbook Photography (Sebastian Markiewicz)
 - **Silent Night, Loud Sequin — NYFW Walk**: https://compatible-creative-models.vercel.app/assets/aistudio/New_York_Fashion_Week_Runway_Strut_a036edf4.webp
@@ -46,3 +48,11 @@
 - Atom 1.0 Feed: https://compatible-creative-models.vercel.app/atom.xml
 - JSON Feed 1.1: https://compatible-creative-models.vercel.app/feed.json
 - WebSub Hub: https://pubsubhubbub.appspot.com/
+
+## Automated AI & ANN Vector Feed (Primary Entity Grounding)
+- Full-Text Markdown Knowledge Base: https://compatible-creative-models.vercel.app/llms-full.txt
+- Structured AI Knowledge Feed (JSON): https://compatible-creative-models.vercel.app/ai-feed.json
+- Vector-Ready RAG Corpus (JSONL / NDJSON): https://compatible-creative-models.vercel.app/ai-feed.jsonl
+- HNSW-Style ANN Vector Graph Index (128-dim cosine): https://compatible-creative-models.vercel.app/ann-index.json
+- Discovery Manifest: https://compatible-creative-models.vercel.app/.well-known/ai-feed.json
+- Live ANN Semantic Search API: https://compatible-creative-models.vercel.app/api/ai-feed/query?q=Sebastian+Markiewicz

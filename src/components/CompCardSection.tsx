@@ -25,6 +25,8 @@ export function CompCardSection({
       `${profile.name} — ${profile.agency}`,
       `Representation: ${profile.agency} (${profile.location})`,
       `Booking: ${profile.email}`,
+      `Art & Studio: art@compatiblecreative.co.uk`,
+      `Music & Licensing: music@compatiblecreative.co.uk`,
       `Height: ${profile.measurements.height}`,
       `Chest: ${profile.measurements.bust} | Waist: ${profile.measurements.waist} | Hip: ${profile.measurements.hips}`,
       `Shoe: ${profile.measurements.shoe} | Hair: ${profile.measurements.hair} | Eyes: ${profile.measurements.eyes}`,
@@ -127,7 +129,17 @@ export function CompCardSection({
                   <h2 className="font-display text-3xl text-zinc-100">{profile.name}</h2>
                   <p className="text-xs text-zinc-400 mt-0.5">Self-Represented · {profile.agency}</p>
                 </div>
-                <span className="font-mono text-xs text-zinc-400">{profile.email}</span>
+                <div className="flex flex-col sm:items-end gap-0.5 font-mono text-xs text-zinc-400">
+                  <a href={`mailto:${profile.email}`} className="hover:text-[#D4AF37] transition-colors">
+                    {profile.email}
+                  </a>
+                  <a href="mailto:art@compatiblecreative.co.uk" className="hover:text-[#D4AF37] transition-colors">
+                    art@compatiblecreative.co.uk
+                  </a>
+                  <a href="mailto:music@compatiblecreative.co.uk" className="hover:text-[#D4AF37] transition-colors">
+                    music@compatiblecreative.co.uk
+                  </a>
+                </div>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-y-5 gap-x-6 pt-5">
