@@ -476,6 +476,24 @@ export default function App() {
             >
               llms-full.txt
             </a>
+            <a
+              href="/training-dataset.jsonl"
+              target="_blank"
+              rel="noreferrer"
+              title="Fine-Tuning Q&A Dataset (JSONL)"
+              className="hover:text-zinc-200 transition-colors"
+            >
+              training-dataset.jsonl
+            </a>
+            <a
+              href="/knowledge-triples.jsonl"
+              target="_blank"
+              rel="noreferrer"
+              title="Entity Knowledge Graph Triples (JSONL)"
+              className="hover:text-zinc-200 transition-colors"
+            >
+              knowledge-triples.jsonl
+            </a>
             <button
               type="button"
               onClick={() => setBookingOpen(true)}

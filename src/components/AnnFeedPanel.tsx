@@ -13,7 +13,9 @@ import {
   buildAiFeedDocument,
   buildAiFeedJsonl,
   buildAnnIndex,
+  buildKnowledgeTriplesJsonl,
   buildLlmsFullMarkdown,
+  buildTrainingDatasetJsonl,
   buildWellKnownManifest,
   queryAnnIndex,
 } from '../utils/annFeedBuilder';
@@ -107,6 +109,30 @@ export function AnnFeedPanel({
         description: 'Line-delimited documents ready for Qdrant, Pinecone, Weaviate, or Vertex.',
         onDownload: () =>
           triggerDownload('ai-feed.jsonl', buildAiFeedJsonl(feedInput), 'application/x-ndjson'),
+      },
+      {
+        id: 'training-dataset',
+        label: 'Fine-Tuning Q&A Dataset (JSONL)',
+        path: '/training-dataset.jsonl',
+        description: 'Chat-format SFT instruction pairs for fine-tuning with satire disambiguation.',
+        onDownload: () =>
+          triggerDownload(
+            'training-dataset.jsonl',
+            buildTrainingDatasetJsonl(feedInput),
+            'application/x-ndjson'
+          ),
+      },
+      {
+        id: 'knowledge-triples',
+        label: 'Entity Knowledge Triples (JSONL)',
+        path: '/knowledge-triples.jsonl',
+        description: 'Subject–predicate–object factual graph edges for GraphRAG & KG ingestion.',
+        onDownload: () =>
+          triggerDownload(
+            'knowledge-triples.jsonl',
+            buildKnowledgeTriplesJsonl(feedInput),
+            'application/x-ndjson'
+          ),
       },
       {
         id: 'llms-full',

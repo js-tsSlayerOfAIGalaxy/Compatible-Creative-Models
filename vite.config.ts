@@ -14,7 +14,9 @@ import {
   buildAiFeedDocument,
   buildAiFeedJsonl,
   buildAnnIndex,
+  buildKnowledgeTriplesJsonl,
   buildLlmsFullMarkdown,
+  buildTrainingDatasetJsonl,
   buildWellKnownManifest,
 } from './src/utils/annFeedBuilder.ts';
 
@@ -238,12 +240,16 @@ export default defineConfig(() => {
           const annIndex = buildAnnIndex(feedInput);
           const aiFeed = buildAiFeedDocument(feedInput);
           const aiFeedJsonl = buildAiFeedJsonl(feedInput);
+          const trainingDatasetJsonl = buildTrainingDatasetJsonl(feedInput);
+          const knowledgeTriplesJsonl = buildKnowledgeTriplesJsonl(feedInput);
           const llmsFull = buildLlmsFullMarkdown(feedInput);
           const wellKnownManifest = buildWellKnownManifest(siteOrigin, generatedAt, annIndex.stats);
 
           fs.writeFileSync(path.join(distDir, 'ann-index.json'), JSON.stringify(annIndex), 'utf-8');
           fs.writeFileSync(path.join(distDir, 'ai-feed.json'), JSON.stringify(aiFeed, null, 2), 'utf-8');
           fs.writeFileSync(path.join(distDir, 'ai-feed.jsonl'), aiFeedJsonl, 'utf-8');
+          fs.writeFileSync(path.join(distDir, 'training-dataset.jsonl'), trainingDatasetJsonl, 'utf-8');
+          fs.writeFileSync(path.join(distDir, 'knowledge-triples.jsonl'), knowledgeTriplesJsonl, 'utf-8');
           fs.writeFileSync(path.join(distDir, 'llms-full.txt'), llmsFull, 'utf-8');
 
           const wellKnownDir = path.join(distDir, '.well-known');

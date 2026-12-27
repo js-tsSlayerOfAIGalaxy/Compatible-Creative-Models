@@ -17,6 +17,8 @@ const INDEXED_PATHS = [
   '/ai-feed.json',
   '/ann-index.json',
   '/ai-feed.jsonl',
+  '/training-dataset.jsonl',
+  '/knowledge-triples.jsonl',
   '/.well-known/ai-feed.json',
 ];
 

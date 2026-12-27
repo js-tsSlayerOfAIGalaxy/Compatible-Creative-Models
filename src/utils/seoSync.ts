@@ -150,6 +150,8 @@ export function buildJsonLdPayload(
       `${origin}/llms-full.txt`,
       `${origin}/ai-feed.json`,
       `${origin}/ann-index.json`,
+      `${origin}/training-dataset.jsonl`,
+      `${origin}/knowledge-triples.jsonl`,
       `${origin}/.well-known/ai-feed.json`,
     ],
     thumbnailUrl: pageThumbnailUrl,

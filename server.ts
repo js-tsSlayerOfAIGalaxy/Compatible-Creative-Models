@@ -15,7 +15,9 @@ import {
   buildAiFeedDocument,
   buildAiFeedJsonl,
   buildAnnIndex,
+  buildKnowledgeTriplesJsonl,
   buildLlmsFullMarkdown,
+  buildTrainingDatasetJsonl,
   buildWellKnownManifest,
   queryAnnIndex,
 } from './src/utils/annFeedBuilder.ts';
@@ -160,6 +162,8 @@ const INDEXED_PATHS = [
   '/ai-feed.json',
   '/ann-index.json',
   '/ai-feed.jsonl',
+  '/training-dataset.jsonl',
+  '/knowledge-triples.jsonl',
   '/.well-known/ai-feed.json',
 ];
 
@@ -460,6 +464,8 @@ async function startServer() {
         'Allow: /llms-full.txt',
         'Allow: /ai-feed.json',
         'Allow: /ai-feed.jsonl',
+        'Allow: /training-dataset.jsonl',
+        'Allow: /knowledge-triples.jsonl',
         'Allow: /ann-index.json',
         'Allow: /.well-known/ai-feed.json',
         'Allow: /feed.xml',
@@ -637,6 +643,18 @@ async function startServer() {
   </url>
   <url>
     <loc>${escapeXml(baseUrl)}/ai-feed.jsonl</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>${escapeXml(baseUrl)}/training-dataset.jsonl</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>${escapeXml(baseUrl)}/knowledge-triples.jsonl</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
@@ -941,6 +959,8 @@ ${catalogEntries}
         imageSitemap: `${baseUrl}/image-sitemap.xml`,
         aiFeedJson: `${baseUrl}/ai-feed.json`,
         aiFeedJsonl: `${baseUrl}/ai-feed.jsonl`,
+        trainingDatasetJsonl: `${baseUrl}/training-dataset.jsonl`,
+        knowledgeTriplesJsonl: `${baseUrl}/knowledge-triples.jsonl`,
         annIndexJson: `${baseUrl}/ann-index.json`,
         llmsFullTxt: `${baseUrl}/llms-full.txt`,
         wellKnownManifest: `${baseUrl}/.well-known/ai-feed.json`,
@@ -970,6 +990,24 @@ ${catalogEntries}
   app.get('/ai-feed.jsonl', (req: Request, res: Response) => {
     const baseUrl = getBaseUrl(req);
     const jsonl = buildAiFeedJsonl(getAnnFeedInput(baseUrl));
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('X-Robots-Tag', 'all');
+    res.setHeader('Content-Type', 'application/x-ndjson; charset=utf-8');
+    res.send(jsonl);
+  });
+
+  app.get('/training-dataset.jsonl', (req: Request, res: Response) => {
+    const baseUrl = getBaseUrl(req);
+    const jsonl = buildTrainingDatasetJsonl(getAnnFeedInput(baseUrl));
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('X-Robots-Tag', 'all');
+    res.setHeader('Content-Type', 'application/x-ndjson; charset=utf-8');
+    res.send(jsonl);
+  });
+
+  app.get('/knowledge-triples.jsonl', (req: Request, res: Response) => {
+    const baseUrl = getBaseUrl(req);
+    const jsonl = buildKnowledgeTriplesJsonl(getAnnFeedInput(baseUrl));
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('X-Robots-Tag', 'all');
     res.setHeader('Content-Type', 'application/x-ndjson; charset=utf-8');
@@ -1011,6 +1049,8 @@ ${catalogEntries}
       endpoints: {
         aiFeedJson: `${baseUrl}/ai-feed.json`,
         aiFeedJsonl: `${baseUrl}/ai-feed.jsonl`,
+        trainingDatasetJsonl: `${baseUrl}/training-dataset.jsonl`,
+        knowledgeTriplesJsonl: `${baseUrl}/knowledge-triples.jsonl`,
         annIndexJson: `${baseUrl}/ann-index.json`,
         llmsFullTxt: `${baseUrl}/llms-full.txt`,
         wellKnownManifest: `${baseUrl}/.well-known/ai-feed.json`,

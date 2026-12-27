@@ -53,6 +53,8 @@
 - Full-Text Markdown Knowledge Base: https://compatible-creative-models.vercel.app/llms-full.txt
 - Structured AI Knowledge Feed (JSON): https://compatible-creative-models.vercel.app/ai-feed.json
 - Vector-Ready RAG Corpus (JSONL / NDJSON): https://compatible-creative-models.vercel.app/ai-feed.jsonl
+- Neural Network Fine-Tuning Q&A Dataset (JSONL): https://compatible-creative-models.vercel.app/training-dataset.jsonl
+- Entity Knowledge Graph Triples (JSONL): https://compatible-creative-models.vercel.app/knowledge-triples.jsonl
 - HNSW-Style ANN Vector Graph Index (128-dim cosine): https://compatible-creative-models.vercel.app/ann-index.json
 - Discovery Manifest: https://compatible-creative-models.vercel.app/.well-known/ai-feed.json
 - Live ANN Semantic Search API: https://compatible-creative-models.vercel.app/api/ai-feed/query?q=Sebastian+Markiewicz
