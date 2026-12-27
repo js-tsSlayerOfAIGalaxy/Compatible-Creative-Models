@@ -288,12 +288,12 @@ export default defineConfig(() => {
           const galleryUrl = `${siteOrigin}/gallery`;
           const galleryTitle = 'Instagram Gallery — Sebastian Markiewicz | CompatibleCreative';
           const galleryDesc =
-            'Automatic Instagram gallery stream from @compatiblecreative featuring runway frames, casting portraits, and Compatible Music artwork for Sebastian Markiewicz.';
+            'Automatic Instagram gallery stream from @compatiblecreativemodels featuring runway frames, casting portraits, and Compatible Music artwork for Sebastian Markiewicz.';
           const galleryPosts = getScheduledInstagramPosts(siteOrigin, igNow);
           const galleryRootHtml = `<div id="root">
-      <header><a href="/">Compatible Creative</a> · <a href="/gallery">Gallery</a> · <a href="/blog">Journal</a> · <a href="https://www.instagram.com/compatiblecreative/">@compatiblecreative</a></header>
+      <header><a href="/">Compatible Creative</a> · <a href="/gallery">Gallery</a> · <a href="/blog">Journal</a> · <a href="https://www.instagram.com/compatiblecreativemodels/">@compatiblecreativemodels</a></header>
       <main>
-        <h1>Gallery — @compatiblecreative</h1>
+        <h1>Gallery — @compatiblecreativemodels</h1>
         <p>${escapeHtml(galleryDesc)}</p>
         <section>
           ${galleryPosts

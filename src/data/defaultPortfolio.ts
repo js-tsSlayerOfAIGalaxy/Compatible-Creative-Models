@@ -120,6 +120,7 @@ export const DEFAULT_PROFILE: ModelProfile = {
     'https://open.spotify.com/artist/2hfAf8Wgb1t4hp6KaCa1O7',
     'https://www.facebook.com/compatiblecreative/',
     'https://www.instagram.com/compatiblecreative/',
+    'https://www.instagram.com/compatiblecreativemodels/',
     'https://x.com/CompatibleArts',
     'https://compatible-creative-models.vercel.app/',
   ],

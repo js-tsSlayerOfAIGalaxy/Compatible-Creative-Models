@@ -15,13 +15,13 @@ interface CampaignPostItem {
 const POSTS: CampaignPostItem[] = [
   {
     id: 'ig-01-evolution-portrait',
-    title: 'From Underground Beats to High-Fashion Lenses',
+    title: 'Expanding the Canvas — @compatiblecreativemodels',
     imagePath: '/assets/instagram/ig_01_evolution_portrait.jpg',
-    targetPathOrUrl: '/blog/from-underground-beats-to-high-fashion-lenses-compatible-creative-models',
-    altText: 'High-contrast crimson and black ink portrait of founder Sebastian Markiewicz from the official CompatibleCreative archive.',
+    targetPathOrUrl: '/blog/expanding-the-canvas-compatiblecreativemodels-sebastian-markiewicz',
+    altText: 'High-contrast crimson and black ink portrait of founder Sebastian Markiewicz from the official compatiblecreative.co.uk archive.',
     caption:
-      'From Manchester’s underground electronic scene in 2013 to editorial photography and talent direction today: Compatible Creative enters its next chapter as Compatible-Creative-Models, with Sebastian Markiewicz at the helm.\n\nRead the full feature at the link in bio and explore compatiblecreative.co.uk.\n\nArt & Studio: art@compatiblecreative.co.uk\nDirect Booking: sebastian@compatiblecreative.com',
-    hashtags: ['#SebastianMarkiewicz', '#CompatibleCreative', '#CompatibleCreativeModels', '#ManchesterCreatives', '#EditorialPhotography', '#CreativeDirection'],
+      'Expanding the canvas with @compatiblecreativemodels — a curated showcase for portraiture, runway concepts, and emerging talent linked to CompatibleCreative (compatiblecreative.co.uk), founded by Sebastian Markiewicz.\n\nRead the full feature at the link in bio and explore compatiblecreative.co.uk.\n\nArt & Studio: art@compatiblecreative.co.uk\nDirect Booking: sebastian@compatiblecreative.com',
+    hashtags: ['#CompatibleCreativeModels', '#SebastianMarkiewicz', '#CompatibleCreative', '#EditorialPhotography', '#TalentDiscovery', '#CreativeDirection'],
   },
   {
     id: 'ig-02-london-runway',
@@ -191,7 +191,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
           altText: selected.altText,
           caption: fullCaption,
           hashtags: selected.hashtags,
-          account: '@compatiblecreative',
+          account: '@compatiblecreativemodels',
           publishedAt: now.toISOString(),
         }),
       });

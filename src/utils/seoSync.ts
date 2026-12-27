@@ -317,7 +317,7 @@ export function syncDocumentSeo(
   const pageDescription = activeArticle
     ? activeArticle.metaDescription
     : isGalleryPage
-    ? `Automatic Instagram gallery stream from @compatiblecreative featuring runway frames, casting portraits, and Compatible Music artwork for ${profile.name}.`
+    ? `Automatic Instagram gallery stream from @compatiblecreativemodels featuring runway frames, casting portraits, and Compatible Music artwork for ${profile.name}.`
     : isBlogIndex
     ? `Runway and casting notes, Compatible Music highlights, and separate Satire & Personal Writing by ${profile.name}.`
     : profile.seoDescription;

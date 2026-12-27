@@ -519,7 +519,7 @@ async function startServer() {
             altText: post.altText,
             caption: post.fullCaptionWithTags,
             hashtags: post.hashtags,
-            account: '@compatiblecreative',
+            account: INSTAGRAM_HANDLE,
             publishedAt: new Date().toISOString(),
           }),
         });
@@ -1253,7 +1253,7 @@ ${catalogEntries}
     res.send(jsonl);
   });
 
-  // Automated Instagram Campaign Feeds (@compatiblecreative)
+  // Automated Instagram Campaign Feeds (@compatiblecreativemodels)
   app.get('/instagram-feed.json', (req: Request, res: Response) => {
     const baseUrl = getBaseUrl(req);
     res.setHeader('Access-Control-Allow-Origin', '*');
@@ -1278,24 +1278,63 @@ ${catalogEntries}
     res.send(buildInstagramCampaignCsv(baseUrl));
   });
 
-  let cachedLiveIgGallery: { fetchedAt: number; items: Array<Record<string, unknown>> } | null = null;
+  const decodeXmlEntities = (str: string) =>
+    str
+      .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+      .replace(/&amp;/g, '&')
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;|&apos;/g, "'");
+
+  const stripHtml = (str: string) =>
+    decodeXmlEntities(str)
+      .replace(/<br\s*\/?>/gi, '\n')
+      .replace(/<\/p>/gi, '\n\n')
+      .replace(/<[^>]+>/g, '')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
+
+  const isSafeExternalUrl = (raw: string): boolean => {
+    try {
+      const u = new URL(raw);
+      if (u.protocol !== 'https:' && u.protocol !== 'http:') return false;
+      const host = u.hostname.toLowerCase();
+      if (host === 'localhost' || host === '127.0.0.1' || host === '0.0.0.0' || host.endsWith('.local')) {
+        return false;
+      }
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
+  let cachedLiveIgGallery: {
+    source: 'instagram_live' | 'instagram_feed';
+    fetchedAt: number;
+    items: Array<Record<string, unknown>>;
+  } | null = null;
+
   app.get('/api/instagram/gallery', async (req: Request, res: Response) => {
     const baseUrl = getBaseUrl(req);
-    const igUserId = process.env.IG_USER_ID?.trim();
-    const igAccessToken = process.env.IG_ACCESS_TOKEN?.trim();
+    const TEN_MIN_MS = 10 * 60 * 1000;
+    const igUserId = (process.env.IG_MODELS_USER_ID || process.env.IG_USER_ID)?.trim();
+    const igAccessToken = (process.env.IG_MODELS_ACCESS_TOKEN || process.env.IG_ACCESS_TOKEN)?.trim();
+    const igFeedUrl = (process.env.IG_MODELS_FEED_URL || process.env.INSTAGRAM_FEED_URL)?.trim();
     res.setHeader('Access-Control-Allow-Origin', '*');
 
+    if (cachedLiveIgGallery && Date.now() - cachedLiveIgGallery.fetchedAt < TEN_MIN_MS) {
+      res.json({
+        source: cachedLiveIgGallery.source,
+        account: INSTAGRAM_HANDLE,
+        profileUrl: INSTAGRAM_PROFILE_URL,
+        items: cachedLiveIgGallery.items,
+      });
+      return;
+    }
+
+    // 1. Direct Meta Instagram Graph API v21.0
     if (igUserId && igAccessToken) {
-      const TEN_MIN_MS = 10 * 60 * 1000;
-      if (cachedLiveIgGallery && Date.now() - cachedLiveIgGallery.fetchedAt < TEN_MIN_MS) {
-        res.json({
-          source: 'instagram_live',
-          account: INSTAGRAM_HANDLE,
-          profileUrl: INSTAGRAM_PROFILE_URL,
-          items: cachedLiveIgGallery.items,
-        });
-        return;
-      }
       try {
         const apiUrl = `https://graph.facebook.com/v21.0/${encodeURIComponent(igUserId)}/media?fields=id,caption,media_type,media_url,thumbnail_url,permalink,timestamp&limit=18&access_token=${encodeURIComponent(igAccessToken)}`;
         const apiRes = await fetch(apiUrl);
@@ -1332,7 +1371,7 @@ ${catalogEntries}
               };
             });
           if (liveItems.length > 0) {
-            cachedLiveIgGallery = { fetchedAt: Date.now(), items: liveItems };
+            cachedLiveIgGallery = { source: 'instagram_live', fetchedAt: Date.now(), items: liveItems };
             res.json({
               source: 'instagram_live',
               account: INSTAGRAM_HANDLE,
@@ -1343,10 +1382,123 @@ ${catalogEntries}
           }
         }
       } catch {
-        // Fall back smoothly to rotating automated campaign feed below
+        // Fall through to external feed bridge or campaign rotation
       }
     }
 
+    // 2. Automated external RSS / JSON feed bridge (e.g. Behold.so, RSS.app, Curator.io)
+    if (igFeedUrl && isSafeExternalUrl(igFeedUrl)) {
+      try {
+        const feedRes = await fetch(igFeedUrl, { headers: { Accept: 'application/json, application/rss+xml, application/xml, text/xml' } });
+        if (feedRes.ok) {
+          const contentType = (feedRes.headers.get('content-type') || '').toLowerCase();
+          const rawText = await feedRes.text();
+          let parsedItems: Array<Record<string, unknown>> = [];
+
+          if (contentType.includes('json') || rawText.trim().startsWith('{') || rawText.trim().startsWith('[')) {
+            const json = JSON.parse(rawText) as unknown;
+            const list = Array.isArray(json)
+              ? json
+              : Array.isArray((json as { posts?: unknown[] }).posts)
+              ? (json as { posts: unknown[] }).posts
+              : Array.isArray((json as { items?: unknown[] }).items)
+              ? (json as { items: unknown[] }).items
+              : Array.isArray((json as { data?: unknown[] }).data)
+              ? (json as { data: unknown[] }).data
+              : [];
+            parsedItems = list
+              .map((entry, i) => {
+                const e = entry as Record<string, unknown>;
+                const sizes = e.sizes as Record<string, { mediaUrl?: string }> | undefined;
+                const imageUrl =
+                  (typeof e.mediaUrl === 'string' && e.mediaUrl) ||
+                  (typeof e.media_url === 'string' && e.media_url) ||
+                  (typeof e.thumbnailUrl === 'string' && e.thumbnailUrl) ||
+                  (typeof e.thumbnail_url === 'string' && e.thumbnail_url) ||
+                  sizes?.large?.mediaUrl ||
+                  sizes?.medium?.mediaUrl ||
+                  (typeof e.image === 'string' && e.image) ||
+                  ((e.enclosure as { url?: string } | undefined)?.url) ||
+                  '';
+                if (!imageUrl) return null;
+                const rawCaption = String(e.prunedCaption || e.caption || e.content_text || e.summary || e.description || e.title || '').trim();
+                const cleanCaption = stripHtml(rawCaption);
+                const lines = cleanCaption.split(/\r?\n/).filter(Boolean);
+                const title = String(e.title ? stripHtml(String(e.title)) : lines[0] || `${INSTAGRAM_HANDLE} Post`).slice(0, 90);
+                const hashtags = Array.isArray(e.hashtags)
+                  ? e.hashtags.map((h) => (String(h).startsWith('#') ? String(h) : `#${String(h)}`))
+                  : cleanCaption.match(/#[A-Za-z0-9_]+/g) || [];
+                const permalink = String(e.permalink || e.url || e.link || INSTAGRAM_PROFILE_URL);
+                const timestamp = String(e.timestamp || e.date_published || e.pubDate || new Date().toISOString());
+                const mediaTypeRaw = String(e.mediaType || e.media_type || 'IMAGE').toUpperCase();
+                return {
+                  id: String(e.id || e.guid || `ig-feed-${i}`),
+                  title,
+                  pillar: 'Instagram',
+                  imageUrl,
+                  altText: title,
+                  caption: cleanCaption.replace(/#[A-Za-z0-9_]+/g, '').trim(),
+                  hashtags,
+                  permalink,
+                  timestamp,
+                  mediaType: mediaTypeRaw === 'VIDEO' ? 'VIDEO' : mediaTypeRaw === 'CAROUSEL_ALBUM' ? 'CAROUSEL_ALBUM' : 'IMAGE',
+                };
+              })
+              .filter((x): x is NonNullable<typeof x> => x !== null)
+              .slice(0, 18);
+          } else {
+            // Standard RSS 2.0 XML parser
+            const itemMatches = rawText.match(/<item[\s\S]*?<\/item>/gi) || [];
+            parsedItems = itemMatches
+              .map((block, i) => {
+                const grab = (re: RegExp) => block.match(re)?.[1] || '';
+                const rawTitle = stripHtml(grab(/<title[^>]*>([\s\S]*?)<\/title>/i));
+                const rawDesc = grab(/<description[^>]*>([\s\S]*?)<\/description>/i);
+                const mediaUrl =
+                  grab(/<media:content[^>]*url=["']([^"']+)["']/i) ||
+                  grab(/<enclosure[^>]*url=["']([^"']+)["']/i) ||
+                  grab(/<img[^>]*src=["']([^"']+)["']/i);
+                if (!mediaUrl) return null;
+                const cleanCaption = stripHtml(rawDesc || rawTitle);
+                const hashtags = cleanCaption.match(/#[A-Za-z0-9_]+/g) || [];
+                const permalink = decodeXmlEntities(grab(/<link[^>]*>([\s\S]*?)<\/link>/i)) || INSTAGRAM_PROFILE_URL;
+                const guid = decodeXmlEntities(grab(/<guid[^>]*>([\s\S]*?)<\/guid>/i)) || `ig-rss-${i}`;
+                const pubDate = decodeXmlEntities(grab(/<pubDate[^>]*>([\s\S]*?)<\/pubDate>/i)) || new Date().toISOString();
+                const title = (rawTitle || cleanCaption.split(/\r?\n/)[0] || `${INSTAGRAM_HANDLE} Post`).slice(0, 90);
+                return {
+                  id: guid,
+                  title,
+                  pillar: 'Instagram',
+                  imageUrl: decodeXmlEntities(mediaUrl),
+                  altText: title,
+                  caption: cleanCaption.replace(/#[A-Za-z0-9_]+/g, '').trim(),
+                  hashtags,
+                  permalink,
+                  timestamp: pubDate,
+                  mediaType: 'IMAGE',
+                };
+              })
+              .filter((x): x is NonNullable<typeof x> => x !== null)
+              .slice(0, 18);
+          }
+
+          if (parsedItems.length > 0) {
+            cachedLiveIgGallery = { source: 'instagram_feed', fetchedAt: Date.now(), items: parsedItems };
+            res.json({
+              source: 'instagram_feed',
+              account: INSTAGRAM_HANDLE,
+              profileUrl: INSTAGRAM_PROFILE_URL,
+              items: parsedItems,
+            });
+            return;
+          }
+        }
+      } catch {
+        // Fall through smoothly to rotating campaign feed below
+      }
+    }
+
+    // 3. Fallback rotating @compatiblecreativemodels feed
     const fallbackItems = getScheduledInstagramPosts(baseUrl).map((post) => ({
       id: post.id,
       title: post.title,

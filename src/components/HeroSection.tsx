@@ -1,5 +1,6 @@
-import { ArrowDownRight } from 'lucide-react';
+import { ArrowDownRight, Instagram } from 'lucide-react';
 import type { ModelProfile } from '../types';
+import { INSTAGRAM_PROFILE_URL } from '../utils/instagramCampaign';
 import { ResilientImage } from './ResilientImage';
 
 interface HeroSectionProps {
@@ -41,7 +42,7 @@ export function HeroSection({
               </p>
             </div>
 
-            <div className="pt-10 flex flex-wrap items-center gap-6">
+            <div className="pt-10 flex flex-wrap items-center gap-4 sm:gap-5">
               <button
                 type="button"
                 onClick={onExploreLookbook}
@@ -58,6 +59,16 @@ export function HeroSection({
               >
                 Digital Comp Card
               </button>
+
+              <a
+                href={INSTAGRAM_PROFILE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="animate-green-glow-border inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-emerald-100 bg-[#07120b] hover:bg-[#0b1f13] hover:text-white rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+              >
+                <Instagram className="w-4 h-4 text-emerald-400" />
+                Follow CompatibleCreative Models
+              </a>
             </div>
           </div>
 

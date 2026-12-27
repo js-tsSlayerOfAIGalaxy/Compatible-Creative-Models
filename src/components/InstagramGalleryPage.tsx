@@ -21,7 +21,7 @@ export interface GalleryMediaItem {
 }
 
 interface GalleryApiPayload {
-  source: 'instagram_live' | 'campaign_feed';
+  source: 'instagram_live' | 'instagram_feed' | 'campaign_feed';
   account: string;
   profileUrl: string;
   items: GalleryMediaItem[];
@@ -60,6 +60,8 @@ export function InstagramGalleryPage() {
       : 'https://compatible-creative-models.vercel.app';
 
   const [items, setItems] = useState<GalleryMediaItem[]>(() => buildFallbackItems(origin));
+  const [accountHandle, setAccountHandle] = useState<string>(INSTAGRAM_HANDLE);
+  const [profileUrl, setProfileUrl] = useState<string>(INSTAGRAM_PROFILE_URL);
   const [selectedPillar, setSelectedPillar] = useState<string>('All');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [isLiveSource, setIsLiveSource] = useState(false);
@@ -68,14 +70,16 @@ export function InstagramGalleryPage() {
     let cancelled = false;
 
     const loadGallery = async () => {
-      // 1. Try live server endpoint (Meta Graph API if configured, else rotating campaign feed)
+      // 1. Try automated server endpoint (Meta Graph API, RSS/JSON feed bridge, or rotating @compatiblecreativemodels feed)
       try {
         const res = await fetch('/api/instagram/gallery');
         if (res.ok) {
           const data = (await res.json()) as GalleryApiPayload;
           if (!cancelled && Array.isArray(data.items) && data.items.length > 0) {
             setItems(data.items);
-            setIsLiveSource(data.source === 'instagram_live');
+            if (data.account) setAccountHandle(data.account);
+            if (data.profileUrl) setProfileUrl(data.profileUrl);
+            setIsLiveSource(data.source === 'instagram_live' || data.source === 'instagram_feed');
             return;
           }
         }
@@ -88,6 +92,8 @@ export function InstagramGalleryPage() {
         const res = await fetch('/instagram-feed.json');
         if (res.ok) {
           const data = (await res.json()) as {
+            account?: string;
+            profileUrl?: string;
             queue?: Array<{
               id: string;
               title: string;
@@ -103,6 +109,8 @@ export function InstagramGalleryPage() {
             }>;
           };
           if (!cancelled && Array.isArray(data.queue) && data.queue.length > 0) {
+            if (data.account) setAccountHandle(data.account);
+            if (data.profileUrl) setProfileUrl(data.profileUrl);
             setItems(
               data.queue.map((post) => ({
                 id: post.id,
@@ -126,8 +134,13 @@ export function InstagramGalleryPage() {
     };
 
     void loadGallery();
+    const refreshTimer = window.setInterval(() => {
+      void loadGallery();
+    }, 10 * 60 * 1000);
+
     return () => {
       cancelled = true;
+      window.clearInterval(refreshTimer);
     };
   }, []);
 
@@ -176,23 +189,23 @@ export function InstagramGalleryPage() {
           <div className="space-y-2 max-w-2xl">
             <p className="inline-flex items-center gap-2 text-xs text-[#D4AF37]">
               <Instagram className="w-3.5 h-3.5" />
-              <span>{INSTAGRAM_HANDLE} · Automatic Feed</span>
+              <span>{accountHandle} · Automatic Feed</span>
             </p>
             <h1 className="font-display text-4xl lg:text-5xl font-normal text-zinc-100 tracking-tight">
               Gallery
             </h1>
             <p className="text-sm text-zinc-400 leading-relaxed">
-              Curated visual stream from <span className="text-zinc-200">{INSTAGRAM_HANDLE}</span> — runway frames, casting portraits, Compatible Music artwork, and studio dispatches updated automatically.
+              Curated visual stream from <span className="text-zinc-200">{accountHandle}</span> — runway frames, casting portraits, Compatible Music artwork, and studio dispatches updated automatically.
             </p>
           </div>
 
           <a
-            href={INSTAGRAM_PROFILE_URL}
+            href={profileUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold bg-zinc-100 text-[#050505] rounded-lg hover:bg-white transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
           >
-            Follow {INSTAGRAM_HANDLE}
+            Follow {accountHandle}
             <ExternalLink className="w-3.5 h-3.5" />
           </a>
         </div>
@@ -302,7 +315,7 @@ export function InstagramGalleryPage() {
             <div className="lg:col-span-5 space-y-5">
               <div className="space-y-2">
                 <div className="flex items-center gap-2 text-xs text-zinc-400">
-                  <span className="text-[#D4AF37]">{INSTAGRAM_HANDLE}</span>
+                  <span className="text-[#D4AF37]">{accountHandle}</span>
                   <span aria-hidden="true">·</span>
                   <span>{activeItem.isSatire ? 'Satire & Humor' : activeItem.pillar}</span>
                   {activeItem.timestamp && (
@@ -329,7 +342,7 @@ export function InstagramGalleryPage() {
 
               <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-zinc-800">
                 <a
-                  href={activeItem.permalink || INSTAGRAM_PROFILE_URL}
+                  href={activeItem.permalink || profileUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold bg-zinc-100 text-[#050505] rounded-lg hover:bg-white transition-colors"
@@ -338,12 +351,12 @@ export function InstagramGalleryPage() {
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
                 <a
-                  href={INSTAGRAM_PROFILE_URL}
+                  href={profileUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-4 py-2 text-xs text-zinc-300 border border-zinc-800 rounded-lg hover:border-zinc-600 transition-colors"
                 >
-                  {INSTAGRAM_HANDLE}
+                  {accountHandle}
                 </a>
               </div>
 

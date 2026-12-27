@@ -517,7 +517,7 @@ export default function App() {
               href="/instagram-feed.xml"
               target="_blank"
               rel="noreferrer"
-              title="CompatibleCreative (@compatiblecreative) Instagram Campaign RSS Feed"
+              title="CompatibleCreative (@compatiblecreativemodels) Instagram Campaign RSS Feed"
               className="hover:text-zinc-200 transition-colors"
             >
               instagram-feed.xml
@@ -544,11 +544,11 @@ export default function App() {
                 </svg>
               </a>
               <a
-                href="https://www.instagram.com/compatiblecreative/"
+                href="https://www.instagram.com/compatiblecreativemodels/"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Compatible Creative on Instagram"
-                title="Instagram — @compatiblecreative"
+                aria-label="@compatiblecreativemodels on Instagram"
+                title="Instagram — @compatiblecreativemodels"
                 className="w-8 h-8 inline-flex items-center justify-center rounded-lg border border-zinc-800 bg-[#0D0D0F] text-zinc-400 hover:text-[#D4AF37] hover:border-[#D4AF37]/60 transition-colors"
               >
                 <svg viewBox="0 0 24 24" className="w-4 h-4 fill-none stroke-current" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

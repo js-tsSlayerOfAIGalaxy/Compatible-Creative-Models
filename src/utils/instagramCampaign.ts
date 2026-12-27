@@ -1,5 +1,5 @@
-export const INSTAGRAM_HANDLE = '@compatiblecreative';
-export const INSTAGRAM_PROFILE_URL = 'https://www.instagram.com/compatiblecreative/';
+export const INSTAGRAM_HANDLE = '@compatiblecreativemodels';
+export const INSTAGRAM_PROFILE_URL = 'https://www.instagram.com/compatiblecreativemodels/';
 export const DEFAULT_SITE_ORIGIN = 'https://compatible-creative-models.vercel.app';
 
 export interface InstagramCampaignPostTemplate {
@@ -31,22 +31,22 @@ export const INSTAGRAM_CAMPAIGN_TEMPLATES: InstagramCampaignPostTemplate[] = [
   {
     id: 'ig-01-evolution-portrait',
     slotIndex: 0,
-    title: 'From Underground Beats to High-Fashion Lenses',
+    title: 'Expanding the Canvas — @compatiblecreativemodels',
     pillar: 'Brand Launch',
     imagePath: '/assets/instagram/ig_01_evolution_portrait.jpg',
     width: 1080,
     height: 1080,
     aspectRatio: '1:1',
-    targetPathOrUrl: '/blog/from-underground-beats-to-high-fashion-lenses-compatible-creative-models',
-    altText: 'High-contrast crimson and black ink portrait of founder Sebastian Markiewicz from the official CompatibleCreative archive.',
+    targetPathOrUrl: '/blog/expanding-the-canvas-compatiblecreativemodels-sebastian-markiewicz',
+    altText: 'High-contrast crimson and black ink portrait of founder Sebastian Markiewicz from the official compatiblecreative.co.uk archive.',
     captionBody:
-      'From Manchester’s underground electronic scene in 2013 to editorial photography and talent direction today: Compatible Creative enters its next chapter as Compatible-Creative-Models, with Sebastian Markiewicz at the helm.\n\nRead the full feature at the link in bio and explore compatiblecreative.co.uk.\n\nArt & Studio: art@compatiblecreative.co.uk\nDirect Booking: sebastian@compatiblecreative.com',
+      'Expanding the canvas with @compatiblecreativemodels — a curated showcase for portraiture, runway concepts, and emerging talent linked to CompatibleCreative (compatiblecreative.co.uk), founded by Sebastian Markiewicz.\n\nRead the full feature at the link in bio and explore compatiblecreative.co.uk.\n\nArt & Studio: art@compatiblecreative.co.uk\nDirect Booking: sebastian@compatiblecreative.com',
     hashtags: [
+      '#CompatibleCreativeModels',
       '#SebastianMarkiewicz',
       '#CompatibleCreative',
-      '#CompatibleCreativeModels',
-      '#ManchesterCreatives',
       '#EditorialPhotography',
+      '#TalentDiscovery',
       '#CreativeDirection',
     ],
   },
@@ -272,8 +272,9 @@ export function buildInstagramCampaignFeedJson(
       cronEndpoint: `${base}/api/cron/instagram-post`,
     },
     automationModes: [
-      'Meta Instagram Graph API (IG_USER_ID + IG_ACCESS_TOKEN in server environment)',
-      'Webhook automation via Zapier, Make, or IFTTT (INSTAGRAM_WEBHOOK_URL in server environment)',
+      'Meta Instagram Graph API (IG_MODELS_USER_ID/IG_USER_ID + IG_MODELS_ACCESS_TOKEN/IG_ACCESS_TOKEN in server environment)',
+      'Automated RSS or JSON feed bridge via Behold.so, RSS.app, or Zapier (IG_MODELS_FEED_URL / INSTAGRAM_FEED_URL in server environment)',
+      'Webhook automation via Zapier, Make, or Buffer (INSTAGRAM_WEBHOOK_URL in server environment)',
       'RSS-to-Instagram autoposting via Buffer, Metricool, or Later using /instagram-feed.xml',
     ],
     totalPostsInRotation: posts.length,

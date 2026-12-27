@@ -49,7 +49,7 @@
 - RSS 2.0 Feed: https://compatible-creative-models.vercel.app/feed.xml
 - Atom 1.0 Feed: https://compatible-creative-models.vercel.app/atom.xml
 - JSON Feed 1.1: https://compatible-creative-models.vercel.app/feed.json
-- Instagram Campaign RSS Feed (@compatiblecreative): https://compatible-creative-models.vercel.app/instagram-feed.xml
+- Instagram Campaign RSS Feed (@compatiblecreativemodels): https://compatible-creative-models.vercel.app/instagram-feed.xml
 - Instagram Campaign JSON Queue: https://compatible-creative-models.vercel.app/instagram-feed.json
 - WebSub Hub: https://pubsubhubbub.appspot.com/
 
