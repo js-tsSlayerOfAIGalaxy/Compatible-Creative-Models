@@ -59,6 +59,18 @@ export interface JournalSection {
   body: string;
 }
 
+export interface ArticleImage {
+  url: string;
+  alt: string;
+  title: string;
+  caption: string;
+  credit?: string;
+  sourceUrl?: string;
+  width?: number;
+  height?: number;
+  fit?: 'cover' | 'contain';
+}
+
 export interface JournalArticle {
   id: string;
   slug: string;
@@ -72,6 +84,7 @@ export interface JournalArticle {
   excerpt: string;
   sections: JournalSection[];
   linkedShootIds: string[];
+  featuredImages?: ArticleImage[];
 }
 
 export type BacklinkStatus = 'Drafted' | 'Sent' | 'Secured';

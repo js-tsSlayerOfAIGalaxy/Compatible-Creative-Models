@@ -39,9 +39,35 @@
   </url>
   <url>
     <loc>https://compatible-creative-models.vercel.app/blog</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://compatible-creative-models.vercel.app/blog/from-underground-beats-to-high-fashion-lenses-compatible-creative-models</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://compatible-creative-models.vercel.app/assets/aistudio/cc_sebastian_profile_art.webp</image:loc>
+      <image:title>Sebastian Markiewicz — Official CompatibleCreative Portrait Art</image:title>
+      <image:caption>High-contrast crimson and black ink portrait of founder Sebastian Markiewicz from the official compatiblecreative.co.uk archive.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://compatible-creative-models.vercel.app/assets/aistudio/cc_moving_forward_ep.webp</image:loc>
+      <image:title>CMP049: Moving Forward / Helios Rising — Compatible Music</image:title>
+      <image:caption>Monochrome architectural cover art for CMP049 featuring remixes by Sebastian Markiewicz on Compatible Music.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://compatible-creative-models.vercel.app/assets/aistudio/cc_cmp048.webp</image:loc>
+      <image:title>CMP048: R.E.C. — Tremor EP (Compatible Music)</image:title>
+      <image:caption>Official Compatible Music artwork for R.E.C. Tremor EP featuring remixes from Sebastian Markiewicz and Dj Samer.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://compatible-creative-models.vercel.app/assets/aistudio/cc_compatible_music_grey.webp</image:loc>
+      <image:title>Compatible Music — Official Label Emblem</image:title>
+      <image:caption>Concentric-arc visual mark from the Compatible Music label founded by Sebastian Markiewicz in Manchester in 2013.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://compatible-creative-models.vercel.app/blog/tinsel-tulle-and-tachycardia-sebastian-markiewicz-nyfw-festive-lingerie-debut</loc>

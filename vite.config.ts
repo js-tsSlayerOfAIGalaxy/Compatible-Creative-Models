@@ -107,9 +107,12 @@ export default defineConfig(() => {
           fs.writeFileSync(path.join(distDir, 'blog', 'index.html'), blogIndexHtml, 'utf-8');
 
           for (const article of DEFAULT_ARTICLES) {
+            const featuredImages = article.featuredImages || [];
             const linkedShoots = DEFAULT_SHOOTS.filter((s) => article.linkedShootIds.includes(s.id));
             const leadShoot = linkedShoots[0];
-            const leadWebp = leadShoot ? toWebp(leadShoot.imageUrl) : '/assets/aistudio/image_e65c65a0.webp';
+            const leadWebp =
+              featuredImages[0]?.url ||
+              (leadShoot ? toWebp(leadShoot.imageUrl) : '/assets/aistudio/image_e65c65a0.webp');
             const leadWebp640 = leadWebp.endsWith('New_York_Fashion_Week_Runway_Strut_a036edf4.webp')
               ? '/assets/aistudio/New_York_Fashion_Week_Runway_Strut_a036edf4-640.webp 640w, /assets/aistudio/New_York_Fashion_Week_Runway_Strut_a036edf4.webp 1200w'
               : leadWebp.endsWith('image_e65c65a0.webp')
@@ -124,6 +127,20 @@ export default defineConfig(() => {
               article.editorialSection === 'satire'
                 ? 'Satire &amp; Personal Writing · Compatible Creative'
                 : 'Compatible Creative';
+            const figuresHtml =
+              featuredImages.length > 0
+                ? featuredImages
+                    .map(
+                      (img) =>
+                        `<figure><img src="${escapeHtml(img.url)}" alt="${escapeHtml(img.alt)}" title="${escapeHtml(img.title)}" /><figcaption>${escapeHtml(img.caption)}${img.credit ? ` (${escapeHtml(img.credit)})` : ''}</figcaption></figure>`
+                    )
+                    .join('\n          ')
+                : linkedShoots
+                    .map(
+                      (s) =>
+                        `<figure><img src="${escapeHtml(toWebp(s.imageUrl))}" alt="${escapeHtml(s.altText)}" title="${escapeHtml(s.title)}" /><figcaption>${escapeHtml(s.caption)} (${escapeHtml(s.location)})</figcaption></figure>`
+                    )
+                    .join('\n          ');
 
             const articleRootHtml = `<div id="root">
       <header><a href="/">Compatible Creative</a> · <a href="/blog">Journal</a> · <a href="https://www.compatiblecreative.co.uk/">CompatibleCreative</a></header>
@@ -132,12 +149,7 @@ export default defineConfig(() => {
           <h1>${escapeHtml(article.title)}</h1>
           <p>By <strong>Sebastian Markiewicz</strong> · ${bylineSection} · <time datetime="${escapeHtml(article.publishedAt)}">${escapeHtml(article.publishedAt)}</time></p>
           <p>${escapeHtml(article.excerpt)}</p>
-          ${linkedShoots
-            .map(
-              (s) =>
-                `<figure><img src="${escapeHtml(toWebp(s.imageUrl))}" alt="${escapeHtml(s.altText)}" title="${escapeHtml(s.title)}" /><figcaption>${escapeHtml(s.caption)} (${escapeHtml(s.location)})</figcaption></figure>`
-            )
-            .join('\n          ')}
+          ${figuresHtml}
           ${article.sections
             .map(
               (sec) =>

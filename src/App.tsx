@@ -26,10 +26,10 @@ import type {
 import { syncDocumentSeo } from './utils/seoSync';
 
 const STORAGE_KEYS = {
-  profile: 'sebastian_cc_profile_v15',
-  shoots: 'sebastian_cc_shoots_v15',
-  articles: 'sebastian_cc_articles_v15',
-  backlinks: 'sebastian_cc_backlinks_v15',
+  profile: 'sebastian_cc_profile_v16',
+  shoots: 'sebastian_cc_shoots_v16',
+  articles: 'sebastian_cc_articles_v16',
+  backlinks: 'sebastian_cc_backlinks_v16',
   lastBgSync: 'sebastian_cc_bg_seo_sync_ts',
 };
 

@@ -79,6 +79,32 @@ export function EditorialJournal({
   // Dedicated /blog/:slug Page View
   if (activeArticle) {
     const linkedShoots = shoots.filter((s) => activeArticle.linkedShootIds.includes(s.id));
+    const galleryMedia =
+      activeArticle.featuredImages && activeArticle.featuredImages.length > 0
+        ? activeArticle.featuredImages.map((img) => ({
+            id: img.url,
+            imageUrl: img.url,
+            altText: img.alt,
+            title: img.title,
+            caption: img.caption,
+            metaLabel: img.credit || 'Official Source',
+            sourceUrl: img.sourceUrl,
+            fit: img.fit || 'cover',
+            width: img.width,
+            height: img.height,
+          }))
+        : linkedShoots.map((s) => ({
+            id: s.id,
+            imageUrl: s.imageUrl,
+            altText: s.altText,
+            title: s.title,
+            caption: s.caption,
+            metaLabel: s.location,
+            sourceUrl: undefined,
+            fit: 'cover' as const,
+            width: undefined,
+            height: undefined,
+          }));
     const relatedArticles = articles.filter((a) => a.id !== activeArticle.id).slice(0, 2);
 
     const handleCopyShareUrl = async () => {
@@ -179,28 +205,41 @@ export function EditorialJournal({
             </div>
           )}
 
-          {linkedShoots[0] && (
+          {galleryMedia[0] && (
             <figure className="mb-10 rounded-2xl overflow-hidden border border-zinc-800 bg-[#0D0D0F]">
-              <div className="aspect-[16/10] overflow-hidden">
+              <div className={galleryMedia[0].fit === 'contain' ? 'aspect-square max-h-[540px] mx-auto bg-[#050505] overflow-hidden flex items-center justify-center' : 'aspect-[16/10] overflow-hidden'}>
                 <ResilientImage
-                  src={linkedShoots[0].imageUrl}
-                  alt={linkedShoots[0].altText}
-                  title={linkedShoots[0].title}
+                  src={galleryMedia[0].imageUrl}
+                  alt={galleryMedia[0].altText}
+                  title={galleryMedia[0].title}
+                  width={galleryMedia[0].width}
+                  height={galleryMedia[0].height}
                   priority
                   sizes="(max-width: 1023px) 100vw, 832px"
-                  className="w-full h-full object-cover object-top"
+                  className={galleryMedia[0].fit === 'contain' ? 'w-full h-full object-contain' : 'w-full h-full object-cover object-top'}
                 />
               </div>
               <figcaption className="px-5 py-3.5 text-xs text-zinc-400 border-t border-zinc-800/80 flex flex-wrap items-center justify-between gap-2">
-                <span>{linkedShoots[0].caption}</span>
-                <span className="font-mono text-zinc-500">{linkedShoots[0].location}</span>
+                <span>{galleryMedia[0].caption}</span>
+                {galleryMedia[0].sourceUrl ? (
+                  <a
+                    href={galleryMedia[0].sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono text-[#D4AF37] hover:underline"
+                  >
+                    {galleryMedia[0].metaLabel}
+                  </a>
+                ) : (
+                  <span className="font-mono text-zinc-500">{galleryMedia[0].metaLabel}</span>
+                )}
               </figcaption>
             </figure>
           )}
 
           <div className="space-y-10 mb-14">
             {activeArticle.sections.map((section, idx) => {
-              const inlineShoot = idx === 1 ? linkedShoots[1] : undefined;
+              const inlineMedia = idx === 1 ? galleryMedia[1] : undefined;
               return (
                 <div key={idx} className="space-y-10">
                   <section className="space-y-4">
@@ -210,19 +249,32 @@ export function EditorialJournal({
                     <div className="space-y-4">{renderSectionBody(section.body)}</div>
                   </section>
 
-                  {inlineShoot && (
+                  {inlineMedia && (
                     <figure className="rounded-2xl overflow-hidden border border-zinc-800 bg-[#0D0D0F]">
-                      <div className="aspect-[16/10] overflow-hidden">
+                      <div className={inlineMedia.fit === 'contain' ? 'aspect-square max-h-[540px] mx-auto bg-[#050505] overflow-hidden flex items-center justify-center' : 'aspect-[16/10] overflow-hidden'}>
                         <ResilientImage
-                          src={inlineShoot.imageUrl}
-                          alt={inlineShoot.altText}
-                          title={inlineShoot.title}
-                          className="w-full h-full object-cover object-top"
+                          src={inlineMedia.imageUrl}
+                          alt={inlineMedia.altText}
+                          title={inlineMedia.title}
+                          width={inlineMedia.width}
+                          height={inlineMedia.height}
+                          className={inlineMedia.fit === 'contain' ? 'w-full h-full object-contain' : 'w-full h-full object-cover object-top'}
                         />
                       </div>
                       <figcaption className="px-5 py-3.5 text-xs text-zinc-400 border-t border-zinc-800/80 flex flex-wrap items-center justify-between gap-2">
-                        <span>{inlineShoot.caption}</span>
-                        <span className="font-mono text-zinc-500">{inlineShoot.photographer}</span>
+                        <span>{inlineMedia.caption}</span>
+                        {inlineMedia.sourceUrl ? (
+                          <a
+                            href={inlineMedia.sourceUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-mono text-[#D4AF37] hover:underline"
+                          >
+                            {inlineMedia.metaLabel}
+                          </a>
+                        ) : (
+                          <span className="font-mono text-zinc-500">{inlineMedia.metaLabel}</span>
+                        )}
                       </figcaption>
                     </figure>
                   )}
@@ -231,24 +283,36 @@ export function EditorialJournal({
             })}
           </div>
 
-          {linkedShoots.length > 2 && (
+          {galleryMedia.length > 2 && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-14">
-              {linkedShoots.slice(2).map((shoot) => (
+              {galleryMedia.slice(2).map((item) => (
                 <figure
-                  key={shoot.id}
+                  key={item.id}
                   className="rounded-xl overflow-hidden border border-zinc-800 bg-[#0D0D0F]"
                 >
-                  <div className="aspect-[4/3] overflow-hidden">
+                  <div className={item.fit === 'contain' ? 'aspect-square bg-[#050505] overflow-hidden flex items-center justify-center' : 'aspect-[4/3] overflow-hidden'}>
                     <ResilientImage
-                      src={shoot.imageUrl}
-                      alt={shoot.altText}
-                      title={shoot.title}
-                      className="w-full h-full object-cover object-top"
+                      src={item.imageUrl}
+                      alt={item.altText}
+                      title={item.title}
+                      width={item.width}
+                      height={item.height}
+                      className={item.fit === 'contain' ? 'w-full h-full object-contain' : 'w-full h-full object-cover object-top'}
                     />
                   </div>
                   <figcaption className="p-4 text-xs text-zinc-400 space-y-1">
-                    <p className="text-zinc-200 font-medium">{shoot.title}</p>
-                    <p>{shoot.caption}</p>
+                    <p className="text-zinc-200 font-medium">{item.title}</p>
+                    <p>{item.caption}</p>
+                    {item.sourceUrl && (
+                      <a
+                        href={item.sourceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-block font-mono text-[11px] text-[#D4AF37] hover:underline pt-1"
+                      >
+                        {item.metaLabel}
+                      </a>
+                    )}
                   </figcaption>
                 </figure>
               ))}
@@ -323,26 +387,30 @@ export function EditorialJournal({
   const satireArticles = visibleList.filter((a) => a.editorialSection === 'satire');
 
   const renderArticleCard = (article: JournalArticle) => {
+    const featuredLead = article.featuredImages?.[0];
     const linkedShoot = shoots.find((s) => article.linkedShootIds.includes(s.id));
+    const cardImageUrl = featuredLead?.url || linkedShoot?.imageUrl;
+    const cardImageAlt = featuredLead?.alt || linkedShoot?.altText || article.title;
+    const cardFit = featuredLead?.fit === 'contain' ? 'object-contain bg-[#050505]' : 'object-cover object-top';
     return (
       <article
         key={article.id}
         className="group flex flex-col justify-between rounded-2xl border border-zinc-800/90 bg-[#0D0D0F] overflow-hidden"
       >
-        {linkedShoot && (
+        {cardImageUrl && (
           <a
             href={`/blog/${article.slug}`}
             onClick={(e) => {
               e.preventDefault();
               onSelectArticleSlug?.(article.slug);
             }}
-            className="block w-full aspect-[16/9] overflow-hidden border-b border-zinc-800/80 text-left"
+            className="block w-full aspect-[16/9] overflow-hidden border-b border-zinc-800/80 text-left bg-[#050505]"
           >
             <ResilientImage
-              src={linkedShoot.imageUrl}
-              alt={linkedShoot.altText}
+              src={cardImageUrl}
+              alt={cardImageAlt}
               title={article.title}
-              className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+              className={`w-full h-full ${cardFit} transition-transform duration-500 group-hover:scale-[1.03]`}
             />
           </a>
         )}

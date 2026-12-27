@@ -7,6 +7,7 @@
 - CompatibleCreative Official Studio (Compatible Creative): https://www.compatiblecreative.co.uk/
 - Compatible Music Official Albums: https://www.compatiblecreative.co.uk/albums/compatible-music/
 - Journal & Dispatches (Portfolio & Runway Notes + Satire & Personal Writing): https://compatible-creative-models.vercel.app/blog
+- Evolution Feature (Studio History): https://compatible-creative-models.vercel.app/blog/from-underground-beats-to-high-fashion-lenses-compatible-creative-models
 - NYFW Festive Lingerie Debut Feature (Satire & Humor): https://compatible-creative-models.vercel.app/blog/tinsel-tulle-and-tachycardia-sebastian-markiewicz-nyfw-festive-lingerie-debut
 - Featured Biography Story (Personal Writing): https://compatible-creative-models.vercel.app/blog/from-bedroom-beats-to-paris-runways-sebastian-markiewicz
 - Digital Comp Card: https://compatible-creative-models.vercel.app/#comp-card

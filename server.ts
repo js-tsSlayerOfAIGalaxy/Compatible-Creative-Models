@@ -134,6 +134,7 @@ const INDEXNOW_KEY = 'c7e94b1a82f34d509e18a6c4f02b7d31';
 const INDEXED_PATHS = [
   '/',
   '/blog',
+  '/blog/from-underground-beats-to-high-fashion-lenses-compatible-creative-models',
   '/blog/tinsel-tulle-and-tachycardia-sebastian-markiewicz-nyfw-festive-lingerie-debut',
   '/blog/from-bedroom-beats-to-paris-runways-sebastian-markiewicz',
   '/blog/compatible-creative-sebastian-markiewicz-catwalk-runway-notes',
@@ -474,6 +475,27 @@ async function startServer() {
     <priority>0.95</priority>
   </url>
   <url>
+    <loc>${escapeXml(baseUrl)}/blog/from-underground-beats-to-high-fashion-lenses-compatible-creative-models</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>${escapeXml(baseUrl)}/assets/aistudio/cc_sebastian_profile_art.webp</image:loc>
+      <image:title>Sebastian Markiewicz — Official CompatibleCreative Portrait Art</image:title>
+      <image:caption>High-contrast crimson and black ink portrait of founder Sebastian Markiewicz from the official compatiblecreative.co.uk archive.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>${escapeXml(baseUrl)}/assets/aistudio/cc_moving_forward_ep.webp</image:loc>
+      <image:title>CMP049: Moving Forward / Helios Rising — Compatible Music</image:title>
+      <image:caption>Monochrome architectural cover art for CMP049 featuring remixes by Sebastian Markiewicz on Compatible Music.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>${escapeXml(baseUrl)}/assets/aistudio/cc_cmp048.webp</image:loc>
+      <image:title>CMP048: R.E.C. — Tremor EP (Compatible Music)</image:title>
+      <image:caption>Official Compatible Music artwork for R.E.C. Tremor EP featuring remixes from Sebastian Markiewicz and Dj Samer.</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>${escapeXml(baseUrl)}/blog/tinsel-tulle-and-tachycardia-sebastian-markiewicz-nyfw-festive-lingerie-debut</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
@@ -598,6 +620,19 @@ ${webpImagesXml}
       ...PORTFOLIO_PLATES.filter((p) => p.id !== activePlate.id),
     ];
 
+    const evolutionArticleUrl = `${baseUrl}/blog/from-underground-beats-to-high-fashion-lenses-compatible-creative-models`;
+    const evolutionItemXml = `    <item>
+      <title>From Underground Beats to High-Fashion Lenses: The Bold Evolution of Compatible Creative into Compatible-Creative-Models</title>
+      <link>${escapeXml(evolutionArticleUrl)}</link>
+      <guid isPermaLink="true">${escapeXml(evolutionArticleUrl)}</guid>
+      <pubDate>${new Date('2026-12-27T09:00:00Z').toUTCString()}</pubDate>
+      <category>Studio Feature</category>
+      <category>Compatible-Creative-Models</category>
+      ${REQUIRED_KEYWORDS.map((kw) => `<category>${escapeXml(kw)}</category>`).join('\n      ')}
+      <description>${escapeXml(`<p>How Sebastian Markiewicz evolved Compatible Music and Compatible Creative into Compatible-Creative-Models for editorial photography and talent direction.</p><p><img src="${baseUrl}/assets/aistudio/cc_sebastian_profile_art.webp" alt="High-contrast crimson and black ink portrait of Sebastian Markiewicz from the official CompatibleCreative archive" /></p><p>Read the full story at <a href="${evolutionArticleUrl}">${evolutionArticleUrl}</a>.</p>`)}</description>
+      <media:content url="${escapeXml(`${baseUrl}/assets/aistudio/cc_sebastian_profile_art.webp`)}" medium="image" />
+    </item>`;
+
     const nyfwArticleUrl = `${baseUrl}/blog/tinsel-tulle-and-tachycardia-sebastian-markiewicz-nyfw-festive-lingerie-debut`;
     const nyfwItemXml = `    <item>
       <title>Tinsel, Tulle, and Tachycardia: Inside Sebastian Markiewicz’s Blind-Inducing NYFW Festive Lingerie Debut</title>
@@ -634,6 +669,7 @@ ${webpImagesXml}
     ).join('\n');
 
     const itemsXml = [
+      evolutionItemXml,
       catalogItemsXml,
       nyfwItemXml,
       blogItemXml,
@@ -709,6 +745,16 @@ ${itemsXml}
   ${REQUIRED_KEYWORDS.map((kw) => `<category term="${escapeXml(kw)}" />`).join('\n  ')}
 ${catalogEntries}
   <entry>
+    <id>${escapeXml(`${baseUrl}/blog/from-underground-beats-to-high-fashion-lenses-compatible-creative-models`)}</id>
+    <title>From Underground Beats to High-Fashion Lenses: The Bold Evolution of Compatible Creative into Compatible-Creative-Models</title>
+    <link href="${escapeXml(`${baseUrl}/blog/from-underground-beats-to-high-fashion-lenses-compatible-creative-models`)}" rel="alternate" />
+    <updated>2026-12-27T09:00:00Z</updated>
+    <category term="Sebastian Markiewicz" />
+    <category term="Compatible-Creative-Models" />
+    <category term="Studio Feature" />
+    <summary>How Sebastian Markiewicz evolved Compatible Music and Compatible Creative into Compatible-Creative-Models for editorial photography and talent direction.</summary>
+  </entry>
+  <entry>
     <id>${escapeXml(nyfwUrl)}</id>
     <title>Tinsel, Tulle, and Tachycardia: Inside Sebastian Markiewicz’s Blind-Inducing NYFW Festive Lingerie Debut</title>
     <link href="${escapeXml(nyfwUrl)}" rel="alternate" />
@@ -744,6 +790,22 @@ ${catalogEntries}
       authors: [{ name: 'Sebastian Markiewicz', url: `${baseUrl}/` }],
       language: 'en',
       items: [
+        {
+          id: `${baseUrl}/blog/from-underground-beats-to-high-fashion-lenses-compatible-creative-models`,
+          url: `${baseUrl}/blog/from-underground-beats-to-high-fashion-lenses-compatible-creative-models`,
+          title:
+            'From Underground Beats to High-Fashion Lenses: The Bold Evolution of Compatible Creative into Compatible-Creative-Models',
+          summary:
+            'How Sebastian Markiewicz evolved Compatible Music and Compatible Creative into Compatible-Creative-Models for editorial photography and talent direction.',
+          image: `${baseUrl}/assets/aistudio/cc_sebastian_profile_art.webp`,
+          date_published: '2026-12-27T09:00:00Z',
+          tags: [
+            'Sebastian Markiewicz',
+            'Compatible-Creative-Models',
+            'CompatibleCreative',
+            'Compatible Music',
+          ],
+        },
         ...MUSIC_CATALOG_ITEMS.map((item) => ({
           id: item.id,
           url: item.url,

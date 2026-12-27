@@ -227,9 +227,15 @@ export function buildJsonLdPayload(
     author: { '@id': personId },
     publisher: { '@id': orgId },
     blogPost: articles.map((article) => {
-      const linkedImages = shoots
-        .filter((s) => article.linkedShootIds.includes(s.id))
-        .map((s) => toPreferredWebpUrl(s.imageUrl, origin));
+      const featuredUrls = (article.featuredImages || []).map((img) =>
+        toPreferredWebpUrl(img.url, origin)
+      );
+      const linkedImages =
+        featuredUrls.length > 0
+          ? featuredUrls
+          : shoots
+              .filter((s) => article.linkedShootIds.includes(s.id))
+              .map((s) => toPreferredWebpUrl(s.imageUrl, origin));
       return {
         '@type': 'BlogPosting',
         '@id': `${origin}/blog/${article.slug}`,
@@ -275,7 +281,8 @@ export function syncDocumentSeo(
   const articleLeadShoot = activeArticle
     ? shoots.find((s) => activeArticle.linkedShootIds.includes(s.id))
     : undefined;
-  const leadImageRaw = articleLeadShoot?.imageUrl || profile.heroImage;
+  const leadImageRaw =
+    activeArticle?.featuredImages?.[0]?.url || articleLeadShoot?.imageUrl || profile.heroImage;
   const leadImageUrl = toPreferredWebpUrl(leadImageRaw, origin);
 
   const pageTitle = activeArticle
